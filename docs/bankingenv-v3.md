@@ -1,4 +1,4 @@
-# BankingEnv / cleanroom-eval 2.1.3
+# BankingEnv / cleanroom-eval 2.1.4
 
 Document-grounded synthetic banking operations, dataset v3.1.
 BankingEnv is published from this one public repository, from one allowlisted
@@ -138,7 +138,7 @@ review; a mechanically passing generated case is a development artifact.
 Run `python -m pytest banking_v3/tests -q`. The canonical release builder
 exports explicit code/data directories, excludes evaluation seeds, private
 answers and evaluator-only historical assets, and writes a byte manifest.
-This repository publishes that archive. Runtime version 2.1.3 and dataset
+This repository publishes that archive. Runtime version 2.1.4 and dataset
 version 3.1 intentionally distinguish software from fixture versions.
 
 Runtime 2.1.3 changes no code path and no case: it updates this README now

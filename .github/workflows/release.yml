@@ -123,7 +123,8 @@ jobs:
           import hashlib, json, sys, tempfile, tarfile
           from pathlib import Path
 
-          target, dist, cibuild, tag, commit = (Path(a).resolve() for a in sys.argv[1:6])
+          target, dist, cibuild = (Path(a).resolve() for a in sys.argv[1:4])
+          tag, commit = sys.argv[4:6]
           sys.path.insert(0, str(target))
           from cleanroom_eval.release import build_release_candidate as build
           from cleanroom_eval.contract import build_release_manifest

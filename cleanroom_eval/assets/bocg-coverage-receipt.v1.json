@@ -1,0 +1,92 @@
+{
+  "schema": "cleanroom.bocg-coverage-evaluation/v1",
+  "status": "PASS",
+  "evidence_class": "MECHANICAL_RELEASE_CONFORMANCE",
+  "evaluator_sha256": "ce17e894399b8ba9b3e6f8fca85155323544cd3313b8cca6fab5b60bd7da762d",
+  "bocg_release": {
+    "repository": "finexhaust/bankingops-coverage-grid",
+    "tag": "v0.8.7",
+    "commit_sha": "5661c2cb6d4c656eddbb6ab6f9301775785f2013",
+    "manifest_file_sha256": "29c730418e0b472f113b455ddc9bec3006c8ba938253e09e781e7851ac8a5f93",
+    "manifest_sha256": "be4178fb6b275db0e457787f9a9ace0c364f6cceed544e55e13479075a68368b",
+    "proposal_count": 8
+  },
+  "draft_manifest_sha256": "68ec0edbb5ef3094d945448901e7e0a5bbbf2ed966794f253543850ebb5b311a",
+  "proposals_evaluated": 8,
+  "proposals_passed": 8,
+  "citation_registry_entries": 39,
+  "results": [
+    {
+      "cell_id": "cp_corporate_action_authoritative_records",
+      "cell_sha256": "7a248e561621a0064de43fc92a00e8aa2049e31a2d225358b01c10f24ddd4a71",
+      "cell_status": "PROPOSED",
+      "layer_id": "L-US-SEC",
+      "clock_id": null,
+      "citation_count": 2,
+      "result": "PASS"
+    },
+    {
+      "cell_id": "cp_corporate_action_custody_position_reconciliation",
+      "cell_sha256": "1cacc0f05dcb015fd4c659a276813d7a549430a62970c37931d724965951d7c2",
+      "cell_status": "PROPOSED",
+      "layer_id": "L-US-SEC",
+      "clock_id": null,
+      "citation_count": 3,
+      "result": "PASS"
+    },
+    {
+      "cell_id": "cp_corporate_action_dividend_entitlement",
+      "cell_sha256": "c326f29f460735f0f543d230c96fcb0081f812df5114ab6a481991645908d677",
+      "cell_status": "PROPOSED",
+      "layer_id": "L-US-SEC",
+      "clock_id": null,
+      "citation_count": 3,
+      "result": "PASS"
+    },
+    {
+      "cell_id": "cp_corporate_action_payment_approval",
+      "cell_sha256": "4c91a89259b85eac79b91903ec2a3f88678ac45b9ed58bc2e84b41453c388c01",
+      "cell_status": "PROPOSED",
+      "layer_id": "L-US-FINRA-SUP",
+      "clock_id": null,
+      "citation_count": 3,
+      "result": "PASS"
+    },
+    {
+      "cell_id": "cp_corporate_action_redress_scope",
+      "cell_sha256": "ba2ccf6fdf4c3303101887526d7014cf917b9a92f6e2d710e4a0426ce61caa6e",
+      "cell_status": "PROPOSED",
+      "layer_id": "L-US-FINRA-SUP",
+      "clock_id": "CLK-US-COMPLAINT",
+      "citation_count": 2,
+      "result": "PASS"
+    },
+    {
+      "cell_id": "cp_corporate_action_valuation_input_control",
+      "cell_sha256": "bb61c9e8a77cc18267676e51304decb94e52f848231a62397875eb948db78df6",
+      "cell_status": "PROPOSED",
+      "layer_id": "L-US-SEC",
+      "clock_id": null,
+      "citation_count": 2,
+      "result": "PASS"
+    },
+    {
+      "cell_id": "cp_finra_duplicate_trade_report_correction",
+      "cell_sha256": "71a3c5e653ce17ae7f1b3a2dd9c39e7d7feb8b0863870b32149a063cc839789f",
+      "cell_status": "PROPOSED",
+      "layer_id": "L-US-FINRA-TR",
+      "clock_id": "CLK-US-REPORT",
+      "citation_count": 5,
+      "result": "PASS"
+    },
+    {
+      "cell_id": "cp_us_dividend_withholding_rate_control",
+      "cell_sha256": "cc22aba24ee0b039a0077657b70641e9d6abfba8b605a2ade680602f1286ffbc",
+      "cell_status": "PROPOSED",
+      "layer_id": "L-US-IRS",
+      "clock_id": null,
+      "citation_count": 2,
+      "result": "PASS"
+    }
+  ]
+}

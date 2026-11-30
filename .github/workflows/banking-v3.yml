@@ -14,6 +14,10 @@ jobs:
       - run: python -m cleanroom_eval.contract verify-bundle
       - run: python -m cleanroom_eval.contract verify-set
       - run: python -m cleanroom_eval.contract verify-limits
+      - name: Reproduce the BOCG coverage evaluation
+        run: |
+          set -o pipefail
+          python -m cleanroom_eval.bocg_coverage | diff - cleanroom_eval/assets/bocg-coverage-receipt.v1.json
       - run: sha256sum -c RELEASE-MANIFEST.sha256
       - run: python -m banking_v3.release check-receipt
       - run: python -m pytest banking_v3/tests -q

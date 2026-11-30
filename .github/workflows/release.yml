@@ -127,7 +127,7 @@ jobs:
           tag, commit = sys.argv[4:6]
           sys.path.insert(0, str(target))
           from cleanroom_eval.release import build_release_candidate as build
-          from cleanroom_eval.contract import build_release_manifest
+          from cleanroom_eval.contract import build_release_manifest, verify_release_manifest
 
           # Build the archive deterministically from the tagged tree (#13).
           cibuild.mkdir(parents=True, exist_ok=True)
@@ -171,6 +171,7 @@ jobs:
                   release_id="cleanroom-" + tag,
                   repository_commit=commit,
               )
+              verify_release_manifest(manifest, root=Path(scratch))
           (dist / "release-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
           print(f"commit-bound manifest written: {manifest['manifest_payload_sha256']}")
           PY

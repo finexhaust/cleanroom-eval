@@ -27,7 +27,7 @@
         "required": ["path", "bytes", "sha256"],
         "properties": {
           "path": {"type": "string", "not": {"pattern": "(^/|\\.\\.)"}},
-          "bytes": {"type": "integer", "minimum": 1},
+          "bytes": {"type": "integer", "minimum": 0},
           "sha256": {"pattern": "^[0-9a-f]{64}$"}
         }
       }

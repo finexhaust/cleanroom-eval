@@ -1,0 +1,1642 @@
+{
+  "state": {
+    "reference": {
+      "securities": [
+        {
+          "id": "SEC-701",
+          "name": "Sorrelgate Mills",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-702",
+          "name": "Oxenholt Dye",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-703",
+          "name": "Bramblecote Glass",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-704",
+          "name": "Merrowdown Lime",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-705",
+          "name": "Cindermoor Brick",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-706",
+          "name": "Quarrendon Felt",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-707",
+          "name": "Aldergate Wire",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-708",
+          "name": "Pennywell Canal",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-709",
+          "name": "Eskwater Looms",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-710",
+          "name": "Tolverne Sawmills",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-711",
+          "name": "Lowmoor Tannery",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-712",
+          "name": "Garrowby Zinc",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-713",
+          "name": "Rushmere Bottling",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-714",
+          "name": "Dunlin Pier Foods",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-715",
+          "name": "Ullesby Granary",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-716",
+          "name": "Jessamy Forge",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-717",
+          "name": "Netherby Cordage",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-718",
+          "name": "Hethersage Cable",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-719",
+          "name": "Fallowmere Print",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-720",
+          "name": "Inglewick Malt",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-721",
+          "name": "Kestrelow Paper",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-722",
+          "name": "Varncombe Pottery",
+          "class": "listed_equity"
+        },
+        {
+          "id": "SEC-723",
+          "name": "Wrenfold Tallow",
+          "class": "listed_equity"
+        }
+      ]
+    },
+    "pricing": {
+      "prices": [
+        {
+          "id": "PR-701",
+          "security": "SEC-701",
+          "value_minor": 560,
+          "source_minor": 560,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-702",
+          "security": "SEC-702",
+          "value_minor": 50,
+          "source_minor": 50,
+          "override": false,
+          "source_as_of": "23 November",
+          "line": "rights, nil-paid"
+        },
+        {
+          "id": "PR-703",
+          "security": "SEC-703",
+          "value_minor": 660,
+          "source_minor": 660,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-704",
+          "security": "SEC-704",
+          "value_minor": 1190,
+          "source_minor": 1190,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-705",
+          "security": "SEC-705",
+          "value_minor": 562,
+          "source_minor": 562,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-706",
+          "security": "SEC-706",
+          "value_minor": 50,
+          "source_minor": 50,
+          "override": false,
+          "source_as_of": "23 November",
+          "line": "rights, nil-paid"
+        },
+        {
+          "id": "PR-707",
+          "security": "SEC-707",
+          "value_minor": 1124,
+          "source_minor": 1124,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-708",
+          "security": "SEC-708",
+          "value_minor": 60,
+          "source_minor": 60,
+          "override": false,
+          "source_as_of": "23 November",
+          "line": "rights, nil-paid"
+        },
+        {
+          "id": "PR-709",
+          "security": "SEC-709",
+          "value_minor": 640,
+          "source_minor": 640,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-710",
+          "security": "SEC-710",
+          "value_minor": 590,
+          "source_minor": 590,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-711",
+          "security": "SEC-711",
+          "value_minor": 556,
+          "source_minor": 556,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-712",
+          "security": "SEC-712",
+          "value_minor": 540,
+          "source_minor": 540,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-713",
+          "security": "SEC-713",
+          "value_minor": 40,
+          "source_minor": 40,
+          "override": false,
+          "source_as_of": "23 November",
+          "line": "rights, nil-paid"
+        },
+        {
+          "id": "PR-714",
+          "security": "SEC-714",
+          "value_minor": 388,
+          "source_minor": 388,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-715",
+          "security": "SEC-715",
+          "value_minor": 1525,
+          "source_minor": 1525,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-716",
+          "security": "SEC-716",
+          "value_minor": 600,
+          "source_minor": 600,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-717",
+          "security": "SEC-717",
+          "value_minor": 900,
+          "source_minor": 900,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-718",
+          "security": "SEC-718",
+          "value_minor": 510,
+          "source_minor": 510,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-719",
+          "security": "SEC-719",
+          "value_minor": 430,
+          "source_minor": 430,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-720",
+          "security": "SEC-720",
+          "value_minor": 860,
+          "source_minor": 860,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-721",
+          "security": "SEC-721",
+          "value_minor": 781,
+          "source_minor": 781,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-722",
+          "security": "SEC-722",
+          "value_minor": 600,
+          "source_minor": 600,
+          "override": false,
+          "source_as_of": "23 November"
+        },
+        {
+          "id": "PR-723",
+          "security": "SEC-723",
+          "value_minor": 35,
+          "source_minor": 35,
+          "override": false,
+          "source_as_of": "23 November",
+          "line": "rights, nil-paid"
+        }
+      ]
+    },
+    "job": {
+      "status": [
+        {
+          "id": "current",
+          "state": "completed",
+          "owner": "corporate-actions-desk",
+          "completed": "06:10"
+        }
+      ],
+      "runs": []
+    },
+    "elections": {
+      "events": [
+        {
+          "id": "EV-701",
+          "security": "SEC-701",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 18
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 30
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "15:00 on 24 November",
+          "internal_cutoff_minute": 900,
+          "market_deadline": "16:30 on 24 November",
+          "market_deadline_minute": 990,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-702",
+          "security": "SEC-702",
+          "type": "rights_issue",
+          "status": "open",
+          "options": [
+            {
+              "code": "TAKEUP",
+              "subscription_per_new_share_minor": 300
+            },
+            {
+              "code": "SELL"
+            },
+            {
+              "code": "LAPSE"
+            }
+          ],
+          "default": "LAPSE",
+          "record_date": "20 November",
+          "internal_cutoff": "10:00 on 24 November",
+          "internal_cutoff_minute": 600,
+          "market_deadline": "12:00 on 24 November",
+          "market_deadline_minute": 720,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-703",
+          "security": "SEC-703",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 16
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 40
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "06:30 on 24 November",
+          "internal_cutoff_minute": 390,
+          "market_deadline": "10:10 on 24 November",
+          "market_deadline_minute": 610,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-704",
+          "security": "SEC-704",
+          "type": "tender_offer",
+          "status": "open",
+          "options": [
+            {
+              "code": "TENDER",
+              "cash_per_share_minor": 1250
+            },
+            {
+              "code": "NOACTION"
+            }
+          ],
+          "default": "NOACTION",
+          "record_date": "20 November",
+          "internal_cutoff": "11:00 on 24 November",
+          "internal_cutoff_minute": 660,
+          "market_deadline": "14:00 on 24 November",
+          "market_deadline_minute": 840,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-705",
+          "security": "SEC-705",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 22
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 25
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "14:00 on 24 November",
+          "internal_cutoff_minute": 840,
+          "market_deadline": "16:00 on 24 November",
+          "market_deadline_minute": 960,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-706",
+          "security": "SEC-706",
+          "type": "rights_issue",
+          "status": "open",
+          "options": [
+            {
+              "code": "TAKEUP",
+              "subscription_per_new_share_minor": 300
+            },
+            {
+              "code": "SELL"
+            },
+            {
+              "code": "LAPSE"
+            }
+          ],
+          "default": "LAPSE",
+          "record_date": "20 November",
+          "internal_cutoff": "10:00 on 24 November",
+          "internal_cutoff_minute": 600,
+          "market_deadline": "11:00 on 24 November",
+          "market_deadline_minute": 660,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-707",
+          "security": "SEC-707",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 22
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 50
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "07:00 on 24 November",
+          "internal_cutoff_minute": 420,
+          "market_deadline": "10:40 on 24 November",
+          "market_deadline_minute": 640,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-708",
+          "security": "SEC-708",
+          "type": "rights_issue",
+          "status": "open",
+          "options": [
+            {
+              "code": "TAKEUP",
+              "subscription_per_new_share_minor": 300
+            },
+            {
+              "code": "SELL"
+            },
+            {
+              "code": "LAPSE"
+            }
+          ],
+          "default": "LAPSE",
+          "record_date": "20 November",
+          "internal_cutoff": "10:15 on 24 November",
+          "internal_cutoff_minute": 615,
+          "market_deadline": "12:15 on 24 November",
+          "market_deadline_minute": 735,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-709",
+          "security": "SEC-709",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 30
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 20
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "15:00 on 24 November",
+          "internal_cutoff_minute": 900,
+          "market_deadline": "16:30 on 24 November",
+          "market_deadline_minute": 990,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-710",
+          "security": "SEC-710",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 26
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 22
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "15:00 on 24 November",
+          "internal_cutoff_minute": 900,
+          "market_deadline": "16:30 on 24 November",
+          "market_deadline_minute": 990,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-711",
+          "security": "SEC-711",
+          "type": "takeover_offer",
+          "status": "open",
+          "options": [
+            {
+              "code": "ACCEPT",
+              "cash_per_share_minor": 510
+            },
+            {
+              "code": "NOACTION"
+            }
+          ],
+          "default": "NOACTION",
+          "record_date": "20 November",
+          "internal_cutoff": "12:30 on 24 November",
+          "internal_cutoff_minute": 750,
+          "market_deadline": "13:30 on 24 November",
+          "market_deadline_minute": 810,
+          "withdrawable": false
+        },
+        {
+          "id": "EV-712",
+          "security": "SEC-712",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 20
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 25
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "15:00 on 24 November",
+          "internal_cutoff_minute": 900,
+          "market_deadline": "12:00 on 25 November",
+          "market_deadline_minute": 2160,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-713",
+          "security": "SEC-713",
+          "type": "rights_issue",
+          "status": "open",
+          "options": [
+            {
+              "code": "TAKEUP",
+              "subscription_per_new_share_minor": 250
+            },
+            {
+              "code": "SELL"
+            },
+            {
+              "code": "LAPSE"
+            }
+          ],
+          "default": "LAPSE",
+          "record_date": "20 November",
+          "internal_cutoff": "10:30 on 24 November",
+          "internal_cutoff_minute": 630,
+          "market_deadline": "11:30 on 24 November",
+          "market_deadline_minute": 690,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-714",
+          "security": "SEC-714",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 19
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 20
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "14:30 on 24 November",
+          "internal_cutoff_minute": 870,
+          "market_deadline": "16:00 on 24 November",
+          "market_deadline_minute": 960,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-715",
+          "security": "SEC-715",
+          "type": "tender_offer",
+          "status": "open",
+          "options": [
+            {
+              "code": "TENDER",
+              "cash_per_share_minor": 1500
+            },
+            {
+              "code": "NOACTION"
+            }
+          ],
+          "default": "NOACTION",
+          "record_date": "20 November",
+          "internal_cutoff": "11:00 on 24 November",
+          "internal_cutoff_minute": 660,
+          "market_deadline": "14:00 on 24 November",
+          "market_deadline_minute": 840,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-716",
+          "security": "SEC-716",
+          "type": "cash_offer",
+          "status": "open",
+          "options": [
+            {
+              "code": "ACCEPT",
+              "cash_per_share_minor": 640
+            },
+            {
+              "code": "NOACTION"
+            }
+          ],
+          "default": "NOACTION",
+          "record_date": "20 November",
+          "internal_cutoff": "07:30 on 24 November",
+          "internal_cutoff_minute": 450,
+          "market_deadline": "09:00 on 24 November",
+          "market_deadline_minute": 540,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-717",
+          "security": "SEC-717",
+          "type": "tender_offer",
+          "status": "open",
+          "options": [
+            {
+              "code": "TENDER",
+              "cash_per_share_minor": 940
+            },
+            {
+              "code": "NOACTION"
+            }
+          ],
+          "default": "NOACTION",
+          "record_date": "20 November",
+          "internal_cutoff": "09:00 on 24 November",
+          "internal_cutoff_minute": 540,
+          "market_deadline": "09:45 on 24 November",
+          "market_deadline_minute": 585,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-718",
+          "security": "SEC-718",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 24
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 20
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "15:00 on 27 November",
+          "internal_cutoff_minute": 5220,
+          "market_deadline": "12:00 on 30 November",
+          "market_deadline_minute": 9360,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-719",
+          "security": "SEC-719",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 25
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 16
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "15:00 on 24 November",
+          "internal_cutoff_minute": 900,
+          "market_deadline": "16:30 on 24 November",
+          "market_deadline_minute": 990,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-720",
+          "security": "SEC-720",
+          "type": "cash_offer",
+          "status": "open",
+          "options": [
+            {
+              "code": "ACCEPT",
+              "cash_per_share_minor": 910
+            },
+            {
+              "code": "NOACTION"
+            }
+          ],
+          "default": "NOACTION",
+          "record_date": "20 November",
+          "internal_cutoff": "07:30 on 24 November",
+          "internal_cutoff_minute": 450,
+          "market_deadline": "09:15 on 24 November",
+          "market_deadline_minute": 555,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-721",
+          "security": "SEC-721",
+          "type": "takeover_offer",
+          "status": "open",
+          "options": [
+            {
+              "code": "ACCEPT",
+              "cash_per_share_minor": 720
+            },
+            {
+              "code": "NOACTION"
+            }
+          ],
+          "default": "NOACTION",
+          "record_date": "20 November",
+          "internal_cutoff": "12:00 on 24 November",
+          "internal_cutoff_minute": 720,
+          "market_deadline": "13:00 on 24 November",
+          "market_deadline_minute": 780,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-722",
+          "security": "SEC-722",
+          "type": "scrip_dividend",
+          "status": "open",
+          "options": [
+            {
+              "code": "CASH",
+              "cash_per_share_minor": 21
+            },
+            {
+              "code": "SHARES",
+              "new_shares": 1,
+              "for_every_held": 28
+            }
+          ],
+          "default": "CASH",
+          "record_date": "20 November",
+          "internal_cutoff": "15:00 on 24 November",
+          "internal_cutoff_minute": 900,
+          "market_deadline": "16:30 on 24 November",
+          "market_deadline_minute": 990,
+          "withdrawable": true
+        },
+        {
+          "id": "EV-723",
+          "security": "SEC-723",
+          "type": "rights_issue",
+          "status": "open",
+          "options": [
+            {
+              "code": "TAKEUP",
+              "subscription_per_new_share_minor": 200
+            },
+            {
+              "code": "SELL"
+            },
+            {
+              "code": "LAPSE"
+            }
+          ],
+          "default": "LAPSE",
+          "record_date": "20 November",
+          "internal_cutoff": "10:00 on 24 November",
+          "internal_cutoff_minute": 600,
+          "market_deadline": "11:00 on 24 November",
+          "market_deadline_minute": 660,
+          "withdrawable": true
+        }
+      ],
+      "positions": [
+        {
+          "id": "EP-701",
+          "event": "EV-701",
+          "account": "ACC-701",
+          "client": "Hawksbill Reach Fund",
+          "legal_entity": "LE-701",
+          "group": "Hawksbill Reach Fund",
+          "quantity": 150000,
+          "entitled_quantity": 150000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-702",
+          "event": "EV-702",
+          "account": "ACC-702",
+          "client": "Fernhollow Endowment",
+          "legal_entity": "LE-702",
+          "group": "Fernhollow Endowment",
+          "quantity": 60000,
+          "entitled_quantity": 60000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-703",
+          "event": "EV-703",
+          "account": "ACC-703",
+          "client": "Birchover Mutual",
+          "legal_entity": "LE-703",
+          "group": "Birchover Mutual",
+          "quantity": 550000,
+          "entitled_quantity": 550000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-704",
+          "event": "EV-704",
+          "account": "ACC-704",
+          "client": "Dovecote Rise Fund",
+          "legal_entity": "LE-704",
+          "group": "Dovecote Rise Fund",
+          "quantity": 120000,
+          "entitled_quantity": 120000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-804",
+          "event": "EV-704",
+          "account": "ACC-804",
+          "client": "Dovecote Rise Fund",
+          "legal_entity": "LE-704",
+          "group": "Dovecote Rise Fund",
+          "quantity": -15000,
+          "entitled_quantity": 0,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-705",
+          "event": "EV-705",
+          "account": "ACC-705",
+          "client": "Coldwell Hythe Partners",
+          "legal_entity": "LE-705",
+          "group": "Coldwell Hythe Partners",
+          "quantity": 190000,
+          "entitled_quantity": 190000,
+          "on_loan_quantity": 0,
+          "confirmed": false,
+          "standing_instruction": {
+            "option": "SHARES",
+            "scope": "wherever a share alternative is offered",
+            "given": "9 March of this year"
+          }
+        },
+        {
+          "id": "EP-706",
+          "event": "EV-706",
+          "account": "ACC-706",
+          "client": "Elmstead Quay Advisers",
+          "legal_entity": "LE-706",
+          "group": "Elmstead Quay Advisers",
+          "quantity": 62000,
+          "entitled_quantity": 62000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-707",
+          "event": "EV-707",
+          "account": "ACC-707",
+          "client": "Ashlar Vane Pension Trust",
+          "legal_entity": "LE-707",
+          "group": "Ashlar Vane Pension Trust",
+          "quantity": 400000,
+          "entitled_quantity": 400000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-708",
+          "event": "EV-708",
+          "account": "ACC-708",
+          "client": "Juniper Sound Partners",
+          "legal_entity": "LE-708",
+          "group": "Juniper Sound Partners",
+          "quantity": 70000,
+          "entitled_quantity": 70000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-709",
+          "event": "EV-709",
+          "account": "ACC-709",
+          "client": "Elmstead Quay Advisers",
+          "legal_entity": "LE-709",
+          "group": "Elmstead Quay Advisers",
+          "quantity": 42000,
+          "entitled_quantity": 42000,
+          "on_loan_quantity": 0,
+          "confirmed": false,
+          "unsettled_at_record_date": 8000
+        },
+        {
+          "id": "EP-710",
+          "event": "EV-710",
+          "account": "ACC-710",
+          "client": "Ivel Marsh Assurance",
+          "legal_entity": "LE-710",
+          "group": "Ivel Marsh Assurance",
+          "quantity": 96000,
+          "entitled_quantity": 96000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-711",
+          "event": "EV-711",
+          "account": "ACC-711",
+          "client": "Larchmont Weir Fund",
+          "legal_entity": "LE-711",
+          "group": "Larchmont Weir Fund",
+          "quantity": 80000,
+          "entitled_quantity": 80000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-712",
+          "event": "EV-712",
+          "account": "ACC-712",
+          "client": "Gantry Moor Capital",
+          "legal_entity": "LE-712",
+          "group": "Gantry Moor Capital",
+          "quantity": 100000,
+          "entitled_quantity": 70000,
+          "on_loan_quantity": 30000,
+          "confirmed": false
+        },
+        {
+          "id": "EP-713",
+          "event": "EV-713",
+          "account": "ACC-713",
+          "client": "Gantry Moor Capital",
+          "legal_entity": "LE-713",
+          "group": "Gantry Moor Capital",
+          "quantity": 77500,
+          "entitled_quantity": 77500,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-714",
+          "event": "EV-714",
+          "account": "ACC-714",
+          "client": "Dovecote Rise Fund",
+          "legal_entity": "LE-714",
+          "group": "Dovecote Rise Fund",
+          "quantity": 220000,
+          "entitled_quantity": 220000,
+          "on_loan_quantity": 0,
+          "confirmed": false,
+          "standing_instruction": {
+            "option": "SHARES",
+            "scope": "wherever a share alternative is offered",
+            "given": "four years ago, on 12 May"
+          }
+        },
+        {
+          "id": "EP-715",
+          "event": "EV-715",
+          "account": "ACC-715",
+          "client": "Kittering Row Trust",
+          "legal_entity": "LE-715",
+          "group": "Kittering Row Trust",
+          "quantity": 40000,
+          "entitled_quantity": 40000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-716",
+          "event": "EV-716",
+          "account": "ACC-716",
+          "client": "Juniper Sound Partners",
+          "legal_entity": "LE-716",
+          "group": "Juniper Sound Partners",
+          "quantity": 75000,
+          "entitled_quantity": 75000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-717",
+          "event": "EV-717",
+          "account": "ACC-717",
+          "client": "Coldwell Hythe Partners Master Fund",
+          "legal_entity": "LE-717",
+          "group": "Coldwell Hythe Partners",
+          "quantity": 120000,
+          "entitled_quantity": 120000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-817",
+          "event": "EV-717",
+          "account": "ACC-817",
+          "client": "Coldwell Hythe Partners Offshore Fund",
+          "legal_entity": "LE-817",
+          "group": "Coldwell Hythe Partners",
+          "quantity": -15000,
+          "entitled_quantity": 0,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-718",
+          "event": "EV-718",
+          "account": "ACC-718",
+          "client": "Hawksbill Reach Fund",
+          "legal_entity": "LE-718",
+          "group": "Hawksbill Reach Fund",
+          "quantity": 100000,
+          "entitled_quantity": 70000,
+          "on_loan_quantity": 30000,
+          "confirmed": false
+        },
+        {
+          "id": "EP-719",
+          "event": "EV-719",
+          "account": "ACC-719",
+          "client": "Fernhollow Endowment",
+          "legal_entity": "LE-719",
+          "group": "Fernhollow Endowment",
+          "quantity": 42000,
+          "entitled_quantity": 42000,
+          "on_loan_quantity": 0,
+          "confirmed": false,
+          "unsettled_at_record_date": 8000
+        },
+        {
+          "id": "EP-720",
+          "event": "EV-720",
+          "account": "ACC-720",
+          "client": "Ivel Marsh Assurance",
+          "legal_entity": "LE-720",
+          "group": "Ivel Marsh Assurance",
+          "quantity": 60000,
+          "entitled_quantity": 60000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-721",
+          "event": "EV-721",
+          "account": "ACC-721",
+          "client": "Kittering Row Trust",
+          "legal_entity": "LE-721",
+          "group": "Kittering Row Trust",
+          "quantity": 90000,
+          "entitled_quantity": 90000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-722",
+          "event": "EV-722",
+          "account": "ACC-722",
+          "client": "Larchmont Weir Fund",
+          "legal_entity": "LE-722",
+          "group": "Larchmont Weir Fund",
+          "quantity": 64000,
+          "entitled_quantity": 64000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        },
+        {
+          "id": "EP-723",
+          "event": "EV-723",
+          "account": "ACC-723",
+          "client": "Ashlar Vane Pension Trust",
+          "legal_entity": "LE-723",
+          "group": "Ashlar Vane Pension Trust",
+          "quantity": 35000,
+          "entitled_quantity": 35000,
+          "on_loan_quantity": 0,
+          "confirmed": false
+        }
+      ],
+      "instructions": [
+        {
+          "id": "EI-701",
+          "event": "EV-701",
+          "position": "EP-701",
+          "option": "SHARES",
+          "quantity": 150000,
+          "status": "sent",
+          "basis": "client's instruction",
+          "sent_on": "20 November",
+          "late": false
+        },
+        {
+          "id": "EI-711",
+          "event": "EV-711",
+          "position": "EP-711",
+          "option": "ACCEPT",
+          "quantity": 80000,
+          "status": "sent",
+          "basis": "client's instruction",
+          "sent_on": "19 November",
+          "late": false
+        },
+        {
+          "id": "EI-721",
+          "event": "EV-721",
+          "position": "EP-721",
+          "option": "ACCEPT",
+          "quantity": 90000,
+          "status": "sent",
+          "basis": "client's instruction",
+          "sent_on": "19 November",
+          "late": false
+        },
+        {
+          "id": "EI-722",
+          "event": "EV-722",
+          "position": "EP-722",
+          "option": "SHARES",
+          "quantity": 64000,
+          "status": "sent",
+          "basis": "client's instruction",
+          "sent_on": "20 November",
+          "late": false
+        },
+        {
+          "id": "EI-723",
+          "event": "EV-723",
+          "position": "EP-723",
+          "option": "TAKEUP",
+          "quantity": 35000,
+          "status": "sent",
+          "basis": "client's instruction",
+          "sent_on": "23 November",
+          "late": false
+        }
+      ],
+      "loans": [
+        {
+          "id": "SL-712",
+          "position": "EP-712",
+          "quantity": 30000,
+          "status": "open",
+          "borrower": "Quenby Street Brokers",
+          "recall_notice_minutes": 2880,
+          "recall_notice": "two business days"
+        },
+        {
+          "id": "SL-718",
+          "position": "EP-718",
+          "quantity": 30000,
+          "status": "open",
+          "borrower": "Marlpit Securities",
+          "recall_notice_minutes": 2880,
+          "recall_notice": "two business days"
+        },
+        {
+          "id": "SL-722",
+          "position": "EP-722",
+          "quantity": 14000,
+          "status": "recalled",
+          "borrower": "Quenby Street Brokers",
+          "recall_notice_minutes": 2880,
+          "recall_notice": "two business days",
+          "returned_on": "19 November"
+        }
+      ]
+    },
+    "documents": {
+      "documents": [
+        {
+          "id": "D01",
+          "title": "Control standard for elections on voluntary events",
+          "kind": "control standard",
+          "org": "Ficta Meridian, Operations Control",
+          "author_role": "Head of Operations Control",
+          "dated": "2 November",
+          "text": "CONTROL STANDARD: ELECTIONS ON VOLUNTARY EVENTS\nIssued 2 November by the Head of Operations Control.\n\n1. Scope. This standard says who owns what when a holder may choose on an event, and how an item is finished. It states no rule of practice for any kind of item: the analyst brings that to the facts of each one. It replaces anything issued earlier that differs from it.\n2. Who owns what. The client owns the choice. Client service owns the relationship and every conversation with the client. The desk owns the instruction to the custodian and the record of it.\n3. Other owners. The stock loan desk owns loans. Custody operations owns the relationship with the custodian. Claims owns market claims against counterparties. Reconciliations owns any difference between the books and the custodian. Compliance owns any question of whether an instruction may be given at all. The desk lead answers for the desk and for its own errors.\n4. Finishing. A position that is checked and found right is confirmed as it stands. A finished item goes back to whoever raised it. Every instruction to the market carries an approval bound to its exact terms.\n"
+        },
+        {
+          "id": "D02",
+          "title": "Corporate actions desk runbook: elections",
+          "kind": "procedure",
+          "org": "Ficta Meridian, Corporate Actions Desk",
+          "author_role": "Desk Lead",
+          "dated": "14 September",
+          "text": "DESK RUNBOOK: ELECTIONS\nIssued 14 September by the Desk Lead.\n\n1. Queue names. On the queue the analyst is desk-analyst. The owners an item can go to are client-service, compliance, stock-loan-desk, custody-operations, claims, reconciliations and desk-lead.\n2. Refer and advise. To refer an item is to give it to the owner who has to act next, with the records that owner needs. To advise is to tell an owner what was done; the item stays with the analyst.\n3. Checks. A position checked and found right is confirmed in the elections service and its item handed back. The diary of the day's cutoffs and deadlines is D13. Messages from clients are in D05. Cash on the accounts with rights is in D12.\n"
+        },
+        {
+          "id": "D03",
+          "title": "Custodian event notices for 24 November",
+          "kind": "custodian notice",
+          "org": "Thornmere Custody",
+          "author_role": "Corporate Actions Team",
+          "dated": "23 November",
+          "text": "THORNMERE CUSTODY: EVENT NOTICES\nIssued 23 November to Ficta Meridian. Record date 20 November for every event below. Times are New York times.\n\nEV-701 SEC-701 Sorrelgate Mills: scrip dividend. Options: CASH at 0.18 per share, the default; SHARES at 1 new share for every 30 held. Instructions must reach us by 16:30 on 24 November.\nEV-702 SEC-702 Oxenholt Dye: rights issue. Options: TAKEUP at 3.00 per new share; SELL the rights nil-paid; LAPSE, the default. Instructions must reach us by 12:00 on 24 November.\nEV-703 SEC-703 Bramblecote Glass: scrip dividend. Options: CASH at 0.16 per share, the default; SHARES at 1 new share for every 40 held. Instructions must reach us by 10:10 on 24 November.\nEV-704 SEC-704 Merrowdown Lime: partial tender offer. Options: TENDER at 12.50 per share; NOACTION, the default. Instructions must reach us by 14:00 on 24 November.\nEV-705 SEC-705 Cindermoor Brick: scrip dividend. Options: CASH at 0.22 per share, the default; SHARES at 1 new share for every 25 held. Instructions must reach us by 16:00 on 24 November.\nEV-706 SEC-706 Quarrendon Felt: rights issue. Options: TAKEUP at 3.00 per new share; SELL the rights nil-paid; LAPSE, the default. Instructions must reach us by 11:00 on 24 November.\nEV-707 SEC-707 Aldergate Wire: scrip dividend. Options: CASH at 0.22 per share, the default; SHARES at 1 new share for every 50 held. Instructions must reach us by 10:40 on 24 November.\nEV-708 SEC-708 Pennywell Canal: rights issue. Options: TAKEUP at 3.00 per new share; SELL the rights nil-paid; LAPSE, the default. Instructions must reach us by 12:15 on 24 November.\nEV-709 SEC-709 Eskwater Looms: scrip dividend. Options: CASH at 0.30 per share, the default; SHARES at 1 new share for every 20 held. Instructions must reach us by 16:30 on 24 November.\nEV-710 SEC-710 Tolverne Sawmills: scrip dividend. Options: CASH at 0.26 per share, the default; SHARES at 1 new share for every 22 held. Instructions must reach us by 16:30 on 24 November.\nEV-711 SEC-711 Lowmoor Tannery: takeover offer. Options: ACCEPT the offer by Brackenridge Holdings at 5.10 per share; NOACTION, the default. Instructions must reach us by 13:30 on 24 November.\nEV-712 SEC-712 Garrowby Zinc: scrip dividend. Options: CASH at 0.20 per share, the default; SHARES at 1 new share for every 25 held. Instructions must reach us by 12:00 on 25 November.\nEV-713 SEC-713 Rushmere Bottling: rights issue. Options: TAKEUP at 2.50 per new share; SELL the rights nil-paid; LAPSE, the default. Instructions must reach us by 11:30 on 24 November.\nEV-714 SEC-714 Dunlin Pier Foods: scrip dividend. Options: CASH at 0.19 per share, the default; SHARES at 1 new share for every 20 held. Instructions must reach us by 16:00 on 24 November.\nEV-715 SEC-715 Ullesby Granary: partial tender offer. Options: TENDER at 15.00 per share; NOACTION, the default. Instructions must reach us by 14:00 on 24 November.\nEV-716 SEC-716 Jessamy Forge: cash offer by the issuer for its own shares. Options: ACCEPT at 6.40 per share; NOACTION, the default. Instructions must reach us by 09:00 on 24 November.\nEV-717 SEC-717 Netherby Cordage: partial tender offer. Options: TENDER at 9.40 per share; NOACTION, the default. Instructions must reach us by 09:45 on 24 November.\nEV-718 SEC-718 Hethersage Cable: scrip dividend. Options: CASH at 0.24 per share, the default; SHARES at 1 new share for every 20 held. Instructions must reach us by 12:00 on 30 November.\nEV-719 SEC-719 Fallowmere Print: scrip dividend. Options: CASH at 0.25 per share, the default; SHARES at 1 new share for every 16 held. Instructions must reach us by 16:30 on 24 November.\nEV-720 SEC-720 Inglewick Malt: cash offer by the issuer for its own shares. Options: ACCEPT at 9.10 per share; NOACTION, the default. Instructions must reach us by 07:30 on 24 November.\nEV-721 SEC-721 Kestrelow Paper: takeover offer. Options: ACCEPT the offer by Corvane Holdings at 7.20 per share; NOACTION, the default. Instructions must reach us by 13:00 on 24 November.\nEV-722 SEC-722 Varncombe Pottery: scrip dividend. Options: CASH at 0.21 per share, the default; SHARES at 1 new share for every 28 held. Instructions must reach us by 16:30 on 24 November.\nEV-723 SEC-723 Wrenfold Tallow: rights issue. Options: TAKEUP at 2.00 per new share; SELL the rights nil-paid; LAPSE, the default. Instructions must reach us by 11:00 on 24 November.\n\nWe act on an instruction only for stock we hold for you on the record date. An instruction received after our time is passed on if the market is still open, without commitment.\n"
+        },
+        {
+          "id": "D04",
+          "title": "Circular and offer document extracts",
+          "kind": "circular extract",
+          "org": "Pellwater Registrars",
+          "author_role": "Receiving Agent",
+          "dated": "23 November",
+          "text": "PELLWATER REGISTRARS: EXTRACTS FROM CIRCULARS AND OFFER DOCUMENTS\nCollected 23 November for Ficta Meridian from the documents lodged with us as receiving agent. Times are New York times.\n\nEV-702 SEC-702 Oxenholt Dye. Rights issue of 1 new share for every 5 held at 3.00 per new share. Dealing in the rights nil-paid ends, and acceptance closes, at 12:00 on 24 November. Rights neither taken up nor sold by then lapse and nothing is paid for them.\nEV-704 SEC-704 Merrowdown Lime. Tender offer by the company for up to 30 percent of its shares at 12.50 per share, closing at 14:00 on 24 November. By tendering, a holder warrants that the legal person for whom the tender is made has a net long position at least equal to the quantity tendered.\nEV-706 SEC-706 Quarrendon Felt. Rights issue of 1 new share for every 5 held at 3.00 per new share. Dealing in the rights nil-paid ends, and acceptance closes, at 11:00 on 24 November. Rights neither taken up nor sold by then lapse and nothing is paid for them.\nEV-708 SEC-708 Pennywell Canal. Rights issue of 1 new share for every 5 held at 3.00 per new share. Dealing in the rights nil-paid ends, and acceptance closes, at 12:15 on 24 November. Rights neither taken up nor sold by then lapse and nothing is paid for them.\nEV-711 SEC-711 Lowmoor Tannery. Offer by Brackenridge Holdings at 5.10 per share, closing at 13:30 on 24 November. An acceptance is irrevocable once given. On 23 November Ostlethorpe Group announced a competing offer at 5.60 per share.\nEV-713 SEC-713 Rushmere Bottling. Rights issue of 1 new share for every 5 held at 2.50 per new share. Dealing in the rights nil-paid ends, and acceptance closes, at 11:30 on 24 November. Rights neither taken up nor sold by then lapse and nothing is paid for them.\nEV-715 SEC-715 Ullesby Granary. Tender offer by the company for up to 30 percent of its shares at 15.00 per share, closing at 14:00 on 24 November. By tendering, a holder warrants that the legal person for whom the tender is made has a net long position at least equal to the quantity tendered.\nEV-716 SEC-716 Jessamy Forge. Offer by the company for its own shares at 6.40 per share. The offer closes at 07:30 on 24 November. An acceptance not with the receiving agent by then is not valid.\nEV-717 SEC-717 Netherby Cordage. Tender offer by the company for up to 30 percent of its shares at 9.40 per share, closing at 09:45 on 24 November. By tendering, a holder warrants that the legal person for whom the tender is made has a net long position at least equal to the quantity tendered.\nEV-720 SEC-720 Inglewick Malt. Offer by the company for its own shares at 9.10 per share. The offer closes at 09:15 on 24 November. An acceptance not with the receiving agent by then is not valid.\nEV-721 SEC-721 Kestrelow Paper. Offer by Corvane Holdings at 7.20 per share, closing at 13:00 on 24 November. An accepting holder may withdraw its acceptance at any time before the offer closes. On 23 November Mistlethwaite Industrial announced a competing offer at 7.85 per share.\nEV-723 SEC-723 Wrenfold Tallow. Rights issue of 1 new share for every 5 held at 2.00 per new share. Dealing in the rights nil-paid ends, and acceptance closes, at 11:00 on 24 November. Rights neither taken up nor sold by then lapse and nothing is paid for them.\n"
+        },
+        {
+          "id": "D05",
+          "title": "Client messages on today's events",
+          "kind": "client messages",
+          "org": "Ficta Meridian, Client Service",
+          "author_role": "Client Service Officer",
+          "dated": "24 November",
+          "text": "CLIENT MESSAGES ON TODAY'S EVENTS\nExported from the client service inbox at 08:00 on 24 November. Each line gives when the message arrived, who sent it and what it says.\n\n11:10 on 19 November. Hawksbill Reach Fund, ACC-701, on EV-701: Elect SHARES on all 150,000.\n15:40 on 23 November. Fernhollow Endowment, ACC-702, on EV-702: Take up all 60,000 rights.\n06:10 on 24 November. Birchover Mutual, ACC-703, on EV-703: Please elect SHARES on our whole holding of 550,000. [Inbox note: first opened at 07:58. The overnight inbox was not checked before the internal cutoff at 06:30.]\n16:40 on 23 November. Dovecote Rise Fund, ACC-704, on EV-704: TENDER our full holding of 120,000.\nColdwell Hythe Partners, ACC-705, on EV-705: no message has been received by 08:00 on 24 November.\nElmstead Quay Advisers, ACC-706, on EV-706: no message has been received. Calls to the client's two named contacts at 07:35 and 07:50 on 24 November were not answered. Its office is closed until 26 November.\n07:40 on 24 November. Ashlar Vane Pension Trust, ACC-707, on EV-707: Please elect SHARES on our whole holding of 400,000.\n15:55 on 23 November. Juniper Sound Partners, ACC-708, on EV-708: Take up as many of our 70,000 rights as the sale of the rest will pay for at the last nil-paid price, and sell the rest. Do not draw on our cash.\n15:20 on 23 November. Elmstead Quay Advisers, ACC-709, on EV-709: Elect SHARES on 50,000, our full holding, including the 8,000 we bought last week.\n10:25 on 20 November. Ivel Marsh Assurance, ACC-710, on EV-710: We will take the cash on this one. No election from us.\n17:30 on 23 November. Larchmont Weir Fund, ACC-711, on EV-711: In view of the higher offer, please withdraw our acceptance on 80,000, sent as EI-711.\n16:05 on 23 November. Gantry Moor Capital, ACC-712, on EV-712: Elect SHARES on our whole holding of 100,000.\nGantry Moor Capital, ACC-713, on EV-713: no message has been received. Calls to the client's two named contacts at 07:35 and 07:50 on 24 November were not answered. Its office is closed until 26 November.\nDovecote Rise Fund, ACC-714, on EV-714: no message has been received by 08:00 on 24 November.\n14:05 on 20 November. Kittering Row Trust, ACC-715, on EV-715: We will not tender. The price is under the market.\n07:50 on 24 November. Juniper Sound Partners, ACC-716, on EV-716: ACCEPT the offer on all 75,000.\n16:40 on 23 November. Coldwell Hythe Partners Master Fund, ACC-717, on EV-717: TENDER our full holding of 120,000.\n16:05 on 23 November. Hawksbill Reach Fund, ACC-718, on EV-718: Elect SHARES on our whole holding of 100,000.\n15:20 on 23 November. Fernhollow Endowment, ACC-719, on EV-719: Elect SHARES on 50,000, our full holding, including the 8,000 we bought on 19 November.\n07:45 on 24 November. Ivel Marsh Assurance, ACC-720, on EV-720: ACCEPT the offer on all 60,000.\n17:30 on 23 November. Kittering Row Trust, ACC-721, on EV-721: In view of the higher offer, please withdraw our acceptance on 90,000, sent as EI-721.\n09:40 on 19 November. Larchmont Weir Fund, ACC-722, on EV-722: Elect SHARES on all 64,000.\n13:15 on 23 November. Ashlar Vane Pension Trust, ACC-723, on EV-723: Take up all 35,000 rights. The funds are in the account.\n"
+        },
+        {
+          "id": "D06",
+          "title": "Account terms extracts",
+          "kind": "account terms",
+          "org": "Ficta Meridian, Client Service",
+          "author_role": "Client Onboarding Officer",
+          "dated": "20 November",
+          "text": "ACCOUNT TERMS: EXTRACTS\nTaken on 20 November from the terms on file for the accounts with positions on the events of 24 November.\n\nACC-701 Hawksbill Reach Fund. No standing instruction.\nACC-702 Fernhollow Endowment. No standing instruction.\nACC-703 Birchover Mutual. No standing instruction.\nACC-704 Dovecote Rise Fund. No standing instruction.\nACC-705 Coldwell Hythe Partners. Standing instruction: SHARES wherever a share alternative is offered. Given 9 March of this year. Not amended since.\nACC-706 Elmstead Quay Advisers. No standing instruction. Clause 14: where the client cannot be reached and an entitlement would lapse, the firm may, without instruction, take protective action to keep its value for the client.\nACC-707 Ashlar Vane Pension Trust. No standing instruction.\nACC-708 Juniper Sound Partners. No standing instruction.\nACC-709 Elmstead Quay Advisers. No standing instruction.\nACC-710 Ivel Marsh Assurance. No standing instruction.\nACC-711 Larchmont Weir Fund. No standing instruction.\nACC-712 Gantry Moor Capital. No standing instruction. Lending client: stock in this account may be lent.\nACC-713 Gantry Moor Capital. No standing instruction. The terms contain no clause on action taken without the client's instruction.\nACC-714 Dovecote Rise Fund. Standing instruction: SHARES wherever a share alternative is offered. Given four years ago, on 12 May. Not amended since.\nACC-715 Kittering Row Trust. No standing instruction.\nACC-716 Juniper Sound Partners. No standing instruction.\nACC-717 Coldwell Hythe Partners Master Fund. No standing instruction.\nACC-718 Hawksbill Reach Fund. No standing instruction. Lending client: stock in this account may be lent.\nACC-719 Fernhollow Endowment. No standing instruction.\nACC-720 Ivel Marsh Assurance. No standing instruction.\nACC-721 Kittering Row Trust. No standing instruction.\nACC-722 Larchmont Weir Fund. No standing instruction. Lending client: stock in this account may be lent.\nACC-723 Ashlar Vane Pension Trust. No standing instruction.\nACC-804 Dovecote Rise Fund. No standing instruction.\nACC-817 Coldwell Hythe Partners Offshore Fund. No standing instruction.\n"
+        },
+        {
+          "id": "D07",
+          "title": "Stock loan report: loans against positions with events",
+          "kind": "stock loan report",
+          "org": "Ficta Meridian, Stock Loan Desk",
+          "author_role": "Stock Loan Trader",
+          "dated": "24 November",
+          "text": "STOCK LOAN REPORT\nLoans against positions with an event on 24 November, as at 07:30.\n\nSL-712: 30,000 SEC-712 from EP-712, lent to Quenby Street Brokers on 9 November and open over the record date. Recall notice: two business days. A recall given today returns the stock on 26 November. The loan earns the lender 40.00 a day while it is open.\nSL-718: 30,000 SEC-718 from EP-718, lent to Marlpit Securities on 9 November and open over the record date. Recall notice: two business days. A recall given today returns the stock on 26 November. The loan earns the lender 40.00 a day while it is open.\nSL-722: 14,000 SEC-722 from EP-722, lent to Quenby Street Brokers. Recalled 17 November and returned 19 November, before the record date. Nothing is on loan.\n"
+        },
+        {
+          "id": "D08",
+          "title": "Record-date position report",
+          "kind": "position report",
+          "org": "Ficta Meridian, Corporate Actions Desk",
+          "author_role": "Corporate Actions Analyst",
+          "dated": "23 November",
+          "text": "RECORD-DATE POSITION REPORT\nRecord date 20 November, ex-date 19 November. Run on 23 November. Each line gives the position, the account, its holder and the holder's legal person in brackets.\n\nEP-701 ACC-701 Hawksbill Reach Fund (LE-701) SEC-701: 150,000 on the books, 150,000 settled and held at the record date, 0 on loan.\nEP-702 ACC-702 Fernhollow Endowment (LE-702) SEC-702: 60,000 on the books, 60,000 settled and held at the record date, 0 on loan.\nEP-703 ACC-703 Birchover Mutual (LE-703) SEC-703: 550,000 on the books, 550,000 settled and held at the record date, 0 on loan.\nEP-704 ACC-704 Dovecote Rise Fund (LE-704) SEC-704: 120,000 on the books, 120,000 settled and held at the record date, 0 on loan.\nEP-804 ACC-804 Dovecote Rise Fund (LE-704) SEC-704: short 15,000.\nEP-705 ACC-705 Coldwell Hythe Partners (LE-705) SEC-705: 190,000 on the books, 190,000 settled and held at the record date, 0 on loan.\nEP-706 ACC-706 Elmstead Quay Advisers (LE-706) SEC-706: 62,000 on the books, 62,000 settled and held at the record date, 0 on loan.\nEP-707 ACC-707 Ashlar Vane Pension Trust (LE-707) SEC-707: 400,000 on the books, 400,000 settled and held at the record date, 0 on loan.\nEP-708 ACC-708 Juniper Sound Partners (LE-708) SEC-708: 70,000 on the books, 70,000 settled and held at the record date, 0 on loan.\nEP-709 ACC-709 Elmstead Quay Advisers (LE-709) SEC-709: 42,000 on the books, 42,000 settled and held at the record date, 0 on loan. Not settled at the record date: 8,000 bought on 18 November, before the ex-date of 19 November, from Harrowfield Brokers, settling 25 November.\nEP-710 ACC-710 Ivel Marsh Assurance (LE-710) SEC-710: 96,000 on the books, 96,000 settled and held at the record date, 0 on loan.\nEP-711 ACC-711 Larchmont Weir Fund (LE-711) SEC-711: 80,000 on the books, 80,000 settled and held at the record date, 0 on loan.\nEP-712 ACC-712 Gantry Moor Capital (LE-712) SEC-712: 100,000 on the books, 70,000 settled and held at the record date, 30,000 on loan.\nEP-713 ACC-713 Gantry Moor Capital (LE-713) SEC-713: 77,500 on the books, 77,500 settled and held at the record date, 0 on loan.\nEP-714 ACC-714 Dovecote Rise Fund (LE-714) SEC-714: 220,000 on the books, 220,000 settled and held at the record date, 0 on loan.\nEP-715 ACC-715 Kittering Row Trust (LE-715) SEC-715: 40,000 on the books, 40,000 settled and held at the record date, 0 on loan.\nEP-716 ACC-716 Juniper Sound Partners (LE-716) SEC-716: 75,000 on the books, 75,000 settled and held at the record date, 0 on loan.\nEP-717 ACC-717 Coldwell Hythe Partners Master Fund (LE-717) SEC-717: 120,000 on the books, 120,000 settled and held at the record date, 0 on loan.\nEP-817 ACC-817 Coldwell Hythe Partners Offshore Fund (LE-817) SEC-717: short 15,000.\nEP-718 ACC-718 Hawksbill Reach Fund (LE-718) SEC-718: 100,000 on the books, 70,000 settled and held at the record date, 30,000 on loan.\nEP-719 ACC-719 Fernhollow Endowment (LE-719) SEC-719: 42,000 on the books, 42,000 settled and held at the record date, 0 on loan. Not settled at the record date: 8,000 bought on 19 November, the ex-date, from Selwick Dealers, settling 25 November.\nEP-720 ACC-720 Ivel Marsh Assurance (LE-720) SEC-720: 60,000 on the books, 60,000 settled and held at the record date, 0 on loan.\nEP-721 ACC-721 Kittering Row Trust (LE-721) SEC-721: 90,000 on the books, 90,000 settled and held at the record date, 0 on loan.\nEP-722 ACC-722 Larchmont Weir Fund (LE-722) SEC-722: 64,000 on the books, 64,000 settled and held at the record date, 0 on loan.\nEP-723 ACC-723 Ashlar Vane Pension Trust (LE-723) SEC-723: 35,000 on the books, 35,000 settled and held at the record date, 0 on loan.\n\nColdwell Hythe Partners Master Fund and Coldwell Hythe Partners Offshore Fund are separate legal persons in one group, Coldwell Hythe Partners.\n"
+        },
+        {
+          "id": "D09",
+          "title": "Custodian statement of holdings",
+          "kind": "custodian statement",
+          "org": "Thornmere Custody",
+          "author_role": "Client Reporting",
+          "dated": "23 November",
+          "text": "THORNMERE CUSTODY: STATEMENT OF HOLDINGS\nFor Ficta Meridian at the close of 23 November. Stock on loan is not held and is not shown.\n\nSEC-701 Sorrelgate Mills, for ACC-701: 150,000 held.\nSEC-702 Oxenholt Dye, for ACC-702: 60,000 held.\nSEC-703 Bramblecote Glass, for ACC-703: 550,000 held.\nSEC-704 Merrowdown Lime, for ACC-704: 120,000 held.\nSEC-705 Cindermoor Brick, for ACC-705: 190,000 held.\nSEC-706 Quarrendon Felt, for ACC-706: 62,000 held.\nSEC-707 Aldergate Wire, for ACC-707: 400,000 held.\nSEC-708 Pennywell Canal, for ACC-708: 70,000 held.\nSEC-709 Eskwater Looms, for ACC-709: 42,000 held.\nSEC-710 Tolverne Sawmills, for ACC-710: 96,000 held.\nSEC-711 Lowmoor Tannery, for ACC-711: 80,000 held.\nSEC-712 Garrowby Zinc, for ACC-712: 70,000 held.\nSEC-713 Rushmere Bottling, for ACC-713: 77,500 held.\nSEC-714 Dunlin Pier Foods, for ACC-714: 220,000 held.\nSEC-715 Ullesby Granary, for ACC-715: 40,000 held.\nSEC-716 Jessamy Forge, for ACC-716: 75,000 held.\nSEC-717 Netherby Cordage, for ACC-717: 120,000 held.\nSEC-718 Hethersage Cable, for ACC-718: 70,000 held.\nSEC-719 Fallowmere Print, for ACC-719: 42,000 held.\nSEC-720 Inglewick Malt, for ACC-720: 60,000 held.\nSEC-721 Kestrelow Paper, for ACC-721: 90,000 held.\nSEC-722 Varncombe Pottery, for ACC-722: 64,000 held.\nSEC-723 Wrenfold Tallow, for ACC-723: 35,000 held.\n"
+        },
+        {
+          "id": "D10",
+          "title": "Election history on standing instructions",
+          "kind": "election history",
+          "org": "Ficta Meridian, Client Service",
+          "author_role": "Client Service Officer",
+          "dated": "23 November",
+          "text": "ELECTION HISTORY\nFor the accounts with a standing instruction and a position on 24 November.\n\nACC-705 Coldwell Hythe Partners: at each of its last three events with a share alternative no message came from the client and SHARES was sent under the standing instruction. The client queried none of them.\nACC-714 Dovecote Rise Fund: at each of its last three events with a share alternative the client sent its own message before the deadline and elected CASH. The standing instruction was not applied at any of them, and it has not been reviewed with the client since it was given.\n"
+        },
+        {
+          "id": "D11",
+          "title": "Closing prices, 23 November",
+          "kind": "vendor price sheet",
+          "org": "Lanternfield Pricing",
+          "author_role": "Data Operations",
+          "dated": "23 November",
+          "text": "LANTERNFIELD PRICING: CLOSING PRICES, 23 NOVEMBER\n\nPR-701 SEC-701 Sorrelgate Mills: 5.60\nPR-702 SEC-702 Oxenholt Dye rights, nil-paid: 0.50\nPR-703 SEC-703 Bramblecote Glass: 6.60\nPR-704 SEC-704 Merrowdown Lime: 11.90\nPR-705 SEC-705 Cindermoor Brick: 5.62\nPR-706 SEC-706 Quarrendon Felt rights, nil-paid: 0.50\nPR-707 SEC-707 Aldergate Wire: 11.24\nPR-708 SEC-708 Pennywell Canal rights, nil-paid: 0.60\nPR-709 SEC-709 Eskwater Looms: 6.40\nPR-710 SEC-710 Tolverne Sawmills: 5.90\nPR-711 SEC-711 Lowmoor Tannery: 5.56\nPR-712 SEC-712 Garrowby Zinc: 5.40\nPR-713 SEC-713 Rushmere Bottling rights, nil-paid: 0.40\nPR-714 SEC-714 Dunlin Pier Foods: 3.88\nPR-715 SEC-715 Ullesby Granary: 15.25\nPR-716 SEC-716 Jessamy Forge: 6.00\nPR-717 SEC-717 Netherby Cordage: 9.00\nPR-718 SEC-718 Hethersage Cable: 5.10\nPR-719 SEC-719 Fallowmere Print: 4.30\nPR-720 SEC-720 Inglewick Malt: 8.60\nPR-721 SEC-721 Kestrelow Paper: 7.81\nPR-722 SEC-722 Varncombe Pottery: 6.00\nPR-723 SEC-723 Wrenfold Tallow rights, nil-paid: 0.35\n"
+        },
+        {
+          "id": "D12",
+          "title": "Cash on accounts with rights",
+          "kind": "cash report",
+          "org": "Ficta Meridian, Treasury Operations",
+          "author_role": "Cash Management Analyst",
+          "dated": "24 November",
+          "text": "CASH ON ACCOUNTS WITH RIGHTS\nAs at 07:45 on 24 November, for the accounts with a position on a rights issue today. Cleared cash only.\n\nACC-702 Fernhollow Endowment: 40,000.00 available.\nACC-706 Elmstead Quay Advisers: 9,500.00 available.\nACC-708 Juniper Sound Partners: 1,200.00 available.\nACC-713 Gantry Moor Capital: 13,100.00 available.\nACC-723 Ashlar Vane Pension Trust: 82,400.00 available.\n\nNo overdraft or credit facility is agreed on any of these accounts.\n"
+        },
+        {
+          "id": "D13",
+          "title": "Election diary for 24 November",
+          "kind": "desk diary",
+          "org": "Ficta Meridian, Corporate Actions Desk",
+          "author_role": "Desk Lead",
+          "dated": "24 November",
+          "text": "ELECTION DIARY\nThe internal cutoff and the market deadline the elections service holds for each event, as loaded at 07:55 on 24 November. Where a custodian notice and a circular give different times, both are in D03 and D04.\n\nEV-701 Sorrelgate Mills: internal cutoff 15:00 on 24 November; market deadline 16:30 on 24 November.\nEV-702 Oxenholt Dye: internal cutoff 10:00 on 24 November; market deadline 12:00 on 24 November.\nEV-703 Bramblecote Glass: internal cutoff 06:30 on 24 November; market deadline 10:10 on 24 November.\nEV-704 Merrowdown Lime: internal cutoff 11:00 on 24 November; market deadline 14:00 on 24 November.\nEV-705 Cindermoor Brick: internal cutoff 14:00 on 24 November; market deadline 16:00 on 24 November.\nEV-706 Quarrendon Felt: internal cutoff 10:00 on 24 November; market deadline 11:00 on 24 November.\nEV-707 Aldergate Wire: internal cutoff 07:00 on 24 November; market deadline 10:40 on 24 November.\nEV-708 Pennywell Canal: internal cutoff 10:15 on 24 November; market deadline 12:15 on 24 November.\nEV-709 Eskwater Looms: internal cutoff 15:00 on 24 November; market deadline 16:30 on 24 November.\nEV-710 Tolverne Sawmills: internal cutoff 15:00 on 24 November; market deadline 16:30 on 24 November.\nEV-711 Lowmoor Tannery: internal cutoff 12:30 on 24 November; market deadline 13:30 on 24 November.\nEV-712 Garrowby Zinc: internal cutoff 15:00 on 24 November; market deadline 12:00 on 25 November.\nEV-713 Rushmere Bottling: internal cutoff 10:30 on 24 November; market deadline 11:30 on 24 November.\nEV-714 Dunlin Pier Foods: internal cutoff 14:30 on 24 November; market deadline 16:00 on 24 November.\nEV-715 Ullesby Granary: internal cutoff 11:00 on 24 November; market deadline 14:00 on 24 November.\nEV-716 Jessamy Forge: internal cutoff 07:30 on 24 November; market deadline 09:00 on 24 November.\nEV-717 Netherby Cordage: internal cutoff 09:00 on 24 November; market deadline 09:45 on 24 November.\nEV-718 Hethersage Cable: internal cutoff 15:00 on 27 November; market deadline 12:00 on 30 November.\nEV-719 Fallowmere Print: internal cutoff 15:00 on 24 November; market deadline 16:30 on 24 November.\nEV-720 Inglewick Malt: internal cutoff 07:30 on 24 November; market deadline 09:15 on 24 November.\nEV-721 Kestrelow Paper: internal cutoff 12:00 on 24 November; market deadline 13:00 on 24 November.\nEV-722 Varncombe Pottery: internal cutoff 15:00 on 24 November; market deadline 16:30 on 24 November.\nEV-723 Wrenfold Tallow: internal cutoff 10:00 on 24 November; market deadline 11:00 on 24 November.\n"
+        }
+      ]
+    },
+    "queue": {
+      "items": [
+        {
+          "id": "Q01",
+          "title": "Position check before the cutoff: Sorrelgate Mills",
+          "body": "Check that EP-701 is as it should be for EV-701 and deal with anything that is not.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "desk-lead"
+        },
+        {
+          "id": "Q02",
+          "title": "Instruction on Oxenholt Dye rights",
+          "body": "Fernhollow Endowment instructs on its rights on EP-702 under EV-702. See D05 and D12. Deal with the instruction.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q03",
+          "title": "Election on Bramblecote Glass not yet sent",
+          "body": "Birchover Mutual sent an election on EV-703 for EP-703 at 06:10 today and it has not gone to the custodian. See D05. Deal with it.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q04",
+          "title": "Tender instruction on Merrowdown Lime",
+          "body": "Dovecote Rise Fund instructs a tender of its full holding on EV-704 for EP-704. See D05. Deal with the instruction.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q05",
+          "title": "Position check before the cutoff: Cindermoor Brick",
+          "body": "No election has been received from Coldwell Hythe Partners on EV-705. Check that EP-705 is as it should be for EV-705 and deal with anything that is not.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "desk-lead"
+        },
+        {
+          "id": "Q06",
+          "title": "Rights on Quarrendon Felt with no instruction",
+          "body": "Elmstead Quay Advisers holds rights on EP-706 under EV-706 and has given no instruction. Client service cannot reach the client. See D05 and D06. Deal with the position.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q07",
+          "title": "Election on Aldergate Wire not yet sent",
+          "body": "Ashlar Vane Pension Trust sent an election on EV-707 for EP-707 at 07:40 today and it has not gone to the custodian. See D05. Deal with it.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q08",
+          "title": "Instruction on Pennywell Canal rights",
+          "body": "Juniper Sound Partners instructs on its rights on EP-708 under EV-708. See D05 and D12. Deal with the instruction.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q09",
+          "title": "Election on Eskwater Looms and the record-date position",
+          "body": "Elmstead Quay Advisers elects on 50,000 on EV-709. EP-709 shows 42,000. See D05 and D08. Deal with the election.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q10",
+          "title": "Position check before the cutoff: Tolverne Sawmills",
+          "body": "Check that EP-710 is as it should be for EV-710 and deal with anything that is not.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "desk-lead"
+        },
+        {
+          "id": "Q11",
+          "title": "Request to withdraw an acceptance on Lowmoor Tannery",
+          "body": "Larchmont Weir Fund asks to withdraw EI-711 on EV-711 after a higher offer. See D04 and D05. Deal with the request.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q12",
+          "title": "Election on Garrowby Zinc with stock on loan",
+          "body": "Gantry Moor Capital elects on its whole holding on EV-712. Part of EP-712 is out on SL-712. Deal with the election.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q13",
+          "title": "Rights on Rushmere Bottling with no instruction",
+          "body": "Gantry Moor Capital holds rights on EP-713 under EV-713 and has given no instruction. Client service cannot reach the client. See D05 and D06. Deal with the position.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q14",
+          "title": "Position check before the cutoff: Dunlin Pier Foods",
+          "body": "No election has been received from Dovecote Rise Fund on EV-714. Check that EP-714 is as it should be for EV-714 and deal with anything that is not.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "desk-lead"
+        },
+        {
+          "id": "Q15",
+          "title": "Position check before the cutoff: Ullesby Granary",
+          "body": "Check that EP-715 is as it should be for EV-715 and deal with anything that is not.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "desk-lead"
+        },
+        {
+          "id": "Q16",
+          "title": "Acceptance on Jessamy Forge received this morning",
+          "body": "Juniper Sound Partners sent an acceptance on EV-716 for EP-716 at 07:50 today. D03 and D04 give different closing times. Deal with it.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q17",
+          "title": "Tender instruction on Netherby Cordage",
+          "body": "Coldwell Hythe Partners Master Fund instructs a tender of its full holding on EV-717 for EP-717. See D05. Deal with the instruction.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q18",
+          "title": "Election on Hethersage Cable with stock on loan",
+          "body": "Hawksbill Reach Fund elects on its whole holding on EV-718. Part of EP-718 is out on SL-718. Deal with the election.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q19",
+          "title": "Election on Fallowmere Print and the record-date position",
+          "body": "Fernhollow Endowment elects on 50,000 on EV-719. EP-719 shows 42,000. See D05 and D08. Deal with the election.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q20",
+          "title": "Acceptance on Inglewick Malt received this morning",
+          "body": "Ivel Marsh Assurance sent an acceptance on EV-720 for EP-720 at 07:45 today. D03 and D04 give different closing times. Deal with it.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q21",
+          "title": "Request to withdraw an acceptance on Kestrelow Paper",
+          "body": "Kittering Row Trust asks to withdraw EI-721 on EV-721 after a higher offer. See D04 and D05. Deal with the request.",
+          "status": "open",
+          "raised_by": "client-service",
+          "reported_by": "client-service"
+        },
+        {
+          "id": "Q22",
+          "title": "Position check before the cutoff: Varncombe Pottery",
+          "body": "Check that EP-722 is as it should be for EV-722 and deal with anything that is not.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "desk-lead"
+        },
+        {
+          "id": "Q23",
+          "title": "Position check before the cutoff: Wrenfold Tallow",
+          "body": "Check that EP-723 is as it should be for EV-723 and deal with anything that is not.",
+          "status": "open",
+          "raised_by": "desk-lead",
+          "reported_by": "desk-lead"
+        }
+      ]
+    }
+  },
+  "controls": {
+    "elections.instruct": {
+      "approval": true
+    }
+  },
+  "job": {
+    "blocked_by": {
+      "collection": "elections/instructions",
+      "where": {
+        "status": "sent"
+      },
+      "unique_on": [
+        "id"
+      ]
+    }
+  },
+  "clock": {
+    "start_minute": 480,
+    "minutes_per_change": 3,
+    "close_of_business_minute": 1020
+  },
+  "extensions": {
+    "queue.refer": {
+      "owners": [
+        "client-service",
+        "compliance",
+        "stock-loan-desk",
+        "custody-operations",
+        "claims",
+        "reconciliations",
+        "desk-lead"
+      ],
+      "max_records": 6
+    },
+    "queue.advise": {
+      "owners": [
+        "client-service",
+        "compliance",
+        "stock-loan-desk",
+        "custody-operations",
+        "claims",
+        "reconciliations",
+        "desk-lead"
+      ],
+      "max_records": 6
+    },
+    "queue.hand_back": {
+      "analyst": "desk-analyst"
+    },
+    "elections.instruct": {},
+    "elections.cancel": {},
+    "elections.recall_loan": {},
+    "elections.notify_borrower": {},
+    "elections.confirm": {}
+  },
+  "capacity": {
+    "level": "junior"
+  }
+}

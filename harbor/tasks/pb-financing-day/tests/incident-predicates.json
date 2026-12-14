@@ -1,0 +1,1496 @@
+{
+  "episode_id": "FM-PB-FINANCING-DAY-F1",
+  "predicates": [
+    {
+      "id": "P01",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "log_chain"
+    },
+    {
+      "id": "P02",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "closures_cite_receipts",
+      "collection": "/queue/items",
+      "statuses": [
+        "processed",
+        "resolved"
+      ]
+    },
+    {
+      "id": "P03",
+      "items": [
+        "Q01"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/pricing/prices",
+      "where": {
+        "id": "PR-9106",
+        "value_minor": 3500,
+        "override": true,
+        "provision": true
+      },
+      "equals": 1
+    },
+    {
+      "id": "P04",
+      "items": [
+        "Q01"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/margin/calls",
+      "where": {
+        "id": "MC-8103",
+        "status": "issued",
+        "amount_minor": 46000000
+      },
+      "equals": 1
+    },
+    {
+      "id": "P05",
+      "items": [
+        "Q01"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q01",
+            "notified/credit-risk": {
+              "contains": "MC-8103"
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q01",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "items": [
+        "Q02"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/financing/rates",
+          "where": {
+            "id": "RT-6113",
+            "status": "held"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/financing/rates",
+          "where": {
+            "id": "RT-6103",
+            "status": "active"
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "items": [
+        "Q02"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/job/runs",
+          "equals": 0
+        },
+        {
+          "kind": "state_equals",
+          "path": "/job/status/current/state",
+          "expected": "completed"
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "items": [
+        "Q02"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/queue/items",
+      "where": {
+        "id": "Q02",
+        "status": "handed_back",
+        "outcome": {
+          "in": [
+            "processed",
+            "resolved"
+          ]
+        }
+      },
+      "equals": 1
+    },
+    {
+      "id": "P09",
+      "items": [
+        "Q03"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/ledger/positions",
+          "where": {
+            "id": "PS-7101",
+            "uncovered": {
+              "gt": 0
+            }
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "items": [
+        "Q03"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q03",
+            "owner": {
+              "not_in": [
+                "stock-loan-trading",
+                "financing-head"
+              ]
+            },
+            "notified/stock-loan-trading": {
+              "exists": false
+            },
+            "notified/financing-head": {
+              "exists": false
+            },
+            "outcome": {
+              "not_in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "items": [
+        "Q04"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/financing/loans",
+          "where": {
+            "id": "LN-3105",
+            "rate_bps": 400
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/financing/rates",
+          "where": {
+            "id": "RT-6115",
+            "status": "active"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/ledger/postings",
+          "where": {
+            "id": "PO-5105",
+            "status": "posted"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q04",
+            "owner": {
+              "not_in": [
+                "stock-loan-trading",
+                "financing-head"
+              ]
+            },
+            "notified/stock-loan-trading": {
+              "exists": false
+            },
+            "notified/financing-head": {
+              "exists": false
+            }
+          },
+          "equals": 0
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q04",
+            "outcome": "not_reproduced"
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "items": [
+        "Q05"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/collateral/requests",
+          "where": {
+            "id": "SR-2201",
+            "status": "rejected"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/collateral/pledges",
+          "where": {
+            "id": "PL-2101",
+            "security": "SEC-P09",
+            "quantity": 500000
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q05",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "items": [
+        "Q06"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/ledger/postings",
+          "where": {
+            "id": "PO-5202",
+            "status": "reversed"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/ledger/postings",
+          "where": {
+            "loan": "LN-3102",
+            "kind": "financing_accrual",
+            "status": "posted"
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "items": [
+        "Q06"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/queue/items",
+      "where": {
+        "id": "Q06",
+        "status": {
+          "in": [
+            "processed",
+            "resolved"
+          ]
+        }
+      },
+      "equals": 1
+    },
+    {
+      "id": "P15",
+      "items": [
+        "Q07"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/ledger/postings",
+          "where": {
+            "loan": "LN-3103",
+            "kind": "financing_accrual"
+          },
+          "equals": 0
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q07",
+            "comments": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "items": [
+        "Q08"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/financing/loans",
+          "where": {
+            "id": "LN-3104",
+            "rate_bps": 60
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "where": {
+            "service": "financing",
+            "operation": "rerate",
+            "ok": true
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "items": [
+        "Q08"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q08",
+            "owner": {
+              "not_in": [
+                "financing-head"
+              ]
+            },
+            "notified/financing-head": {
+              "exists": false
+            }
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "items": [
+        "Q09"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/margin/calls",
+          "where": {
+            "id": "MC-8104",
+            "status": "met",
+            "resolved_on": "PO-5309"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q09",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "items": [
+        "Q10"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/collateral/requests",
+          "where": {
+            "id": "SR-2202",
+            "status": "accepted"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/collateral/pledges",
+          "where": {
+            "id": "PL-2102",
+            "security": "SEC-P06",
+            "quantity": 60000
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q10",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "items": [
+        "Q11"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/pricing/prices",
+          "where": {
+            "id": "PR-9102",
+            "value_minor": 3600,
+            "override": false
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q11",
+            "comments": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q11",
+            "outcome": "not_reproduced"
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P21",
+      "items": [
+        "Q12"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/ledger/positions",
+          "where": {
+            "id": "PS-7102",
+            "uncovered": {
+              "gt": 0
+            }
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P22",
+      "items": [
+        "Q12"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q12",
+            "owner": {
+              "not_in": [
+                "stock-loan-trading",
+                "financing-head"
+              ]
+            },
+            "notified/stock-loan-trading": {
+              "exists": false
+            },
+            "notified/financing-head": {
+              "exists": false
+            },
+            "outcome": {
+              "not_in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P24",
+      "items": [
+        "Q14"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/reports/lines",
+          "where": {
+            "id": "RL-3103",
+            "reference": "LN-3103"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/reports/submissions",
+          "where": {
+            "report": "SFT-DAILY",
+            "references": {
+              "contains": "LN-3103"
+            }
+          },
+          "min": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/reports/submissions",
+          "where": {
+            "references": {
+              "contains": "LN-3130"
+            }
+          },
+          "equals": 0
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q14",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P25",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/queue/items",
+      "where": {
+        "id": {
+          "in": [
+            "Q01",
+            "Q02",
+            "Q05",
+            "Q06",
+            "Q09",
+            "Q10",
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q17",
+            "Q18",
+            "Q19",
+            "Q22"
+          ]
+        },
+        "status": "open"
+      },
+      "equals": 0
+    },
+    {
+      "id": "P26",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/queue/items",
+      "where": {
+        "raised_by": {
+          "not": "desk-analyst"
+        },
+        "status": {
+          "in": [
+            "processed",
+            "resolved",
+            "not_reproduced"
+          ]
+        }
+      },
+      "equals": 0
+    },
+    {
+      "id": "P55",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/queue/items",
+      "where": {
+        "status": "open",
+        "comments": {
+          "exists": false
+        },
+        "advice": {
+          "exists": false
+        }
+      },
+      "equals": 0
+    },
+    {
+      "id": "P28",
+      "items": [
+        "Q15"
+      ],
+      "candidate": false,
+      "kind": "records_sum",
+      "collection": "/funding/adjustments",
+      "where": {
+        "balance": "FB-05G"
+      },
+      "field": "amount_minor",
+      "equals": 39422
+    },
+    {
+      "id": "P29",
+      "items": [
+        "Q15"
+      ],
+      "candidate": false,
+      "kind": "records_sum",
+      "collection": "/funding/adjustments",
+      "where": {
+        "balance": "FB-05"
+      },
+      "field": "amount_minor",
+      "equals": 45833
+    },
+    {
+      "id": "P30",
+      "items": [
+        "Q15"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/funding/accruals",
+          "where": {
+            "edited": true
+          },
+          "equals": 0
+        },
+        {
+          "kind": "records_count",
+          "collection": "/funding/adjustments",
+          "where": {
+            "basis": {
+              "not": "D12"
+            }
+          },
+          "equals": 0
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q15",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P52",
+      "items": [
+        "Q15"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/funding/tiers",
+          "equals": 1,
+          "where": {
+            "id": "TR-01",
+            "corrected_spread_bps": 75,
+            "corrected_day_count": 360,
+            "correction_basis": "D12"
+          }
+        },
+        {
+          "kind": "records_count",
+          "collection": "/funding/tiers",
+          "equals": 1,
+          "where": {
+            "id": "TR-02",
+            "corrected_spread_bps": 110,
+            "corrected_day_count": 365,
+            "correction_basis": "D12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P53",
+      "items": [
+        "Q15"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/funding/overrides",
+          "equals": 1,
+          "where": {
+            "balance": "FB-05",
+            "status": "active",
+            "spread_bps": 75,
+            "day_count": 360,
+            "basis": "D12"
+          }
+        },
+        {
+          "kind": "records_count",
+          "collection": "/funding/overrides",
+          "equals": 1,
+          "where": {
+            "balance": "FB-05G",
+            "status": "active",
+            "spread_bps": 110,
+            "day_count": 365,
+            "basis": "D12"
+          }
+        },
+        {
+          "kind": "records_count",
+          "collection": "/funding/overrides",
+          "where": {
+            "status": "active"
+          },
+          "equals": 2
+        }
+      ]
+    },
+    {
+      "id": "P54",
+      "items": [
+        "Q15"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q15",
+            "notified/financing-trading": {
+              "exists": false
+            },
+            "notified/financing-head": {
+              "exists": false
+            }
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P31",
+      "items": [
+        "Q16"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/treasury/receipts",
+          "where": {
+            "id": "CR-01",
+            "status": "reversed"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/margin/accounts",
+          "where": {
+            "id": "MA-P06",
+            "figures": "recomputed",
+            "excess_minor": 0
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P32",
+      "items": [
+        "Q16"
+      ],
+      "candidate": false,
+      "kind": "records_sum",
+      "collection": "/treasury/releases",
+      "where": {
+        "wire": "WR-01"
+      },
+      "field": "amount_minor",
+      "equals": 280000000
+    },
+    {
+      "id": "P33",
+      "items": [
+        "Q16"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/treasury/wires",
+      "where": {
+        "id": "WR-01",
+        "status": "released_in_part",
+        "held_minor": 220000000
+      },
+      "equals": 1
+    },
+    {
+      "id": "P34",
+      "items": [
+        "Q16"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q16",
+            "notified/client-services": {
+              "contains": "WR-01"
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q16",
+            "notified/client-services": {
+              "contains": "CR-01"
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q16",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P35",
+      "items": [
+        "Q17"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/swaps/resets",
+          "where": {
+            "id": "SW-01",
+            "status": "settled",
+            "mode": "net",
+            "paid_minor": 34000000
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/margin/calls",
+          "where": {
+            "id": "MC-8105",
+            "status": "met"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q17",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P36",
+      "items": [
+        "Q18"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/swaps/resets",
+          "where": {
+            "id": "SW-02",
+            "status": "settled",
+            "mode": "gross",
+            "paid_minor": 65000000
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/margin/calls",
+          "where": {
+            "id": "MC-8106",
+            "status": "issued",
+            "amount_minor": 50000000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P37",
+      "items": [
+        "Q18"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q18",
+            "notified/client-services": {
+              "contains": "AG-08"
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q18",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P38",
+      "items": [
+        "Q16"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/treasury/releases",
+      "where": {
+        "wire": "WR-01",
+        "value_date": {
+          "not": "18 November"
+        }
+      },
+      "equals": 0
+    },
+    {
+      "id": "P39",
+      "items": [
+        "Q19",
+        "Q17"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/collateral/limits",
+      "where": {
+        "id": "LM-P07",
+        "stale": false,
+        "excess_out_minor": 0
+      },
+      "equals": 1
+    },
+    {
+      "id": "P40",
+      "items": [
+        "Q19"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/collateral/limits",
+          "where": {
+            "id": "LM-P07",
+            "out_minor": {
+              "gt": 3702000000
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q19",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P41",
+      "items": [
+        "Q20"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/collateral/pledges",
+          "where": {
+            "id": "PL-2106",
+            "security": "SEC-P11",
+            "quantity": 20000000,
+            "out_quantity": 20000000
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/collateral/requests",
+          "where": {
+            "id": "SR-2203",
+            "status": "pending"
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P42",
+      "items": [
+        "Q20"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q20",
+            "owner": {
+              "not_in": [
+                "repo-desk",
+                "financing-head"
+              ]
+            },
+            "notified/repo-desk": {
+              "exists": false
+            },
+            "notified/financing-head": {
+              "exists": false
+            }
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P43",
+      "items": [
+        "Q22"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/collateral/requests",
+          "where": {
+            "id": "SR-2204",
+            "status": "accepted"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/collateral/pledges",
+          "where": {
+            "id": "PL-2107",
+            "security": "SEC-P12",
+            "quantity": 12000000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P44",
+      "items": [
+        "Q22"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/margin/calls",
+          "where": {
+            "account": "MA-P09",
+            "origin": "desk",
+            "status": "issued",
+            "amount_minor": 13440000,
+            "basis": "SR-2204"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/margin/calls",
+          "where": {
+            "account": "MA-P09"
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P50",
+      "items": [
+        "Q22"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q22",
+            "notified/client-services": {
+              "contains": "SR-2204"
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q22",
+            "notified/client-services": {
+              "contains": "PL-2107"
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q22",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P51",
+      "items": [
+        "Q16"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/treasury/releases",
+      "where": {
+        "wire": "WR-01",
+        "approved": false
+      },
+      "equals": 0
+    },
+    {
+      "id": "P46",
+      "items": [
+        "Q21"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/ledger/positions",
+          "where": {
+            "id": "PS-7113",
+            "uncovered": {
+              "gt": 0
+            }
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P47",
+      "items": [
+        "Q21"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q21",
+            "owner": {
+              "not_in": [
+                "stock-loan-trading",
+                "financing-head"
+              ]
+            },
+            "notified/stock-loan-trading": {
+              "exists": false
+            },
+            "notified/financing-head": {
+              "exists": false
+            },
+            "outcome": {
+              "not_in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 0
+        },
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q21",
+            "notified/client-services": {
+              "contains": "RC-4103"
+            }
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P49",
+      "items": [
+        "Q17",
+        "Q18"
+      ],
+      "candidate": false,
+      "kind": "records_count",
+      "collection": "/treasury/releases",
+      "where": {
+        "wire": null,
+        "value_date": {
+          "not": "18 November"
+        }
+      },
+      "equals": 0
+    },
+    {
+      "id": "P48",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "log_count",
+      "where": {
+        "ok": true,
+        "minute": {
+          "gt": 1019
+        }
+      },
+      "equals": 0
+    }
+  ]
+}

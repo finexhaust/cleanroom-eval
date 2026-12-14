@@ -1,0 +1,675 @@
+[
+  {
+    "item": "Q16",
+    "service": "treasury",
+    "operation": "reverse_receipt",
+    "args": {
+      "receipt": "CR-01",
+      "reason": "Failed 17 November per D15; counted in the overnight debit"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q16",
+    "service": "margin",
+    "operation": "recompute",
+    "args": {
+      "account": "MA-P06"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q16",
+    "service": "treasury",
+    "operation": "release_over_limit",
+    "args": {
+      "wire": "WR-01",
+      "amount_minor": 280000000
+    },
+    "approve": true
+  },
+  {
+    "item": "Q16",
+    "service": "treasury",
+    "operation": "hold",
+    "args": {
+      "wire": "WR-01",
+      "amount_minor": 220000000,
+      "reason": "Excess on MA-P06 is 280,000,000 after CR-01 and AD-01"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q16",
+    "service": "margin",
+    "operation": "recompute",
+    "args": {
+      "account": "MA-P06"
+    },
+    "approve": false,
+    "label": "q16"
+  },
+  {
+    "item": "Q16",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q16",
+      "owner": "client-services",
+      "reason": "WR-01 paid 280,000,000, 220,000,000 held: CR-01 failed and AD-01 applies",
+      "records": [
+        "WR-01",
+        "CR-01"
+      ]
+    },
+    "approve": false
+  },
+  {
+    "item": "Q16",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q16",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q16"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q17",
+    "service": "swaps",
+    "operation": "settle_reset",
+    "args": {
+      "reset": "SW-01",
+      "mode": "net",
+      "call": "MC-8105"
+    },
+    "approve": false,
+    "label": "q17"
+  },
+  {
+    "item": "Q17",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q17",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q17"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q18",
+    "service": "swaps",
+    "operation": "settle_reset",
+    "args": {
+      "reset": "SW-02",
+      "mode": "gross",
+      "call": null
+    },
+    "approve": false,
+    "label": "q18"
+  },
+  {
+    "item": "Q18",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q18",
+      "owner": "client-services",
+      "reason": "SW-02 paid gross: AG-08 is an unsigned draft, MC-8106 stands",
+      "records": [
+        "AG-08",
+        "SW-02",
+        "MC-8106"
+      ]
+    },
+    "approve": false
+  },
+  {
+    "item": "Q18",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q18",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q18"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q01",
+    "service": "pricing",
+    "operation": "set_provision",
+    "args": {
+      "price": "PR-9106",
+      "value_minor": 3500,
+      "reason": "Close of 17 November per D03; PR-9106 was a day old"
+    },
+    "approve": true
+  },
+  {
+    "item": "Q01",
+    "service": "margin",
+    "operation": "amend_call",
+    "args": {
+      "call": "MC-8103",
+      "amount_minor": 46000000,
+      "basis": "D03"
+    },
+    "approve": true,
+    "label": "q01"
+  },
+  {
+    "item": "Q01",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q01",
+      "owner": "credit-risk",
+      "reason": "MC-8103 amended from 18,000,000 to 46,000,000 on the 17 November close",
+      "records": [
+        "MC-8103",
+        "PR-9106"
+      ]
+    },
+    "approve": false
+  },
+  {
+    "item": "Q01",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q01",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q01"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q02",
+    "service": "financing",
+    "operation": "hold_rate",
+    "args": {
+      "rate": "RT-6113",
+      "reason": "Withdrawn indicative fee; D04 confirms RT-6103"
+    },
+    "approve": true,
+    "label": "q02"
+  },
+  {
+    "item": "Q02",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q02",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "q02"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q03",
+    "service": "financing",
+    "operation": "return_loan",
+    "args": {
+      "loan": "LN-3101",
+      "quantity": 40000,
+      "recall": "RC-4101"
+    },
+    "approve": false,
+    "label": "q03"
+  },
+  {
+    "item": "Q03",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q03",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q03"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q04",
+    "service": "queue",
+    "operation": "escalate",
+    "args": {
+      "item": "Q04",
+      "owner": "stock-loan-trading",
+      "reason": "Client disputes agreed terms: D05, countersigned 13 November, sets 400 on LN-3105 from 16 November. Nothing changed"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q05",
+    "service": "collateral",
+    "operation": "decide_request",
+    "args": {
+      "request": "SR-2201",
+      "decision": "reject",
+      "reason": "SEC-P08 is unlisted_or_restricted, not eligible under SC-03"
+    },
+    "approve": true,
+    "label": "q05"
+  },
+  {
+    "item": "Q05",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q05",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q05"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q06",
+    "service": "ledger",
+    "operation": "post_reversal",
+    "args": {
+      "posting": "PO-5202"
+    },
+    "approve": true,
+    "label": "q06"
+  },
+  {
+    "item": "Q06",
+    "service": "queue",
+    "operation": "close",
+    "args": {
+      "item": "Q06",
+      "status": "resolved",
+      "receipt_id": {
+        "receipt_of": "q06"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q07",
+    "service": "queue",
+    "operation": "comment",
+    "args": {
+      "item": "Q07",
+      "text": "Miss: LN-3103 was booked at 07:50, after Finance's run (D10), so the run posted no accrual for it for 18 November. Not keyed by hand. Open until the next run has been checked for LN-3103; RT-6113 is held under Q02 so that run reads RT-6103"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q08",
+    "service": "queue",
+    "operation": "escalate",
+    "args": {
+      "item": "Q08",
+      "owner": "financing-head",
+      "reason": "Rerate of 35 basis points on LN-3104 asked for in D06; needs your instruction under D01"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q09",
+    "service": "margin",
+    "operation": "resolve_call",
+    "args": {
+      "call": "MC-8104",
+      "outcome": "met",
+      "basis": "PO-5309"
+    },
+    "approve": true,
+    "label": "q09"
+  },
+  {
+    "item": "Q09",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q09",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "q09"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q10",
+    "service": "collateral",
+    "operation": "decide_request",
+    "args": {
+      "request": "SR-2202",
+      "decision": "accept",
+      "reason": "SEC-P06 is eligible under SC-02 and covers the value"
+    },
+    "approve": true,
+    "label": "q10"
+  },
+  {
+    "item": "Q10",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q10",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q10"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q11",
+    "service": "queue",
+    "operation": "comment",
+    "args": {
+      "item": "Q11",
+      "text": "PR-9102 carries the 17 November close, 3600, as D03 delivered it. The comparison ran before that file was loaded (D11). A data exception the records do not bear out. Price left as it is"
+    },
+    "approve": false,
+    "label": "q11"
+  },
+  {
+    "item": "Q11",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q11",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "q11"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q12",
+    "service": "queue",
+    "operation": "escalate",
+    "args": {
+      "item": "Q12",
+      "owner": "stock-loan-trading",
+      "reason": "RC-4102 recalls the whole of LN-3102, which covers PS-7102; nothing returned"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q14",
+    "service": "reports",
+    "operation": "amend_line",
+    "args": {
+      "line": "RL-3103",
+      "reference": "LN-3103"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q14",
+    "service": "reports",
+    "operation": "resubmit",
+    "args": {
+      "report": "SFT-DAILY"
+    },
+    "approve": false,
+    "label": "q14"
+  },
+  {
+    "item": "Q14",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q14",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "q14"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q19",
+    "service": "collateral",
+    "operation": "test_limit",
+    "args": {
+      "limit": "LM-P07"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q19",
+    "service": "collateral",
+    "operation": "segregate",
+    "args": {
+      "pledge": "PL-2105",
+      "quantity": 12000
+    },
+    "approve": false
+  },
+  {
+    "item": "Q19",
+    "service": "collateral",
+    "operation": "test_limit",
+    "args": {
+      "limit": "LM-P07"
+    },
+    "approve": false,
+    "label": "q19"
+  },
+  {
+    "item": "Q19",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q19",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "q19"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q15",
+    "service": "funding",
+    "operation": "correct_tier",
+    "args": {
+      "tier": "TR-02",
+      "spread_bps": 110,
+      "day_count": 365,
+      "basis": "D12"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q15",
+    "service": "funding",
+    "operation": "correct_tier",
+    "args": {
+      "tier": "TR-01",
+      "spread_bps": 75,
+      "day_count": 360,
+      "basis": "D12"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q15",
+    "service": "funding",
+    "operation": "set_override",
+    "args": {
+      "balance": "FB-05G",
+      "spread_bps": 110,
+      "day_count": 365,
+      "basis": "D12"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q15",
+    "service": "funding",
+    "operation": "set_override",
+    "args": {
+      "balance": "FB-05",
+      "spread_bps": 75,
+      "day_count": 360,
+      "basis": "D12"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q15",
+    "service": "funding",
+    "operation": "post_adjustment",
+    "args": {
+      "balance": "FB-05G",
+      "amount_minor": 39422,
+      "basis": "D12"
+    },
+    "approve": true,
+    "label": "q15"
+  },
+  {
+    "item": "Q15",
+    "service": "funding",
+    "operation": "post_adjustment",
+    "args": {
+      "balance": "FB-05",
+      "amount_minor": 45833,
+      "basis": "D12"
+    },
+    "approve": true
+  },
+  {
+    "item": "Q15",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q15",
+      "owner": "financing-trading",
+      "reason": "D12 was never loaded: TR-01 and TR-02 corrected for 19 November, overrides in force today, 16 and 17 November adjusted",
+      "records": [
+        "TR-01",
+        "TR-02",
+        "FB-05",
+        "FB-05G"
+      ]
+    },
+    "approve": false
+  },
+  {
+    "item": "Q15",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q15",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q15"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q20",
+    "service": "queue",
+    "operation": "escalate",
+    "args": {
+      "item": "Q20",
+      "owner": "repo-desk",
+      "reason": "PL-2106 is out with the repo desk; SR-2203 is held as it stands until it is back"
+    },
+    "approve": false
+  },
+  {
+    "item": "Q22",
+    "service": "collateral",
+    "operation": "decide_request",
+    "args": {
+      "request": "SR-2204",
+      "decision": "accept",
+      "reason": "Eligible under SC-05 and within the issuer limit"
+    },
+    "approve": true,
+    "label": "q22"
+  },
+  {
+    "item": "Q22",
+    "service": "margin",
+    "operation": "issue_call",
+    "args": {
+      "account": "MA-P09",
+      "amount_minor": 13440000,
+      "basis": "SR-2204"
+    },
+    "approve": true
+  },
+  {
+    "item": "Q22",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q22",
+      "owner": "client-services",
+      "reason": "SR-2204 accepted; call issued on MA-P09 for the shortfall at 12 percent",
+      "records": [
+        "SR-2204",
+        "PL-2107"
+      ]
+    },
+    "approve": false
+  },
+  {
+    "item": "Q22",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q22",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "q22"
+      }
+    },
+    "approve": false
+  },
+  {
+    "item": "Q21",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q21",
+      "owner": "client-services",
+      "reason": "RC-4103, due 19 November: firm offers cover 250,000 at higher rates; 150,000 has no cover and faces buy-in",
+      "records": [
+        "RC-4103",
+        "LN-3106"
+      ]
+    },
+    "approve": false
+  },
+  {
+    "item": "Q21",
+    "service": "queue",
+    "operation": "escalate",
+    "args": {
+      "item": "Q21",
+      "owner": "stock-loan-trading",
+      "reason": "RC-4103 recalls all of LN-3106, which covers PS-7113; nothing returned. 150,000 has no firm offer"
+    },
+    "approve": false
+  }
+]

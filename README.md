@@ -7,7 +7,8 @@ is the same artifact as cleanroom-eval 2.1.2. The historical 40-case fixtures
 remain available for reproduction; they are no longer the current benchmark.
 
 Release 2.2.0 adds two Ficta Meridian operations days as Harbor tasks under
-`harbor/tasks/`. BankingEnv itself, its runtime and dataset 3.1, is unchanged.
+`harbor/tasks/`. BankingEnv changes no code path and no case; its runtime version
+follows the release number, and dataset 3.1 is unchanged.
 
 ## Ficta Meridian operations days (2.2)
 
@@ -178,9 +179,11 @@ review; a mechanically passing generated case is a development artifact.
 Run `python -m pytest banking_v3/tests -q`. The canonical release builder
 exports explicit code/data directories, excludes evaluation seeds, private
 answers and evaluator-only historical assets, and writes a byte manifest.
-This repository publishes that archive. Release 2.2.0, BankingEnv runtime
-2.1.4 and dataset version 3.1 intentionally distinguish the repository, the
-software and the fixtures.
+This repository publishes that archive. Runtime version 2.2.0 and dataset
+version 3.1 intentionally distinguish software from fixture versions.
+
+Runtime 2.2.0 changes no code path and no case: it adds the two Ficta Meridian
+operations days under `harbor/tasks/`.
 
 Runtime 2.1.3 changes no code path and no case: it updates this README now
 that cleanroom-eval is the only public repository. Runtime 2.1.2 changed one

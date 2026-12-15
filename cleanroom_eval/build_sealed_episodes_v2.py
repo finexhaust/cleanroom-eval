@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -576,13 +577,28 @@ def build(
     run-time canaries, which derive from episode ids, producing a disjoint
     private set into ``episode_root``.
     """
-    episode_root = episode_root or EPISODE_ROOT_V2
-    manifest_path = manifest_path or MANIFEST_V2
+    from .gates import require_seal
+    require_seal()
+    if episode_root is None and manifest_path is None and asset_base is None:
+        with tempfile.TemporaryDirectory() as scratch:
+            base = Path(scratch)
+            manifest = base / MANIFEST_V2.name
+            episodes = _materialize(set_tag, base / EPISODE_ROOT_V2.name, manifest,
+                                    set_id or SET_ID_V2, base, manifest_prefix)
+            if manifest.read_bytes() != MANIFEST_V2.read_bytes():
+                raise ValueError("rebuild differs from frozen v2")
+            return episodes
+    if episode_root is None or manifest_path is None:
+        raise ValueError("a new set needs fresh episode and manifest destinations")
+    return _materialize(set_tag, episode_root, manifest_path, set_id, asset_base, manifest_prefix)
+
+
+def _materialize(set_tag, episode_root, manifest_path, set_id, asset_base, manifest_prefix):
+    if manifest_path.exists() or manifest_path.is_symlink() or (episode_root.exists() and any(episode_root.iterdir())):
+        raise ValueError("refusing to replace an existing set")
     set_id = set_id or SET_ID_V2
     asset_base = asset_base or ROOT
     episode_root.mkdir(parents=True, exist_ok=True)
-    for path in episode_root.glob("*.json"):
-        path.unlink()
     episodes = []
     for ordinal, (family, variant) in enumerate(
         ((family, variant) for family in FAMILIES for variant in VARIANTS)
@@ -598,7 +614,8 @@ def build(
         copied = []
         for source in shared:
             target = asset_base / source.name
-            target.write_bytes(source.read_bytes())
+            with target.open("xb") as handle:
+                handle.write(source.read_bytes())
             copied.append(target)
         shared = copied
     sealed_paths = [*shared, *sorted(episode_root.glob("*.json"))]

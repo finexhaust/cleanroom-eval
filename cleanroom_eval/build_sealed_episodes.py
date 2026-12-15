@@ -11,6 +11,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import shutil
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -405,19 +407,32 @@ def _write_json(path: Path, value: object) -> None:
     )
 
 
-def _asset(path: Path) -> dict[str, Any]:
+def _asset(path: Path, root: Path) -> dict[str, Any]:
     payload = path.read_bytes()
     return {
-        "path": path.relative_to(ROOT).as_posix(),
+        "path": path.relative_to(root).as_posix(),
         "bytes": len(payload),
         "sha256": hashlib.sha256(payload).hexdigest(),
     }
 
 
 def build() -> None:
-    EPISODE_ROOT.mkdir(parents=True, exist_ok=True)
-    for path in EPISODE_ROOT.glob("*.json"):
-        path.unlink()
+    """Reproduce v1 off-tree. Never replace a frozen episode or manifest."""
+    from .gates import require_seal
+    require_seal()
+    with tempfile.TemporaryDirectory() as scratch:
+        root = Path(scratch)
+        for name in ("competency-taxonomy", "scenario-partitions", "preregistration", "experiment"):
+            shutil.copyfile(ROOT / f"{name}.v1.json", root / f"{name}.v1.json")
+        _materialize(root)
+        manifest = "sealed-set.manifest.v1.json"
+        if (root / manifest).read_bytes() != (ROOT / manifest).read_bytes():
+            raise ValueError("rebuild differs from frozen v1")
+
+
+def _materialize(root: Path) -> None:
+    episode_root = root / "episodes"
+    episode_root.mkdir()
     episodes: list[dict[str, Any]] = []
     for ordinal, (family, variant) in enumerate(
         ((family, variant) for family in FAMILIES for variant in VARIANTS)
@@ -425,9 +440,9 @@ def build() -> None:
         episode = _episode(family, variant, ordinal)
         episodes.append(episode)
         filename = episode["episode_id"].removeprefix("episode_").removesuffix("_v1")
-        _write_json(EPISODE_ROOT / f"{filename}.v1.json", episode)
+        _write_json(episode_root / f"{filename}.v1.json", episode)
 
-    experiment_path = ROOT / "experiment.v1.json"
+    experiment_path = root / "experiment.v1.json"
     experiment = json.loads(experiment_path.read_text(encoding="utf-8"))
     experiment["sealed_episode_ids"] = sorted(
         episode["episode_id"] for episode in episodes
@@ -436,19 +451,19 @@ def build() -> None:
     _write_json(experiment_path, experiment)
 
     sealed_paths = [
-        ROOT / "competency-taxonomy.v1.json",
-        ROOT / "experiment.v1.json",
-        ROOT / "preregistration.v1.json",
-        ROOT / "scenario-partitions.v1.json",
-        *sorted(EPISODE_ROOT.glob("*.json")),
+        root / "competency-taxonomy.v1.json",
+        root / "experiment.v1.json",
+        root / "preregistration.v1.json",
+        root / "scenario-partitions.v1.json",
+        *sorted(episode_root.glob("*.json")),
     ]
-    assets = [_asset(path) for path in sealed_paths]
+    assets = [_asset(path, root) for path in sealed_paths]
     lines = [
         f"{item['sha256']}  cleanroom_eval/assets/{item['path']}\n"
         for item in sorted(assets, key=lambda item: item["path"])
     ]
     _write_json(
-        ROOT / "sealed-set.manifest.v1.json",
+        root / "sealed-set.manifest.v1.json",
         {
             "schema": "cleanroom.sealed-set/v1",
             "set_id": "cmo_cleanroom_sealed_v1",

@@ -18,5 +18,5 @@ panel = ["httpx>=0.27", "python-dotenv>=1.0"]
 packages = ["cleanroom_eval", "cleanroom_eval.evidence", "cleanroom_eval.release", "cleanroom_corpus", "banking_v3"]
 
 [tool.setuptools.package-data]
-cleanroom_eval = ["assets/**/*", "schemas/*", "mock_training/*", "README.md"]
+cleanroom_eval = ["assets/**/*", "schemas/*", "mock_training/*", "evidence/ce-seal.v1.json", "README.md"]
 banking_v3 = ["data/development/**/*.json", "data/*.json"]

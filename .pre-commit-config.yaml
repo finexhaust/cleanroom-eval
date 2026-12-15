@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: cleanroom-gates
+        name: Cleanroom staged gates
+        language: system
+        entry: python -m cleanroom_eval.gates check-in
+        always_run: true
+        pass_filenames: false
+        require_serial: true

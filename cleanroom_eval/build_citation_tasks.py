@@ -386,14 +386,20 @@ def _asset(path: Path, records: int, *, asset_root: Path = ASSET_ROOT) -> dict[s
 def build(output_root: Path | None = None) -> Path:
     """Write the frozen task bundle and return its manifest path."""
 
+    from .gates import require_seal
+    require_seal()
     tasks, oracles = materialize()
     root = ASSET_ROOT if output_root is None else output_root
     task_path = root / "citation_tasks" / TASK_PATH.name
     oracle_path = root / "citation_tasks" / ORACLE_PATH.name
     manifest_path = root / MANIFEST_PATH.name
+    if any(p.exists() or p.is_symlink() for p in (task_path, oracle_path, manifest_path)):
+        raise ValueError("refusing to replace a frozen citation bundle")
     task_path.parent.mkdir(parents=True, exist_ok=True)
-    task_path.write_bytes(_jsonl_bytes(tasks))
-    oracle_path.write_bytes(_jsonl_bytes(oracles))
+    with task_path.open("xb") as handle:
+        handle.write(_jsonl_bytes(tasks))
+    with oracle_path.open("xb") as handle:
+        handle.write(_jsonl_bytes(oracles))
 
     category_counts = Counter(item["category"] for item in oracles)
     family_counts = Counter(item["scenario_family"] for item in oracles)
@@ -443,10 +449,8 @@ def build(output_root: Path | None = None) -> Path:
         "task_ledger": ledger,
         "task_list_sha256": hashlib.sha256(task_list.encode("utf-8")).hexdigest(),
     }
-    manifest_path.write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    with manifest_path.open("x", encoding="utf-8") as handle:
+        handle.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     return manifest_path
 
 

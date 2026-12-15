@@ -1,23 +1,111 @@
 name: BankingEnv contracts
-on: [pull_request, push]
+on:
+  push:
+    branches: [main, 'gate-validation/**']
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  pull_request_review_comment:
+    types: [created, edited, deleted]
+
 permissions:
   contents: read
+
+env:
+  GATE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+  PR_NUMBER: ${{ github.event.pull_request.number }}
+
 jobs:
-  contracts:
+  gates:
+    name: gate/${{ matrix.gate }}
     runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      pull-requests: read
+    strategy:
+      fail-fast: false
+      matrix:
+        gate: [CE-STRUCTURE, CE-RECONCILE, CE-CONTROLS, CE-BOCG, CE-SEAL]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.GATE_HEAD }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install gate dependencies
+        run: |
+          if [[ "$GATE" == CE-RECONCILE ]]; then
+            pip install -r requirements.txt
+          else
+            pip install 'cryptography==46.0.5' 'jsonschema==4.26.0'
+          fi
+        env:
+          GATE: ${{ matrix.gate }}
+      - name: Validate the full tree
+        env:
+          CE_GATE_OVERRIDE: ${{ vars.CE_GATE_OVERRIDE }}
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: python -m cleanroom_eval.gates "${{ matrix.gate }}" "$GATE_HEAD" --out "$RUNNER_TEMP/receipts"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.gate }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipts/${{ matrix.gate }}.json
+          if-no-files-found: error
+
+  corrections:
+    name: gate/pr-corrections
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.GATE_HEAD }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m cleanroom_eval.github_gates pr-corrections
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  presence:
+    name: gate/presence
+    needs: [gates, corrections]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.GATE_HEAD }}
+          persist-credentials: false
+      - run: python3 -m cleanroom_eval.github_gates presence
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  contracts:
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -e '.[panel]' pytest==9.0.2
-      - run: python -m cleanroom_eval.contract verify-bundle
-      - run: python -m cleanroom_eval.contract verify-set
-      - run: python -m cleanroom_eval.contract verify-limits
-      - name: Reproduce the BOCG coverage evaluation
-        run: |
-          set -o pipefail
-          python -m cleanroom_eval.bocg_coverage | diff - cleanroom_eval/assets/bocg-coverage-receipt.v1.json
-      - run: sha256sum -c RELEASE-MANIFEST.sha256
-      - run: python -m banking_v3.release check-receipt
       - run: python -m pytest banking_v3/tests -q

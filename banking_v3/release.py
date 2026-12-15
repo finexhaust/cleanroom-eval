@@ -23,7 +23,7 @@ def export_release(output: str, calibration_root: str | None = None, dataset_roo
     root.mkdir(parents=True, exist_ok=True)
     if any(root.iterdir()):
         raise ValueError("release output must be empty")
-    archive = build.build_archive(root)
+    archive = build.build_archive(root, revision=repository_commit, receipts=root / "gate-receipts")
     members = build._archive_members(archive)
     if calibration_root:
         from cleanroom_eval.release import registry_identity

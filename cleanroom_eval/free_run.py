@@ -229,6 +229,13 @@ class ChatCompletionsConfig:
         }
 
 
+def retry_delay(status: int, retries: int, limit: int, retry_after: float) -> float | None:
+    """Return the next transport delay, or None for a terminal disposition."""
+    if status not in (429, 500, 502, 503, 504) or retries >= limit:
+        return None
+    return max(retry_after, min(60.0, 2.0 * (2 ** retries)))
+
+
 class ChatCompletionsPolicy:
     """OpenAI-compatible chat policy. Works for Anthropic, OpenAI, Cerebras and local servers."""
 
@@ -290,9 +297,10 @@ class ChatCompletionsPolicy:
                 retries += 1
                 time.sleep(min(60.0, 2.0 * (2 ** retries)))
                 continue
-            if status not in (429, 500, 502, 503, 504) or retries >= self.config.max_retries:
+            delay = retry_delay(status, retries, self.config.max_retries, retry_after)
+            if delay is None:
                 break
-            time.sleep(max(retry_after, min(60.0, 2.0 * (2 ** retries))))
+            time.sleep(delay)
             retries += 1
         if retries:
             self.telemetry.append({"turn": turn, "transport_retries": retries, "final_status": status})
@@ -586,14 +594,14 @@ def _aggregate_usage(telemetry: list[dict[str, Any]]) -> dict[str, Any]:
         "retry_events": sum(row.get("transport_retries", 0) for row in telemetry),
         "malformed_responses": sum(1 for row in telemetry if row.get("malformed_response")),
     }
-    for field in ("input_tokens", "output_tokens", "total_tokens", "cached_tokens"):
+    for metric in ("input_tokens", "output_tokens", "total_tokens", "cached_tokens"):
         values = [
-            row["usage"][field]
+            row["usage"][metric]
             for row in calls
-            if isinstance(row.get("usage"), dict) and isinstance(row["usage"].get(field), int)
+            if isinstance(row.get("usage"), dict) and isinstance(row["usage"].get(metric), int)
         ]
-        aggregate[field] = sum(values) if values else "UNKNOWN"
-        aggregate[f"{field}_reported_calls"] = len(values)
+        aggregate[metric] = sum(values) if values else "UNKNOWN"
+        aggregate[f"{metric}_reported_calls"] = len(values)
     return aggregate
 
 

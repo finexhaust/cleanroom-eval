@@ -53,6 +53,11 @@ ALLOW_DIRS = (
     ("harbor/tasks", "**/*"),
 )
 ALLOW_FILES = (
+    ".pre-commit-config.yaml",
+    ".github/rulesets/main.json",
+    "docs/gates.md",
+    "cleanroom_eval/evidence/ce-seal.v1.json",
+    "cleanroom_eval/evidence/replay_seal.py",
     "cleanroom_eval/README.md",
     "docs/bankingenv-v3.md",
     "docs/bankingenv-v3-model-panel.md",
@@ -130,35 +135,10 @@ panel = ["httpx>=0.27", "python-dotenv>=1.0"]
 packages = ["cleanroom_eval", "cleanroom_eval.evidence", "cleanroom_eval.release", "cleanroom_corpus", "banking_v3"]
 
 [tool.setuptools.package-data]
-cleanroom_eval = ["assets/**/*", "schemas/*", "mock_training/*", "README.md"]
+cleanroom_eval = ["assets/**/*", "schemas/*", "mock_training/*", "evidence/ce-seal.v1.json", "README.md"]
 banking_v3 = ["data/development/**/*.json", "data/*.json"]
 """
 ROOT_README = (REPO_ROOT / "docs/bankingenv-v3.md").read_text(encoding="utf-8")
-PUBLIC_CI = """name: BankingEnv contracts
-on: [pull_request, push]
-permissions:
-  contents: read
-jobs:
-  contracts:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -e '.[panel]' pytest==9.0.2
-      - run: python -m cleanroom_eval.contract verify-bundle
-      - run: python -m cleanroom_eval.contract verify-set
-      - run: python -m cleanroom_eval.contract verify-limits
-      - name: Reproduce the BOCG coverage evaluation
-        run: |
-          set -o pipefail
-          python -m cleanroom_eval.bocg_coverage | diff - cleanroom_eval/assets/bocg-coverage-receipt.v1.json
-      - run: sha256sum -c RELEASE-MANIFEST.sha256
-      - run: python -m banking_v3.release check-receipt
-      - run: python -m pytest banking_v3/tests -q
-"""
-
 
 
 def _iter_allowlist() -> list[tuple[Path, str]]:
@@ -182,16 +162,16 @@ def _iter_allowlist() -> list[tuple[Path, str]]:
     return [(seen[rel], rel) for rel in sorted(seen)]
 
 
-def build_archive(out_dir: Path) -> Path:
+def release_payloads() -> list[tuple[str, bytes]]:
+    """The single allowlist used for both reconciliation and packaging."""
     entries = _iter_allowlist()
-    manifest_lines = []
     generated = {
         "cleanroom_corpus/__init__.py": MINIMAL_CORPUS_INIT.encode("utf-8"),
         "SECURITY-RELEASE.md": SECURITY_STATEMENT.encode("utf-8"),
         "requirements.txt": RUNTIME_REQUIREMENTS.encode("utf-8"),
         "pyproject.toml": PYPROJECT.encode("utf-8"),
         "README.md": ROOT_README.encode("utf-8"),
-        ".github/workflows/banking-v3.yml": PUBLIC_CI.encode("utf-8"),
+        ".github/workflows/banking-v3.yml": (REPO_ROOT / ".github/workflows/banking-v3.yml").read_bytes(),
     }
     payloads: list[tuple[str, bytes]] = []
     for path, rel in entries:
@@ -206,9 +186,24 @@ def build_archive(out_dir: Path) -> Path:
     for rel, blob in generated.items():
         payloads.append((rel, blob))
     payloads.sort(key=lambda pair: pair[0])
-    for rel, blob in payloads:
-        manifest_lines.append(f"{hashlib.sha256(blob).hexdigest()}  {rel}")
-    manifest = ("\n".join(manifest_lines) + "\n").encode("utf-8")
+    return payloads
+
+
+def manifest_bytes(payloads) -> bytes:
+    return "".join(f"{hashlib.sha256(blob).hexdigest()}  {rel}\n" for rel, blob in payloads).encode()
+
+
+def build_archive(out_dir: Path, *, revision: str | None = None, receipts: Path | None = None) -> Path:
+    from cleanroom_eval.gates import require_release
+    require_release(revision or _git_head(), out=receipts)
+    return _write_archive(out_dir)
+
+
+def _write_archive(out_dir: Path) -> Path:
+    payloads = release_payloads()
+    manifest = manifest_bytes(payloads)
+    if manifest != (REPO_ROOT / "RELEASE-MANIFEST.sha256").read_bytes():
+        raise ValueError("release payload changed after validation")
     payloads.append(("RELEASE-MANIFEST.sha256", manifest))
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -392,7 +387,7 @@ def gate_license_inventory(members) -> dict:
 
 def gate_deterministic_rebuild(archive_path: Path) -> dict:
     with tempfile.TemporaryDirectory() as scratch:
-        second = build_archive(Path(scratch))
+        second = _write_archive(Path(scratch))
         first_sha = hashlib.sha256(archive_path.read_bytes()).hexdigest()
         second_sha = hashlib.sha256(second.read_bytes()).hexdigest()
     return {
@@ -618,7 +613,7 @@ def main() -> None:
     args = parser.parse_args()
     out_dir = Path(args.out)
 
-    archive = build_archive(out_dir)
+    archive = build_archive(out_dir, revision=args.commit, receipts=out_dir / "gate-receipts")
     members = _archive_members(archive)
     gates = {
         "secret_scan": gate_secret_scan(members),

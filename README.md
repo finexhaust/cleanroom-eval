@@ -176,6 +176,9 @@ review; a mechanically passing generated case is a development artifact.
 
 ## Reproduction and release
 
+See `docs/gates.md` for the check-in hook, required review mappings, CE-SEAL
+receipts, owner settings and release preflight.
+
 Run `python -m pytest banking_v3/tests -q`. The canonical release builder
 exports explicit code/data directories, excludes evaluation seeds, private
 answers and evaluator-only historical assets, and writes a byte manifest.

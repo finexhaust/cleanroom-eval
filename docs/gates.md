@@ -1,5 +1,9 @@
 # Check-in, review and release gates
 
+Integrate a checked local branch or worktree directly into main and push
+without force. Do not open a pull request. CI validates direct pushes and
+also checks any incoming review events.
+
 Use Python 3.12 in a source checkout. Install the hook once in the environment
 used for commits.
 
@@ -76,13 +80,17 @@ Rerun **all jobs** to obtain a complete new attempt.
 
 ## Owner settings for main
 
-Import [the ruleset](../.github/rulesets/main.json) in repository Settings →
-Rules → Rulesets. Check the target is `refs/heads/main` and enforcement is active.
-Keep the bypass list empty, including for administrators. Require a PR, one
-approval, resolved conversations, dismissal of stale approvals and an up-to-date
-branch. Block direct pushes, force pushes and deletion. Require all seven
-contexts below from GitHub Actions. Keep the matrix, registry and these
-settings aligned when adding a gate.
+The [strict ruleset](../.github/rulesets/main.json) is a reference for the
+PR-based policy described in issue #27. It would prohibit the owner's direct
+integration workflow. Leave it inactive on main while that workflow applies.
+
+To verify the strict policy in isolation, copy the ruleset, target a disposable
+branch and activate it under Settings → Rules → Rulesets. Its bypass list is
+empty, including for administrators. It requires a PR, one approval, resolved
+conversations, dismissal of stale approvals and an up-to-date branch. It blocks
+direct pushes, force pushes and deletion. All seven contexts below must come
+from GitHub Actions. Keep the matrix, registry and settings aligned when adding
+a gate.
 
 - `gate/CE-STRUCTURE`
 - `gate/CE-RECONCILE`

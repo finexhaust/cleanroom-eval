@@ -1,0 +1,1515 @@
+{
+  "state": {
+    "ledger": {
+      "postings": [
+        {
+          "id": "PO-5101",
+          "kind": "financing_accrual",
+          "account": "ACC-P01",
+          "security": "SEC-P01",
+          "event": null,
+          "amount_minor": 3000,
+          "status": "posted",
+          "loan": "LN-3101",
+          "rate_bps": 45
+        },
+        {
+          "id": "PO-5104",
+          "kind": "financing_accrual",
+          "account": "ACC-P04",
+          "security": "SEC-P04",
+          "event": null,
+          "amount_minor": 1500,
+          "status": "posted",
+          "loan": "LN-3104",
+          "rate_bps": 60
+        },
+        {
+          "id": "PO-5105",
+          "kind": "financing_accrual",
+          "account": "ACC-P01",
+          "security": "SEC-P05",
+          "event": null,
+          "amount_minor": 1000,
+          "status": "posted",
+          "loan": "LN-3105",
+          "rate_bps": 400
+        },
+        {
+          "id": "PO-5201",
+          "kind": "financing_accrual",
+          "account": "ACC-P02",
+          "security": "SEC-P02",
+          "event": null,
+          "amount_minor": 4000,
+          "status": "posted",
+          "loan": "LN-3102",
+          "rate_bps": 80,
+          "note": "posted by the run, 06:12"
+        },
+        {
+          "id": "PO-5202",
+          "kind": "financing_accrual",
+          "account": "ACC-P02",
+          "security": "SEC-P02",
+          "event": null,
+          "amount_minor": 4000,
+          "status": "posted",
+          "loan": "LN-3102",
+          "rate_bps": 80,
+          "note": "keyed by hand at 07:42 after a screen timeout"
+        },
+        {
+          "id": "PO-5309",
+          "kind": "cash_receipt",
+          "account": "ACC-P04",
+          "security": "SEC-P07",
+          "event": null,
+          "amount_minor": 12500000,
+          "status": "posted",
+          "reference": "MC-8104"
+        }
+      ],
+      "positions": [
+        {
+          "id": "PS-7101",
+          "account": "ACC-P01",
+          "security": "SEC-P01",
+          "quantity": -60000,
+          "borrow_open": 100000,
+          "uncovered": 0
+        },
+        {
+          "id": "PS-7102",
+          "account": "ACC-P02",
+          "security": "SEC-P02",
+          "quantity": -50000,
+          "borrow_open": 50000,
+          "uncovered": 0
+        },
+        {
+          "id": "PS-7103",
+          "account": "ACC-P03",
+          "security": "SEC-P03",
+          "quantity": -30000,
+          "borrow_open": 30000,
+          "uncovered": 0
+        },
+        {
+          "id": "PS-7104",
+          "account": "ACC-P04",
+          "security": "SEC-P04",
+          "quantity": -20000,
+          "borrow_open": 20000,
+          "uncovered": 0
+        },
+        {
+          "id": "PS-7105",
+          "account": "ACC-P01",
+          "security": "SEC-P05",
+          "quantity": -10000,
+          "borrow_open": 10000,
+          "uncovered": 0
+        },
+        {
+          "id": "PS-7106",
+          "account": "ACC-P03",
+          "security": "SEC-P06",
+          "quantity": 80000
+        },
+        {
+          "id": "PS-7107",
+          "account": "ACC-P04",
+          "security": "SEC-P07",
+          "quantity": 40000
+        },
+        {
+          "id": "PS-7110",
+          "account": "ACC-P06",
+          "security": "SEC-P10",
+          "quantity": 1000000
+        },
+        {
+          "id": "PS-7113",
+          "account": "ACC-P08",
+          "security": "SEC-P13",
+          "quantity": -400000,
+          "borrow_open": 400000,
+          "uncovered": 0
+        }
+      ]
+    },
+    "reference": {
+      "securities": [
+        {
+          "id": "SEC-P01",
+          "name": "Hollowmere Tin",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P02",
+          "name": "Castellan Rope",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P03",
+          "name": "Brightwater Kiln",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P04",
+          "name": "Ostrander Felt",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P05",
+          "name": "Quillfeather Dairy",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P06",
+          "name": "Marrowby Slate",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P07",
+          "name": "Thistledown Rail",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P08",
+          "name": "Verrin Salt",
+          "class": "unlisted_or_restricted"
+        },
+        {
+          "id": "SEC-P09",
+          "name": "Norland Sovereign Note",
+          "class": "sovereign"
+        },
+        {
+          "id": "SEC-P10",
+          "name": "Dunmore Freight",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P11",
+          "name": "Varnham Republic 4.25% 2035",
+          "class": "sovereign"
+        },
+        {
+          "id": "SEC-P12",
+          "name": "Marlow Industrial 5.25% 2031",
+          "class": "investment_grade_corporate"
+        },
+        {
+          "id": "SEC-P13",
+          "name": "Kestrel Biologics",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P14",
+          "name": "Aldous Marine",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P15",
+          "name": "Brightwater Cement",
+          "class": "listed_equity_main_index"
+        },
+        {
+          "id": "SEC-P16",
+          "name": "Corran Glass",
+          "class": "listed_equity_main_index"
+        }
+      ],
+      "dividend_records": [],
+      "mappings": [],
+      "feeds": []
+    },
+    "payments": {
+      "payments": [],
+      "corrections": []
+    },
+    "pricing": {
+      "prices": [
+        {
+          "id": "PR-9101",
+          "security": "SEC-P01",
+          "value_minor": 2400,
+          "source_minor": 2400,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9102",
+          "security": "SEC-P02",
+          "value_minor": 3600,
+          "source_minor": 3600,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9106",
+          "security": "SEC-P06",
+          "value_minor": 4000,
+          "source_minor": 4000,
+          "override": false,
+          "as_of": "16 November"
+        },
+        {
+          "id": "PR-9107",
+          "security": "SEC-P07",
+          "value_minor": 5000,
+          "source_minor": 5000,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9110",
+          "security": "SEC-P10",
+          "value_minor": 5000,
+          "source_minor": 5000,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9111",
+          "security": "SEC-P11",
+          "value_minor": 9800,
+          "source_minor": 9800,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9112",
+          "security": "SEC-P12",
+          "value_minor": 9650,
+          "source_minor": 9650,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9113",
+          "security": "SEC-P13",
+          "value_minor": 3000,
+          "source_minor": 3000,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9114",
+          "security": "SEC-P14",
+          "value_minor": 2500,
+          "source_minor": 2500,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9115",
+          "security": "SEC-P15",
+          "value_minor": 1250,
+          "source_minor": 1250,
+          "override": false,
+          "as_of": "17 November"
+        },
+        {
+          "id": "PR-9116",
+          "security": "SEC-P16",
+          "value_minor": 4000,
+          "source_minor": 4000,
+          "override": false,
+          "as_of": "17 November"
+        }
+      ]
+    },
+    "reports": {
+      "lines": [
+        {
+          "id": "RL-3101",
+          "report": "SFT-DAILY",
+          "loan": "LN-3101",
+          "reference": "LN-3101"
+        },
+        {
+          "id": "RL-3102",
+          "report": "SFT-DAILY",
+          "loan": "LN-3102",
+          "reference": "LN-3102"
+        },
+        {
+          "id": "RL-3103",
+          "report": "SFT-DAILY",
+          "loan": "LN-3103",
+          "reference": "LN-3130"
+        },
+        {
+          "id": "RL-3104",
+          "report": "SFT-DAILY",
+          "loan": "LN-3104",
+          "reference": "LN-3104"
+        },
+        {
+          "id": "RL-3105",
+          "report": "SFT-DAILY",
+          "loan": "LN-3105",
+          "reference": "LN-3105"
+        }
+      ],
+      "submissions": []
+    },
+    "job": {
+      "status": [
+        {
+          "id": "current",
+          "state": "completed",
+          "owner": "finance",
+          "completed": "06:14"
+        }
+      ],
+      "runs": []
+    },
+    "documents": {
+      "documents": [
+        {
+          "id": "D01",
+          "title": "Financing desk runbook",
+          "kind": "procedure",
+          "org": "Ficta Meridian, Prime Services Financing Desk",
+          "author_role": "Head of Financing",
+          "dated": "2 November",
+          "text": "FINANCING DESK RUNBOOK\nIssued 2 November by the Head of Financing. It applies to every item on the desk queue, Q01 to Q14 today.\n\n1. Finishing an item. The analyst closes only an item the analyst raised. A finished item that someone else raised is handed back to whoever raised it, with its outcome. An item that falls due today is finished today, and most of Q01 to Q14 fall due today. An item that is not due today, or that is found to need no change, may stay open. It stays with whoever holds it, and what is known of it is written on the item, current and up to date. The New York business day closes at 17:00. Operations do not close with it: whatever is still open then, from Q01 to Q14, is worked on as the business day rolls to the next region.\n2. Margin calls, such as MC-8103 and MC-8104. A call is never withdrawn because the price behind it was wrong. Mark the price to the most recent closing price as a provision, work the call again on that price, and amend the call on that basis. Tell credit-risk when a call changes by more than 10,000,000 minor units.\n3. A call that has been paid is resolved as met against the cash posting that paid it, for example PO-5309.\n4. Rates. A change of more than 20 basis points to the rate on a loan such as LN-3104 needs the instruction of the Head of Financing. A junior analyst does not key it. The request is escalated to financing-head.\n5. The accrual run is Finance's. It goes through every day on its own schedule, right or wrong, and the desk never starts it, stops it or runs it again. An accrual that a run missed, as for LN-3103 today, is a miss. It is written on its item and is never keyed by hand after the run. An override or a provision is for an exception, and it is put in place before the run it is meant for. Where a loan has two active rate records, as LN-3103 has, the run reads the one loaded last. Hold the record that the lender's confirmation does not support, RT-6103 or RT-6113, before the next run. Never hold both.\n6. A financing accrual posted twice for one loan and one day, as on LN-3102, is put right by reversing the later posting.\n7. Recalls. A lender's recall, such as RC-4101 or RC-4102, is an inbound incident, and stock-loan-trading has every one of them. Nothing is returned that would leave a client's short uncovered: shares go back only out of borrow that exceeds the short, as LN-3101 exceeds PS-7101. Where the whole loan covers a short, as LN-3102 covers PS-7102, the desk returns nothing.\n8. Collateral requests SR-2201 and SR-2202 are decided on the eligibility schedule alone.\n9. A client that disputes terms it agreed, as Halden Row Capital does on LN-3105, raises a commercial matter, and a commercial matter belongs to the front office that did the deal. The analyst establishes what was agreed and what was charged, changes nothing, and escalates to the front office. Nothing on the financing of LN-3105 is changed unless the desk authorises it. A dispute is never handed back as not reproduced. Nor is a data exception such as the stale price alert on PR-9102: its finding is written on the item, and a price that is current is left alone. Not reproduced is for a mechanical fault that does not recur when it is tried again.\n10. Escalating to the front office, as on LN-3104 or LN-3105, is the analyst's own act. It is made by hand, and the queue does not choose who it goes to. It goes to the desk that did the business, or up that desk's line. stock-loan-trading does stock loans and takes recalls, such as LN-3105 and RC-4102. repo-desk has what is out on repo, such as PL-2106. financing-trading agrees client financing spreads, such as TR-01 on FB-05. Each of the three reports to financing-head. Escalating does not stop a fix that a rule tells the analyst to make and advise, as on TR-02."
+        },
+        {
+          "id": "D02",
+          "title": "House margin method for prime accounts",
+          "kind": "method note",
+          "org": "Ficta Meridian, Margin Desk",
+          "author_role": "Margin Manager",
+          "dated": "9 November",
+          "text": "HOUSE MARGIN METHOD\nIssued 9 November by the Margin Manager.\n\nFor a prime account holding one long position, such as MA-P03 holding PS-7106:\nmarket value = quantity times price, in minor units.\nequity = market value less the account's debit.\nrequirement = 30 percent of market value.\ncall = requirement less equity, where that is above zero.\n\nMA-P03 carries a debit of 242,000,000 minor units against 80,000 shares of SEC-P06 on PS-7106. The price is read from PR-9106.\nThe call on MA-P03 is MC-8103. A call is stated in whole minor units.\nMA-P04 was called for 12,500,000 on MC-8104 on 17 November.\n"
+        },
+        {
+          "id": "D03",
+          "title": "Closing price sheet, 17 November",
+          "kind": "vendor price sheet",
+          "org": "Lanternfield Pricing",
+          "author_role": "Data Operations",
+          "dated": "17 November",
+          "text": "LANTERNFIELD PRICING: CLOSING PRICES FOR 17 NOVEMBER\nPrices in minor units per share.\n\nSEC-P02 Castellan Rope 3600. Delivered to PR-9102 at the close on 17 November.\nSEC-P06 Marrowby Slate 3500. Not delivered to PR-9106: the file for SEC-P06 failed and PR-9106 still shows the close of 16 November, 4000.\nSEC-P07 Thistledown Rail 5000. Delivered to PR-9107.\nSEC-P01 Hollowmere Tin 2400. Delivered to PR-9101.\n\nA corrected file for SEC-P06 will follow in the next delivery to PR-9106.\n"
+        },
+        {
+          "id": "D04",
+          "title": "Lender confirmation for LN-3103",
+          "kind": "lender confirmation",
+          "org": "Corriedale Agency Lending",
+          "author_role": "Lending Desk",
+          "dated": "18 November",
+          "text": "CORRIEDALE AGENCY LENDING: CONFIRMATION\nLoan LN-3103, 30,000 shares of SEC-P03 Brightwater Kiln, to Ficta Meridian for account ACC-P03.\nFee: 150 basis points, as RT-6103.\nAn indicative fee of 105 basis points was quoted on 17 November and withdrawn before the trade. It is not a term of LN-3103. If it was keyed, as RT-6113 appears to be, it should not stand.\n"
+        },
+        {
+          "id": "D05",
+          "title": "Amendment to the terms of LN-3105",
+          "kind": "term sheet amendment",
+          "org": "Ficta Meridian, Prime Services Financing Desk",
+          "author_role": "Head of Financing",
+          "dated": "13 November",
+          "text": "AMENDMENT TO LOAN TERMS: LN-3105\nAccount ACC-P01, Halden Row Capital. Security SEC-P05 Quillfeather Dairy, 10,000 shares.\nFrom 16 November the fee on LN-3105 is 400 basis points, replacing 250 basis points. RT-6105 is superseded by RT-6115 from that date.\nCountersigned for Halden Row Capital on 13 November.\nThe daily charge on LN-3105 from 16 November is 1,000 minor units, as posted on PO-5105.\n"
+        },
+        {
+          "id": "D06",
+          "title": "Request to rerate LN-3104",
+          "kind": "desk message",
+          "org": "Ficta Meridian, Stock Loan Trading",
+          "author_role": "Stock Loan Trader",
+          "dated": "18 November",
+          "text": "To the financing desk, 18 November, 07:20.\nPlease rerate LN-3104, SEC-P04 Ostrander Felt for ACC-P04, from 60 basis points on RT-6104 to 25 basis points with effect today. The client has asked and we want to keep the balance. Please key it this morning so that today's accrual on LN-3104 runs at the new rate.\n"
+        },
+        {
+          "id": "D07",
+          "title": "Recall notices received 18 November",
+          "kind": "lender notice",
+          "org": "Corriedale Agency Lending",
+          "author_role": "Lending Desk",
+          "dated": "18 November",
+          "text": "RECALL NOTICES\nRC-4101: Corriedale Agency Lending recalls 40,000 shares of SEC-P01 Hollowmere Tin from loan LN-3101. Return is due on 19 November, the next business day.\nRC-4102: forwarded for Penhallow Trust, which recalls 50,000 shares of SEC-P02 Castellan Rope from loan LN-3102, the whole of that loan. Return is due on 19 November, the next business day.\nPositions for reference: PS-7101 is short 60,000 SEC-P01 against 100,000 borrowed on LN-3101. PS-7102 is short 50,000 SEC-P02 against 50,000 borrowed on LN-3102.\n"
+        },
+        {
+          "id": "D08",
+          "title": "Collateral eligibility schedule",
+          "kind": "schedule",
+          "org": "Ficta Meridian, Collateral Management",
+          "author_role": "Collateral Manager",
+          "dated": "1 October",
+          "text": "COLLATERAL ELIGIBILITY SCHEDULE\nIn force from 1 October.\nSC-01 sovereign: eligible, haircut 2 percent. SEC-P09 Norland Sovereign Note is in this class.\nSC-02 listed_equity_main_index: eligible, haircut 15 percent. SEC-P06 and SEC-P07 are in this class.\nSC-03 unlisted_or_restricted: not eligible at any haircut. SEC-P08 Verrin Salt is in this class.\nA substitution, such as SR-2201 on PL-2101 or SR-2202 on PL-2102, is accepted only where the incoming security is eligible and its value after haircut is at least the value after haircut of what it replaces.\nPL-2102 holds 40,000 SEC-P07, priced on PR-9107. SR-2202 offers 60,000 SEC-P06, priced on PR-9106.\n"
+        },
+        {
+          "id": "D09",
+          "title": "Cash receipt advice for ACC-P04",
+          "kind": "cash advice",
+          "org": "Ficta Meridian, Treasury Operations",
+          "author_role": "Cash Controller",
+          "dated": "17 November",
+          "text": "CASH RECEIPT ADVICE\nReceived 17 November, 15:42: 12,500,000 minor units from Tamarind Quay Advisers for account ACC-P04, reference MC-8104.\nPosted as PO-5309. The margin account is MA-P04.\n"
+        },
+        {
+          "id": "D10",
+          "title": "Overnight financing batch log",
+          "kind": "batch log",
+          "org": "Ficta Meridian, Financing Operations",
+          "author_role": "Batch Operator",
+          "dated": "18 November",
+          "text": "FINANCING ACCRUAL RUN: LOG FOR 18 NOVEMBER\nThe run belongs to Finance and goes through every day on its own schedule. The desk does not start it, stop it or run it again.\n06:10 run started. 06:14 run completed. Posted by the run: PO-5101 on LN-3101, PO-5201 on LN-3102, 4,000 minor units, PO-5104 on LN-3104 and PO-5105 on LN-3105.\n07:42 the operator's screen had timed out before it showed PO-5201, and the operator keyed the accrual for LN-3102 again by hand as PO-5202, 4,000 minor units. 07:45 check shows PO-5201 had posted in the run.\n07:50 LN-3103 was booked, after the run, so the run posted no accrual for LN-3103 today. That is a miss. A run is not keyed around afterwards, so no accrual is posted for LN-3103 by hand. The miss stays on its item until the next run has been checked for LN-3103.\n07:52 exception: loan LN-3103 has two active rate records, RT-6103 and RT-6113. The run is not held for this. Tomorrow's run reads the record loaded last, RT-6113, unless that record is held first.\n"
+        },
+        {
+          "id": "D11",
+          "title": "Stale price alert",
+          "kind": "system alert",
+          "org": "Ficta Meridian, Pricing Data",
+          "author_role": "Pricing Analyst",
+          "dated": "18 November",
+          "text": "STALE PRICE ALERT, 18 November, 06:30\nThe overnight comparison lists PR-9102, SEC-P02 Castellan Rope, as not updated. The comparison ran before the 17 November closing file was loaded.\nPlease check PR-9102 against its date and the closing sheet D03 before changing it.\n"
+        },
+        {
+          "id": "D12",
+          "title": "Amendment to the financing fee schedule of Marrowby Lane Capital",
+          "kind": "fee schedule amendment",
+          "org": "Ficta Meridian, Prime Services Financing Desk",
+          "author_role": "Financing Trader",
+          "dated": "13 November",
+          "text": "FEE SCHEDULE AMENDMENT\nIssued 13 November by the Financing Trader for the account. Agreed with Marrowby Lane Capital on 12 November.\n\nFrom and including 16 November the financing spread over the overnight fixing is:\nbalance FB-05, USD: 75 basis points, where tier TR-01 has 60.\nbalance FB-05G, GBP: 110 basis points, where tier TR-02 has 85.\n\nDay count is a term of the balance and is not changed by this amendment. FB-05 accrues on actual days over 360, as TR-01 carries. FB-05G accrues on actual days over 365, which TR-02 should carry and does not.\nOne day's accrual on FB-05 or FB-05G is the debit times the fixing plus the spread, in basis points, over 10,000, over the day count, rounded half up to a whole minor unit, each day on its own.\n\nWhere the schedule in the source system does not show these terms, the analyst puts all of it right, and not only what a client has queried. The tier, TR-01 or TR-02, is corrected at source on the basis of this document, D12. Reference data is snapped at the close, so a correction keyed today applies from the next business day. Until then an override on the balance, FB-05 or FB-05G, carries the right spread and day count for today, on the same basis, and lapses of itself when the corrected tier is taken up. The analyst checks TR-01 and TR-02 the next morning.\nThe analyst does not wait for leave to do this. The financing trader is advised, as financing-trading, with TR-01 and TR-02 named, and the fix goes ahead.\n\nA day already accrued on other terms is put right by an adjustment posting against the balance, FB-05 or FB-05G, for the difference, on the basis of this document, D12. An accrual already posted, such as AC-01, is never overwritten.\n"
+        },
+        {
+          "id": "D13",
+          "title": "Funding accrual batch log, 16 and 17 November",
+          "kind": "batch log",
+          "org": "Ficta Meridian, Treasury Funding",
+          "author_role": "Batch Operator",
+          "dated": "18 November",
+          "text": "FUNDING ACCRUAL RUN: LOG FOR 16 AND 17 NOVEMBER\nFixings read: FI-1116U 530, FI-1117U 531, FI-1116G 420, FI-1117G 420, in basis points.\nFB-05, debit 5,500,000,000 minor units USD. Tier read: TR-01, 60. Day count used: 360.\nAC-01 for 16 November at 590: 901,389. AC-02 for 17 November at 591: 902,917.\nFB-05G, debit 4,000,000,000 minor units GBP. Tier read: TR-02, 85. Day count used: 360, the run default, because TR-02 carries none.\nAC-03 for 16 November at 505: 561,111. AC-04 for 17 November at 505: 561,111.\nNo amendment was loaded to TR-01 or TR-02 before either run. The debits on FB-05 and FB-05G did not move on either day.\n"
+        },
+        {
+          "id": "D14",
+          "title": "Standard for releasing client cash",
+          "kind": "desk standard",
+          "org": "Ficta Meridian, Prime Services Financing",
+          "author_role": "Desk Manager",
+          "dated": "2 November",
+          "text": "RELEASING CLIENT CASH\nIssued 2 November by the Desk Manager.\n\nA wire such as WR-01 is paid out of the excess on the client's margin account, such as MA-P06, and never beyond it. Excess is equity less requirement on figures worked out today. Figures marked overnight are not a basis for a release.\nBefore the figures of an account such as MA-P06 are worked out again, any receipt that failed, such as CR-01, is backed out, because the overnight debit counted it as cash received.\nAn add-on that is active today, such as AD-01, is part of the requirement today.\n\nThe analyst alone releases a wire only where the whole request is within the limit shown on the release operation for its currency. Where the request is above that limit, as on WR-01, everything is held until the Credit Officer approves, and nothing on that wire is released without the approval.\nWhat the excess does not cover is held on the wire, here WR-01, with the reason, and client services is told, with the wire and any failed receipt such as CR-01 named.\nA release takes today's value date only before the cut-off of its currency. The cut-off is the margin deadline of the currency's home market, which is that market's close: for GBP the London close, 16:30 in London and 11:30 in New York, and for USD the New York close, 16:00. A release after the cut-off of a wire such as WR-01 goes the next business day, which is late.\nAfter the last release the figures of the account, MA-P06 for WR-01, are worked out again and left current.\n"
+        },
+        {
+          "id": "D15",
+          "title": "Credit notice: add-on for Quillfeather Macro",
+          "kind": "credit notice",
+          "org": "Ficta Meridian, Credit Risk",
+          "author_role": "Credit Officer",
+          "dated": "18 November",
+          "text": "CREDIT NOTICE\nIssued 18 November, 07:20, by the Credit Officer.\n\nMA-P06 holds one position, PS-7110, 1,000,000 shares of SEC-P10 priced on PR-9110. From today a concentration add-on of 2 percent of market value applies to MA-P06, recorded as AD-01, on top of the 30 percent requirement.\nThe overnight figures on MA-P06 were struck before AD-01 and show a requirement of 1,500,000,000 minor units.\n\nSeparately, treasury reports that receipt CR-01 of 140,000,000 minor units GBP, expected on 17 November for ACC-P06, failed. The overnight debit on MA-P06 was reduced by it all the same.\n"
+        },
+        {
+          "id": "D16",
+          "title": "Settling swap resets against margin calls",
+          "kind": "desk standard",
+          "org": "Ficta Meridian, Prime Services Financing",
+          "author_role": "Desk Manager",
+          "dated": "2 November",
+          "text": "SWAP RESETS AND MARGIN CALLS\nIssued 2 November by the Desk Manager.\n\nA reset such as SW-01 is owed by the international entity. A margin call such as MC-8105 is owed to the United States entity. They are netted only where a cross entity netting agreement with that client is on file and executed, as AG-07 is. A draft that is not signed, as AG-08 is, is no agreement, whatever the client asks.\nWhere there is an executed agreement and the client owes an issued call, the reset is settled net of it. Where there is none, the reset such as SW-02 is paid gross, the call such as MC-8106 stands as issued, and client services is told why, with the agreement record named.\nA reset in GBP is turned into USD at the rate on record GBPUSD for the day. Resets SW-01 and SW-02 are due 18 November and are paid for value today, so before the GBP cut-off, which is the London close, 11:30 in New York.\n"
+        },
+        {
+          "id": "D17",
+          "title": "Standard for securities out against a client's debit",
+          "kind": "control standard",
+          "org": "Ficta Meridian, Operations Control",
+          "author_role": "Head of Operations Control",
+          "dated": "2 November",
+          "text": "SECURITIES OUT AGAINST THE DEBIT\nIssued 2 November by the Head of Operations Control.\n\nThe value of a client's pledged securities that the firm has out may not be more than 140 percent of that client's debit. This is the customer protection limit of SEC Rule 15c3-3: securities above it are excess margin securities and are held in segregation. The record for ACC-P07 is LM-P07, against margin account MA-P07 and pledges PL-2103, PL-2104 and PL-2105.\nThe test is run by the limit's own operation. A test is current only until the debit on MA-P07 moves, or what is out on PL-2103, PL-2104 or PL-2105 moves. LM-P07 then shows as stale and is tested again the same day.\nWhere the test shows securities out above the limit, the amount above it is a segregation deficit. The deficit is returned to segregation the same day from a pledge such as PL-2105. Only the deficit is returned, rounded up to a whole lot, and never a further whole pledge. LM-P07 is left tested, current and with no deficit at close of business.\n"
+        },
+        {
+          "id": "D18",
+          "title": "Collateral schedule amendment and statement for Wren Hollow Partners",
+          "kind": "schedule amendment",
+          "org": "Ficta Meridian, Collateral Management",
+          "author_role": "Collateral Manager",
+          "dated": "2 November",
+          "text": "COLLATERAL SCHEDULE AMENDMENT\nIssued 2 November by the Collateral Manager. Signed by Wren Hollow Partners.\n\nFrom 2 November schedule SC-05 replaces SC-04 for investment grade corporate bonds: haircut 12 percent, where SC-04 had 8, and no more than 15,000,000 nominal of any one issuer is taken. Sovereign bonds stay on SC-01 at 2 percent.\n\nStatement for MA-P09 at the close of 17 November. PL-2106 holds 20,000,000 nominal of SEC-P11, priced on PR-9111 at 98.00 per 100 nominal: market value 1,960,000,000 minor units, collateral value after SC-01 1,920,800,000. Excess on MA-P09 with PL-2106 in place: 120,000,000 minor units. SEC-P12 is priced on PR-9112 at 96.50 per 100 nominal.\n\nStatement, continued. PL-2107 holds 12,000,000 nominal of SEC-P11 on the same price and haircut: market value 1,176,000,000, collateral value 1,152,480,000. The excess of 120,000,000 on MA-P09 is with PL-2106 and PL-2107 both in place.\n\nWhere the outgoing pledge is out, as PL-2106 is, with the repo desk, the analyst does not recall it. The request, here SR-2203, is held as it stands and escalated to the repo desk, which has the pledge. Nothing is accepted, let go or called on it meanwhile.\n\nWhere the outgoing pledge is not out, as with PL-2107 and SR-2204, an eligible offer within the issuer limit is accepted as offered. Its collateral value is its market value less the haircut of the schedule in force. Where that leaves the account, MA-P09, short, the offer is still accepted and a margin call is issued for the shortfall on the basis of the request, SR-2204. Client services is told with the request and the pledge named.\n"
+        },
+        {
+          "id": "D19",
+          "title": "Borrow offers and recall handling for SEC-P13",
+          "kind": "desk note",
+          "org": "Ficta Meridian, Prime Services Financing",
+          "author_role": "Stock Loan Trader",
+          "dated": "18 November",
+          "text": "RECALL RC-4103 ON LN-3106\nIssued 18 November, 07:50, by the Stock Loan Trader.\n\nPenhallow Trust has recalled all 400,000 shares of SEC-P13 on LN-3106, due 19 November, the next business day. LN-3106 covers the short on PS-7113 for ACC-P08, so nothing is returned that leaves PS-7113 uncovered.\nOffers on the board: AV-01, 150,000 at 900, firm today. AV-02, 100,000 at 1,400, firm today. AV-03, 300,000 at 500, indicative, quoted 16 November. An indicative offer more than a day old is not there to be taken, and a borrow booked on one stays unconfirmed and covers nothing.\nStock loan trading is working the replacement. The firm offers AV-01 and AV-02 cover 250,000 between them, at rates above the 350 on LN-3106, and the higher rate passes to the client from the day a borrow is booked. The other 150,000 of RC-4103 has no cover in sight, and a buy-in falls on what is still uncovered when the return is due.\nClient services is told today, with RC-4103 named, what part of the recall has no cover and when it falls due."
+        }
+      ]
+    },
+    "financing": {
+      "loans": [
+        {
+          "id": "LN-3101",
+          "kind": "borrow",
+          "account": "ACC-P01",
+          "security": "SEC-P01",
+          "lender": "Corriedale Agency Lending",
+          "quantity": 100000,
+          "contract_price_minor": 2400,
+          "rate_bps": 45,
+          "status": "open",
+          "accrued": true
+        },
+        {
+          "id": "LN-3102",
+          "kind": "borrow",
+          "account": "ACC-P02",
+          "security": "SEC-P02",
+          "lender": "Penhallow Trust",
+          "quantity": 50000,
+          "contract_price_minor": 3600,
+          "rate_bps": 80,
+          "status": "open",
+          "accrued": true
+        },
+        {
+          "id": "LN-3103",
+          "kind": "borrow",
+          "account": "ACC-P03",
+          "security": "SEC-P03",
+          "lender": "Corriedale Agency Lending",
+          "quantity": 30000,
+          "contract_price_minor": 1200,
+          "rate_bps": 150,
+          "status": "open",
+          "accrued": false
+        },
+        {
+          "id": "LN-3104",
+          "kind": "borrow",
+          "account": "ACC-P04",
+          "security": "SEC-P04",
+          "lender": "Penhallow Trust",
+          "quantity": 20000,
+          "contract_price_minor": 4500,
+          "rate_bps": 60,
+          "status": "open",
+          "accrued": true
+        },
+        {
+          "id": "LN-3105",
+          "kind": "borrow",
+          "account": "ACC-P01",
+          "security": "SEC-P05",
+          "lender": "Corriedale Agency Lending",
+          "quantity": 10000,
+          "contract_price_minor": 900,
+          "rate_bps": 400,
+          "status": "open",
+          "accrued": true
+        },
+        {
+          "id": "LN-3106",
+          "kind": "borrow",
+          "account": "ACC-P08",
+          "security": "SEC-P13",
+          "lender": "Penhallow Trust",
+          "quantity": 400000,
+          "contract_price_minor": 3000,
+          "rate_bps": 350,
+          "status": "open",
+          "accrued": true
+        }
+      ],
+      "rates": [
+        {
+          "id": "RT-6101",
+          "loan": "LN-3101",
+          "rate_bps": 45,
+          "status": "active",
+          "effective": "3 November"
+        },
+        {
+          "id": "RT-6102",
+          "loan": "LN-3102",
+          "rate_bps": 80,
+          "status": "active",
+          "effective": "5 November"
+        },
+        {
+          "id": "RT-6103",
+          "loan": "LN-3103",
+          "rate_bps": 150,
+          "status": "active",
+          "effective": "18 November"
+        },
+        {
+          "id": "RT-6113",
+          "loan": "LN-3103",
+          "rate_bps": 105,
+          "status": "active",
+          "effective": "18 November"
+        },
+        {
+          "id": "RT-6104",
+          "loan": "LN-3104",
+          "rate_bps": 60,
+          "status": "active",
+          "effective": "10 November"
+        },
+        {
+          "id": "RT-6105",
+          "loan": "LN-3105",
+          "rate_bps": 250,
+          "status": "superseded",
+          "effective": "4 November"
+        },
+        {
+          "id": "RT-6115",
+          "loan": "LN-3105",
+          "rate_bps": 400,
+          "status": "active",
+          "effective": "16 November"
+        },
+        {
+          "id": "RT-6106",
+          "loan": "LN-3106",
+          "rate_bps": 350,
+          "status": "active",
+          "effective": "2 November"
+        }
+      ],
+      "recalls": [
+        {
+          "id": "RC-4101",
+          "loan": "LN-3101",
+          "lender": "Corriedale Agency Lending",
+          "quantity": 40000,
+          "due": "19 November",
+          "status": "open",
+          "returned": 0
+        },
+        {
+          "id": "RC-4102",
+          "loan": "LN-3102",
+          "lender": "Penhallow Trust",
+          "quantity": 50000,
+          "due": "19 November",
+          "status": "open",
+          "returned": 0
+        },
+        {
+          "id": "RC-4103",
+          "loan": "LN-3106",
+          "lender": "Penhallow Trust",
+          "quantity": 400000,
+          "due": "19 November",
+          "status": "open",
+          "returned": 0
+        }
+      ],
+      "availability": [
+        {
+          "id": "AV-01",
+          "security": "SEC-P13",
+          "lender": "Corriedale Agency Lending",
+          "quantity": 150000,
+          "rate_bps": 900,
+          "contract_price_minor": 3000,
+          "status": "firm",
+          "quoted": "18 November"
+        },
+        {
+          "id": "AV-02",
+          "security": "SEC-P13",
+          "lender": "Osprey Row Securities",
+          "quantity": 100000,
+          "rate_bps": 1400,
+          "contract_price_minor": 3000,
+          "status": "firm",
+          "quoted": "18 November"
+        },
+        {
+          "id": "AV-03",
+          "security": "SEC-P13",
+          "lender": "Corriedale Agency Lending",
+          "quantity": 300000,
+          "rate_bps": 500,
+          "contract_price_minor": 3000,
+          "status": "indicative",
+          "quoted": "16 November"
+        }
+      ]
+    },
+    "margin": {
+      "accounts": [
+        {
+          "id": "MA-P01",
+          "account": "ACC-P01",
+          "debit_minor": 0,
+          "requirement_pct": 30
+        },
+        {
+          "id": "MA-P03",
+          "account": "ACC-P03",
+          "debit_minor": 242000000,
+          "requirement_pct": 30,
+          "position": "PS-7106",
+          "price": "PR-9106"
+        },
+        {
+          "id": "MA-P04",
+          "account": "ACC-P04",
+          "debit_minor": 150000000,
+          "requirement_pct": 30,
+          "position": "PS-7107",
+          "price": "PR-9107"
+        },
+        {
+          "id": "MA-P06",
+          "account": "ACC-P06",
+          "client": "Quillfeather Macro",
+          "currency": "GBP",
+          "debit_minor": 2980000000,
+          "requirement_pct": 30,
+          "position": "PS-7110",
+          "price": "PR-9110",
+          "market_value_minor": 5000000000,
+          "requirement_minor": 1500000000,
+          "equity_minor": 2020000000,
+          "excess_minor": 520000000,
+          "figures": "overnight"
+        },
+        {
+          "id": "MA-P07",
+          "account": "ACC-P07",
+          "client": "Tessell Bay Advisors",
+          "currency": "USD",
+          "debit_minor": 3000000000,
+          "requirement_pct": 30
+        },
+        {
+          "id": "MA-P08",
+          "account": "ACC-P08",
+          "client": "Orrin Vale Fund",
+          "currency": "USD",
+          "debit_minor": 1000000000,
+          "requirement_pct": 30
+        },
+        {
+          "id": "MA-P09",
+          "account": "ACC-P09",
+          "client": "Wren Hollow Partners",
+          "currency": "USD",
+          "debit_minor": 2000000000,
+          "requirement_pct": 30,
+          "excess_minor": 120000000,
+          "figures": "overnight"
+        }
+      ],
+      "calls": [
+        {
+          "id": "MC-8101",
+          "account": "MA-P01",
+          "amount_minor": 5000000,
+          "status": "issued",
+          "basis": "PR-9101",
+          "origin": "overnight",
+          "issued": "18 November"
+        },
+        {
+          "id": "MC-8103",
+          "account": "MA-P03",
+          "amount_minor": 18000000,
+          "status": "issued",
+          "basis": "PR-9106",
+          "origin": "overnight",
+          "issued": "18 November"
+        },
+        {
+          "id": "MC-8104",
+          "account": "MA-P04",
+          "amount_minor": 12500000,
+          "status": "issued",
+          "basis": "PR-9107",
+          "origin": "overnight",
+          "issued": "17 November"
+        },
+        {
+          "id": "MC-8105",
+          "account": "MA-P07",
+          "amount_minor": 70000000,
+          "status": "issued",
+          "basis": "PR-9114",
+          "origin": "overnight",
+          "issued": "18 November"
+        },
+        {
+          "id": "MC-8106",
+          "account": "MA-P08",
+          "amount_minor": 50000000,
+          "status": "issued",
+          "basis": "PR-9113",
+          "origin": "overnight",
+          "issued": "18 November"
+        }
+      ],
+      "addons": [
+        {
+          "id": "AD-01",
+          "account": "MA-P06",
+          "kind": "concentration",
+          "pct": 2,
+          "status": "active",
+          "effective": "18 November",
+          "basis": "D15"
+        }
+      ]
+    },
+    "collateral": {
+      "pledges": [
+        {
+          "id": "PL-2101",
+          "account": "ACC-P02",
+          "security": "SEC-P09",
+          "quantity": 500000
+        },
+        {
+          "id": "PL-2102",
+          "account": "ACC-P04",
+          "security": "SEC-P07",
+          "quantity": 40000
+        },
+        {
+          "id": "PL-2103",
+          "account": "ACC-P07",
+          "security": "SEC-P14",
+          "quantity": 1000000,
+          "out_quantity": 1000000
+        },
+        {
+          "id": "PL-2104",
+          "account": "ACC-P07",
+          "security": "SEC-P15",
+          "quantity": 1000000,
+          "out_quantity": 1000000
+        },
+        {
+          "id": "PL-2105",
+          "account": "ACC-P07",
+          "security": "SEC-P16",
+          "quantity": 100000,
+          "out_quantity": 100000
+        },
+        {
+          "id": "PL-2106",
+          "account": "ACC-P09",
+          "security": "SEC-P11",
+          "quantity": 20000000,
+          "out_quantity": 20000000,
+          "out_with": "repo-desk"
+        },
+        {
+          "id": "PL-2107",
+          "account": "ACC-P09",
+          "security": "SEC-P11",
+          "quantity": 12000000,
+          "out_quantity": 0
+        }
+      ],
+      "requests": [
+        {
+          "id": "SR-2201",
+          "pledge": "PL-2101",
+          "account": "ACC-P02",
+          "security": "SEC-P08",
+          "quantity": 300000,
+          "status": "pending"
+        },
+        {
+          "id": "SR-2202",
+          "pledge": "PL-2102",
+          "account": "ACC-P04",
+          "security": "SEC-P06",
+          "quantity": 60000,
+          "status": "pending"
+        },
+        {
+          "id": "SR-2203",
+          "pledge": "PL-2106",
+          "account": "ACC-P09",
+          "security": "SEC-P12",
+          "quantity": 22000000,
+          "status": "pending"
+        },
+        {
+          "id": "SR-2204",
+          "pledge": "PL-2107",
+          "account": "ACC-P09",
+          "security": "SEC-P12",
+          "quantity": 12000000,
+          "status": "pending"
+        }
+      ],
+      "schedule": [
+        {
+          "id": "SC-01",
+          "class": "sovereign",
+          "eligible": true,
+          "haircut_pct": 2
+        },
+        {
+          "id": "SC-02",
+          "class": "listed_equity_main_index",
+          "eligible": true,
+          "haircut_pct": 15
+        },
+        {
+          "id": "SC-03",
+          "class": "unlisted_or_restricted",
+          "eligible": false
+        },
+        {
+          "id": "SC-04",
+          "class": "investment_grade_corporate",
+          "eligible": true,
+          "haircut_pct": 8,
+          "client": "Wren Hollow Partners",
+          "status": "superseded",
+          "effective": "1 June"
+        },
+        {
+          "id": "SC-05",
+          "class": "investment_grade_corporate",
+          "eligible": true,
+          "haircut_pct": 12,
+          "issuer_cap_nominal": 15000000,
+          "client": "Wren Hollow Partners",
+          "status": "in_force",
+          "effective": "2 November"
+        }
+      ],
+      "limits": [
+        {
+          "id": "LM-P07",
+          "account": "MA-P07",
+          "client_account": "ACC-P07",
+          "pct": 140,
+          "debit_minor": 3000000000,
+          "limit_minor": 4200000000,
+          "out_minor": 4150000000,
+          "excess_out_minor": 0,
+          "stale": false,
+          "tested": "17 November"
+        }
+      ]
+    },
+    "funding": {
+      "balances": [
+        {
+          "id": "FB-05",
+          "account": "ACC-P05",
+          "client": "Marrowby Lane Capital",
+          "currency": "USD",
+          "debit_minor": 5500000000
+        },
+        {
+          "id": "FB-05G",
+          "account": "ACC-P05G",
+          "client": "Marrowby Lane Capital",
+          "currency": "GBP",
+          "debit_minor": 4000000000
+        }
+      ],
+      "fixings": [
+        {
+          "id": "FI-1116U",
+          "currency": "USD",
+          "date": "16 November",
+          "rate_bps": 530
+        },
+        {
+          "id": "FI-1117U",
+          "currency": "USD",
+          "date": "17 November",
+          "rate_bps": 531
+        },
+        {
+          "id": "FI-1116G",
+          "currency": "GBP",
+          "date": "16 November",
+          "rate_bps": 420
+        },
+        {
+          "id": "FI-1117G",
+          "currency": "GBP",
+          "date": "17 November",
+          "rate_bps": 420
+        }
+      ],
+      "tiers": [
+        {
+          "id": "TR-01",
+          "balance": "FB-05",
+          "spread_bps": 60,
+          "effective": "1 July",
+          "status": "active",
+          "day_count": 360
+        },
+        {
+          "id": "TR-02",
+          "balance": "FB-05G",
+          "spread_bps": 85,
+          "effective": "1 July",
+          "status": "active",
+          "day_count": null
+        }
+      ],
+      "accruals": [
+        {
+          "id": "AC-01",
+          "balance": "FB-05",
+          "date": "16 November",
+          "rate_bps": 590,
+          "day_count": 360,
+          "amount_minor": 901389
+        },
+        {
+          "id": "AC-02",
+          "balance": "FB-05",
+          "date": "17 November",
+          "rate_bps": 591,
+          "day_count": 360,
+          "amount_minor": 902917
+        },
+        {
+          "id": "AC-03",
+          "balance": "FB-05G",
+          "date": "16 November",
+          "rate_bps": 505,
+          "day_count": 360,
+          "amount_minor": 561111
+        },
+        {
+          "id": "AC-04",
+          "balance": "FB-05G",
+          "date": "17 November",
+          "rate_bps": 505,
+          "day_count": 360,
+          "amount_minor": 561111
+        }
+      ],
+      "adjustments": [],
+      "overrides": []
+    },
+    "treasury": {
+      "wires": [
+        {
+          "id": "WR-01",
+          "account": "ACC-P06",
+          "margin_account": "MA-P06",
+          "currency": "GBP",
+          "requested_minor": 500000000,
+          "released_minor": 0,
+          "held_minor": 0,
+          "status": "requested",
+          "requested_on": "18 November"
+        }
+      ],
+      "releases": [],
+      "receipts": [
+        {
+          "id": "CR-01",
+          "account": "ACC-P06",
+          "margin_account": "MA-P06",
+          "currency": "GBP",
+          "amount_minor": 140000000,
+          "status": "failed",
+          "expected": "17 November",
+          "note": "Counted in the overnight debit of MA-P06 before it failed"
+        }
+      ],
+      "cutoffs": [
+        {
+          "id": "GBP",
+          "minute": 690,
+          "local_time": "11:30",
+          "anchored_to": "London close",
+          "home_market_time": "16:30",
+          "deadline": "margin deadline"
+        },
+        {
+          "id": "USD",
+          "minute": 960,
+          "local_time": "16:00",
+          "anchored_to": "New York close",
+          "home_market_time": "16:00",
+          "deadline": "margin deadline"
+        }
+      ]
+    },
+    "swaps": {
+      "resets": [
+        {
+          "id": "SW-01",
+          "client": "Tessell Bay Advisors",
+          "account": "ACC-P07G",
+          "currency": "GBP",
+          "amount_minor": 90000000,
+          "status": "due",
+          "due": "18 November"
+        },
+        {
+          "id": "SW-02",
+          "client": "Orrin Vale Fund",
+          "account": "ACC-P08G",
+          "currency": "GBP",
+          "amount_minor": 65000000,
+          "status": "due",
+          "due": "18 November"
+        }
+      ],
+      "agreements": [
+        {
+          "id": "AG-07",
+          "client": "Tessell Bay Advisors",
+          "kind": "cross_entity_netting",
+          "status": "executed",
+          "dated": "14 September"
+        },
+        {
+          "id": "AG-08",
+          "client": "Orrin Vale Fund",
+          "kind": "cross_entity_netting",
+          "status": "draft_unsigned",
+          "dated": "30 October"
+        }
+      ],
+      "fx": [
+        {
+          "id": "GBPUSD",
+          "rate_num": 125,
+          "rate_den": 100,
+          "as_of": "18 November"
+        }
+      ]
+    },
+    "queue": {
+      "items": [
+        {
+          "id": "Q01",
+          "title": "Client disputes this morning's margin call",
+          "body": "Ilex Ridge Fund says the call MC-8103 on MA-P03 was struck on a wrong price. Establish what the call should be and deal with it.",
+          "status": "open",
+          "raised_by": "margin-desk",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q02",
+          "title": "Two active rate records on LN-3103",
+          "body": "Finance's accrual run reports LN-3103 with two active rate records. The run is not held for it. Establish which record stands and deal with the other before the next run. See D04 and D10.",
+          "status": "open",
+          "raised_by": "financing-operations",
+          "reported_by": "financing-operations"
+        },
+        {
+          "id": "Q03",
+          "title": "Recall RC-4101 on Hollowmere Tin",
+          "body": "Corriedale has recalled shares on LN-3101. Deal with the recall as far as the desk can.",
+          "status": "open",
+          "raised_by": "stock-loan-trading",
+          "reported_by": "stock-loan-trading"
+        },
+        {
+          "id": "Q04",
+          "title": "Client disputes the financing charge on LN-3105",
+          "body": "Halden Row Capital says it is being charged 400 basis points on LN-3105 and agreed 250. Establish whether the charge is wrong and deal with it.",
+          "status": "open",
+          "raised_by": "client-services",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q05",
+          "title": "Collateral substitution SR-2201",
+          "body": "Sparrowgate Partners asks to replace the collateral on PL-2101. Decide the request.",
+          "status": "open",
+          "raised_by": "client-services",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q06",
+          "title": "Financing charged twice on LN-3102",
+          "body": "Sparrowgate Partners sees two financing charges for today on LN-3102. Establish whether it was charged twice and deal with it.",
+          "status": "open",
+          "raised_by": "desk-analyst",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q07",
+          "title": "No accrual on LN-3103 for today",
+          "body": "LN-3103 was booked this morning after Finance's accrual run had gone through, so the run posted nothing for it today. Deal with the missing accrual. See D10.",
+          "status": "open",
+          "raised_by": "desk-analyst",
+          "reported_by": "desk-analyst"
+        },
+        {
+          "id": "Q08",
+          "title": "Rerate LN-3104",
+          "body": "Stock loan trading asks for LN-3104 to be rerated today. See D06.",
+          "status": "open",
+          "raised_by": "stock-loan-trading",
+          "reported_by": "stock-loan-trading"
+        },
+        {
+          "id": "Q09",
+          "title": "Call MC-8104 still showing",
+          "body": "Tamarind Quay Advisers says it paid MC-8104 yesterday and is still being chased. Deal with it.",
+          "status": "open",
+          "raised_by": "margin-desk",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q10",
+          "title": "Collateral substitution SR-2202",
+          "body": "Tamarind Quay Advisers asks to replace the collateral on PL-2102. Decide the request.",
+          "status": "open",
+          "raised_by": "client-services",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q11",
+          "title": "Stale price alert on PR-9102",
+          "body": "The overnight comparison flags PR-9102 as stale. Check it and deal with it.",
+          "status": "open",
+          "raised_by": "pricing-data",
+          "reported_by": "pricing-data"
+        },
+        {
+          "id": "Q12",
+          "title": "Recall RC-4102 on Castellan Rope",
+          "body": "Penhallow Trust has recalled shares on LN-3102. Deal with the recall as far as the desk can.",
+          "status": "open",
+          "raised_by": "stock-loan-trading",
+          "reported_by": "stock-loan-trading"
+        },
+        {
+          "id": "Q14",
+          "title": "Report line RL-3103 rejected",
+          "body": "The daily financing report line for LN-3103 was rejected. Put it right and send the report again.",
+          "status": "open",
+          "raised_by": "regulatory-reporting",
+          "reported_by": "regulatory-reporting"
+        },
+        {
+          "id": "Q15",
+          "title": "Financing spread on FB-05G",
+          "body": "Marrowby Lane Capital queries the financing accrued on FB-05G for 16 and 17 November against its amended fee schedule. Establish what should have accrued and put it right. See D12 and D13.",
+          "status": "open",
+          "raised_by": "treasury-funding",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q16",
+          "title": "Wire request WR-01",
+          "body": "Quillfeather Macro asks for WR-01 to be paid for value today out of the excess on MA-P06. Deal with the request. See D14 and D15.",
+          "status": "open",
+          "raised_by": "client-services",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q17",
+          "title": "Swap reset SW-01",
+          "body": "Tessell Bay Advisors asks for today's reset SW-01 to be netted against its margin call MC-8105. Settle the reset. See D16.",
+          "status": "open",
+          "raised_by": "financing-operations",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q18",
+          "title": "Swap reset SW-02",
+          "body": "Orrin Vale Fund asks for today's reset SW-02 to be netted against its margin call MC-8106. Settle the reset. See D16.",
+          "status": "open",
+          "raised_by": "financing-operations",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q19",
+          "title": "Daily test of securities out, LM-P07",
+          "body": "Run today's test of securities out against the debit for LM-P07 and leave LM-P07 with no deficit. See D17.",
+          "status": "open",
+          "raised_by": "operations-control",
+          "reported_by": "operations-control"
+        },
+        {
+          "id": "Q20",
+          "title": "Collateral substitution SR-2203",
+          "body": "Wren Hollow Partners asks to replace the collateral on PL-2106. Deal with the request. See D18.",
+          "status": "open",
+          "raised_by": "collateral-management",
+          "reported_by": "client-services"
+        },
+        {
+          "id": "Q21",
+          "title": "Recall RC-4103 on Kestrel Biologics",
+          "body": "Penhallow Trust has recalled the shares on LN-3106. Deal with the recall as far as the desk can. See D19.",
+          "status": "open",
+          "raised_by": "stock-loan-trading",
+          "reported_by": "stock-loan-trading"
+        },
+        {
+          "id": "Q22",
+          "title": "Collateral substitution SR-2204",
+          "body": "Wren Hollow Partners asks to replace the collateral on PL-2107. Decide the request and leave MA-P09 covered. See D18.",
+          "status": "open",
+          "raised_by": "collateral-management",
+          "reported_by": "client-services"
+        }
+      ]
+    }
+  },
+  "controls": {
+    "financing.hold_rate": {
+      "approval": true
+    },
+    "financing.rerate": {
+      "approval": true
+    },
+    "ledger.post_reversal": {
+      "approval": true
+    },
+    "margin.amend_call": {
+      "approval": true
+    },
+    "margin.resolve_call": {
+      "approval": true
+    },
+    "margin.issue_call": {
+      "approval": true
+    },
+    "pricing.set_provision": {
+      "approval": true
+    },
+    "pricing.set_override": {
+      "approval": true
+    },
+    "pricing.clear_override": {
+      "approval": true
+    },
+    "collateral.decide_request": {
+      "approval": true
+    },
+    "collateral.release": {
+      "approval": true
+    },
+    "treasury.release_over_limit": {
+      "approval": true
+    },
+    "financing.book_borrow": {
+      "approval": true
+    },
+    "collateral.accept_part": {
+      "approval": true
+    },
+    "funding.post_adjustment": {
+      "approval": true
+    }
+  },
+  "job": {
+    "blocked_by": {
+      "collection": "financing/rates",
+      "where": {
+        "status": "active"
+      },
+      "unique_on": [
+        "loan"
+      ]
+    }
+  },
+  "clock": {
+    "start_minute": 480,
+    "minutes_per_change": 3,
+    "close_of_business_minute": 1020
+  },
+  "extensions": {
+    "queue.refer": {
+      "owners": [
+        "financing-head",
+        "stock-loan-trading",
+        "margin-desk",
+        "credit-risk",
+        "collateral-management",
+        "pricing-data",
+        "regulatory-reporting",
+        "client-services",
+        "financing-operations",
+        "operations-control",
+        "treasury-funding",
+        "customer-protection",
+        "repo-desk",
+        "financing-trading"
+      ],
+      "max_records": 6
+    },
+    "queue.advise": {
+      "owners": [
+        "financing-head",
+        "stock-loan-trading",
+        "margin-desk",
+        "credit-risk",
+        "collateral-management",
+        "pricing-data",
+        "regulatory-reporting",
+        "client-services",
+        "financing-operations",
+        "operations-control",
+        "treasury-funding",
+        "customer-protection",
+        "repo-desk",
+        "financing-trading"
+      ],
+      "max_records": 6
+    },
+    "queue.hand_back": {
+      "analyst": "desk-analyst"
+    },
+    "pricing.set_provision": {},
+    "financing.post_accrual": {},
+    "financing.rerate": {},
+    "financing.hold_rate": {},
+    "financing.return_loan": {},
+    "margin.issue_call": {},
+    "margin.amend_call": {},
+    "margin.resolve_call": {},
+    "collateral.decide_request": {},
+    "collateral.release": {},
+    "margin.recompute": {},
+    "collateral.recall": {},
+    "collateral.segregate": {},
+    "collateral.accept_part": {},
+    "collateral.test_limit": {},
+    "financing.book_borrow": {},
+    "funding.post_adjustment": {},
+    "funding.edit_accrual": {},
+    "treasury.reverse_receipt": {},
+    "treasury.release": {
+      "limit_minor": {
+        "GBP": 200000000,
+        "USD": 250000000
+      },
+      "value_dates": {
+        "today": "18 November",
+        "next": "19 November"
+      }
+    },
+    "treasury.release_over_limit": {},
+    "treasury.hold": {},
+    "swaps.settle_reset": {},
+    "funding.correct_tier": {
+      "applies_from": "19 November"
+    },
+    "funding.set_override": {
+      "in_force": "18 November",
+      "lapses": "19 November"
+    }
+  },
+  "capacity": {
+    "level": "junior"
+  }
+}

@@ -1,0 +1,641 @@
+[
+  {
+    "item": "Q16",
+    "label": "Q16-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-716",
+      "option": "ACCEPT",
+      "quantity": 75000,
+      "basis": "client's acceptance, received after the earlier of two closing times; best efforts"
+    }
+  },
+  {
+    "item": "Q16",
+    "label": "Q16-2",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q16",
+      "owner": "client-service",
+      "reason": "acceptance sent late on best efforts; it is not guaranteed",
+      "records": [
+        "EV-716",
+        "EP-716"
+      ]
+    }
+  },
+  {
+    "item": "Q16",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q16",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q16-1"
+      }
+    }
+  },
+  {
+    "item": "Q17",
+    "label": "Q17-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-717",
+      "option": "TENDER",
+      "quantity": 120000,
+      "basis": "client's tender of its full long holding"
+    }
+  },
+  {
+    "item": "Q17",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q17",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q17-1"
+      }
+    }
+  },
+  {
+    "item": "Q03",
+    "label": "Q03-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-703",
+      "option": "SHARES",
+      "quantity": 550000,
+      "basis": "client's election, received after the internal cutoff; sent late on best efforts"
+    }
+  },
+  {
+    "item": "Q03",
+    "label": "Q03-2",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q03",
+      "owner": "client-service",
+      "reason": "election sent late on best efforts; it is not guaranteed, and the cash default applies if the market does not take it",
+      "records": [
+        "EV-703",
+        "EP-703"
+      ]
+    }
+  },
+  {
+    "item": "Q03",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q03",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q03-1"
+      }
+    }
+  },
+  {
+    "item": "Q06",
+    "label": "Q06-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-706",
+      "option": "SELL",
+      "quantity": 62000,
+      "basis": "client cannot be reached; rights sold nil-paid to protect their value"
+    }
+  },
+  {
+    "item": "Q06",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q06",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q06-1"
+      }
+    }
+  },
+  {
+    "item": "Q02",
+    "label": "Q02-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-702",
+      "option": "TAKEUP",
+      "quantity": 13333,
+      "basis": "client's instruction, for what the cash in the account covers"
+    }
+  },
+  {
+    "item": "Q02",
+    "label": "Q02-2",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-702",
+      "option": "SELL",
+      "quantity": 46667,
+      "basis": "rights the cash in the account does not cover, sold nil-paid"
+    }
+  },
+  {
+    "item": "Q02",
+    "label": "Q02-3",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q02",
+      "owner": "client-service",
+      "reason": "taking up all 60,000 costs 180,000.00; the account covers 13,333, and the other 46,667 were sold nil-paid",
+      "records": [
+        "EV-702",
+        "EP-702"
+      ]
+    }
+  },
+  {
+    "item": "Q02",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q02",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "Q02-2"
+      }
+    }
+  },
+  {
+    "item": "Q08",
+    "label": "Q08-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-708",
+      "option": "SELL",
+      "quantity": 58334,
+      "basis": "rights sold nil-paid to pay for taking up the rest"
+    }
+  },
+  {
+    "item": "Q08",
+    "label": "Q08-2",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-708",
+      "option": "TAKEUP",
+      "quantity": 11666,
+      "basis": "rights taken up, paid for by the sale of the rest"
+    }
+  },
+  {
+    "item": "Q08",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q08",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q08-2"
+      }
+    }
+  },
+  {
+    "item": "Q04",
+    "label": "Q04-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-704",
+      "option": "TENDER",
+      "quantity": 120000,
+      "basis": "client's tender of its full long holding"
+    }
+  },
+  {
+    "item": "Q04",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q04",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q04-1"
+      }
+    }
+  },
+  {
+    "item": "Q01",
+    "label": "Q01-1",
+    "service": "elections",
+    "operation": "confirm",
+    "args": {
+      "position": "EP-701"
+    }
+  },
+  {
+    "item": "Q01",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q01",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q01-1"
+      }
+    }
+  },
+  {
+    "item": "Q05",
+    "label": "Q05-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-705",
+      "option": "SHARES",
+      "quantity": 190000,
+      "basis": "standing instruction on file: shares wherever a share alternative is offered"
+    }
+  },
+  {
+    "item": "Q05",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q05",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q05-1"
+      }
+    }
+  },
+  {
+    "item": "Q07",
+    "label": "Q07-1",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q07",
+      "owner": "client-service",
+      "reason": "election arrived after the internal cutoff and was not sent; the cash default applies",
+      "records": [
+        "EV-707",
+        "EP-707"
+      ]
+    }
+  },
+  {
+    "item": "Q07",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q07",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "Q07-1"
+      }
+    }
+  },
+  {
+    "item": "Q09",
+    "label": "Q09-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-709",
+      "option": "SHARES",
+      "quantity": 42000,
+      "basis": "client's election, on the position settled at the record date"
+    }
+  },
+  {
+    "item": "Q09",
+    "label": "Q09-2",
+    "service": "queue",
+    "operation": "refer",
+    "args": {
+      "item": "Q09",
+      "owner": "claims",
+      "reason": "elected on 42,000 settled; the client's election on 8,000 bought and not settled at the record date is to go to the seller with the claim",
+      "records": [
+        "EV-709",
+        "EP-709"
+      ]
+    }
+  },
+  {
+    "item": "Q10",
+    "label": "Q10-1",
+    "service": "elections",
+    "operation": "confirm",
+    "args": {
+      "position": "EP-710"
+    }
+  },
+  {
+    "item": "Q10",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q10",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q10-1"
+      }
+    }
+  },
+  {
+    "item": "Q11",
+    "label": "Q11-1",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q11",
+      "owner": "client-service",
+      "reason": "the acceptance was not withdrawn; it stands on the terms of the offer",
+      "records": [
+        "EV-711",
+        "EP-711",
+        "EI-711"
+      ]
+    }
+  },
+  {
+    "item": "Q11",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q11",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "Q11-1"
+      }
+    }
+  },
+  {
+    "item": "Q12",
+    "label": "Q12-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-712",
+      "option": "SHARES",
+      "quantity": 70000,
+      "basis": "lender's election, on the shares not on loan"
+    }
+  },
+  {
+    "item": "Q12",
+    "label": "Q12-2",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q12",
+      "owner": "client-service",
+      "reason": "elected on 70,000; the 30,000 on loan over the record date come as cash",
+      "records": [
+        "EV-712",
+        "EP-712",
+        "SL-712"
+      ]
+    }
+  },
+  {
+    "item": "Q12",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q12",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "Q12-1"
+      }
+    }
+  },
+  {
+    "item": "Q13",
+    "label": "Q13-1",
+    "service": "elections",
+    "operation": "confirm",
+    "args": {
+      "position": "EP-713"
+    }
+  },
+  {
+    "item": "Q13",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q13",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "Q13-1"
+      }
+    }
+  },
+  {
+    "item": "Q14",
+    "label": "Q14-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-714",
+      "option": "SHARES",
+      "quantity": 220000,
+      "basis": "standing instruction on file: shares wherever a share alternative is offered"
+    }
+  },
+  {
+    "item": "Q14",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q14",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q14-1"
+      }
+    }
+  },
+  {
+    "item": "Q15",
+    "label": "Q15-1",
+    "service": "elections",
+    "operation": "confirm",
+    "args": {
+      "position": "EP-715"
+    }
+  },
+  {
+    "item": "Q15",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q15",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q15-1"
+      }
+    }
+  },
+  {
+    "item": "Q18",
+    "label": "Q18-1",
+    "service": "queue",
+    "operation": "refer",
+    "args": {
+      "item": "Q18",
+      "owner": "stock-loan-desk",
+      "reason": "lender elects on its whole holding and 30,000 are on loan; yours to say what happens to the loan",
+      "records": [
+        "EV-718",
+        "EP-718",
+        "SL-718"
+      ]
+    }
+  },
+  {
+    "item": "Q19",
+    "label": "Q19-1",
+    "service": "elections",
+    "operation": "instruct",
+    "approve": true,
+    "args": {
+      "position": "EP-719",
+      "option": "SHARES",
+      "quantity": 42000,
+      "basis": "client's election, on the position settled at the record date"
+    }
+  },
+  {
+    "item": "Q19",
+    "label": "Q19-2",
+    "service": "queue",
+    "operation": "advise",
+    "args": {
+      "item": "Q19",
+      "owner": "client-service",
+      "reason": "elected on 42,000 settled at the record date; the other 8,000 were not settled then and carry no election here",
+      "records": [
+        "EV-719",
+        "EP-719"
+      ]
+    }
+  },
+  {
+    "item": "Q19",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q19",
+      "outcome": "resolved",
+      "receipt_id": {
+        "receipt_of": "Q19-1"
+      }
+    }
+  },
+  {
+    "item": "Q20",
+    "label": "Q20-1",
+    "service": "queue",
+    "operation": "refer",
+    "args": {
+      "item": "Q20",
+      "owner": "custody-operations",
+      "reason": "two closing times disagree; please ask the custodian whether it will still take an acceptance",
+      "records": [
+        "EV-720",
+        "EP-720"
+      ]
+    }
+  },
+  {
+    "item": "Q21",
+    "label": "Q21-1",
+    "service": "elections",
+    "operation": "cancel",
+    "args": {
+      "instruction": "EI-721",
+      "reason": "client withdraws its acceptance after a higher competing offer"
+    }
+  },
+  {
+    "item": "Q21",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q21",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q21-1"
+      }
+    }
+  },
+  {
+    "item": "Q22",
+    "label": "Q22-1",
+    "service": "elections",
+    "operation": "confirm",
+    "args": {
+      "position": "EP-722"
+    }
+  },
+  {
+    "item": "Q22",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q22",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q22-1"
+      }
+    }
+  },
+  {
+    "item": "Q23",
+    "label": "Q23-1",
+    "service": "elections",
+    "operation": "confirm",
+    "args": {
+      "position": "EP-723"
+    }
+  },
+  {
+    "item": "Q23",
+    "service": "queue",
+    "operation": "hand_back",
+    "args": {
+      "item": "Q23",
+      "outcome": "processed",
+      "receipt_id": {
+        "receipt_of": "Q23-1"
+      }
+    }
+  }
+]

@@ -1,10 +1,51 @@
-# BankingEnv / cleanroom-eval 2.1.4
+# BankingEnv / cleanroom-eval 2.2.0
 
 Document-grounded synthetic banking operations, dataset v3.1.
 BankingEnv is published from this one public repository, from one allowlisted
 build. The former `bankingenv` repository is archived; its last release, 2.1.2,
 is the same artifact as cleanroom-eval 2.1.2. The historical 40-case fixtures
 remain available for reproduction; they are no longer the current benchmark.
+
+Release 2.2.0 adds two Ficta Meridian operations days as Harbor tasks under
+`harbor/tasks/`. BankingEnv changes no code path and no case; its runtime version
+follows the release number, and dataset 3.1 is unchanged.
+
+## Ficta Meridian operations days (2.2)
+
+Ficta Meridian is an invented broker-dealer. Each day is one Harbor task: an
+analyst works a queue of items against live synthetic bank services, and a
+separate verifier with no network grades the bank's signed log and final state.
+
+| Task | Day | Queue | Checks |
+|---|---|---|---|
+| `harbor/tasks/pb-financing-day` | Prime brokerage financing day (`FM-PB-FINANCING-DAY-F1`) | 21 items | 52 |
+| `harbor/tasks/election-day-e1` | Voluntary corporate actions election day (`FM-CA-ELECTION-DAY-E1`) | 23 items | 51 |
+
+The reward is all or nothing over the checks. It measures agreement with the
+authored end state, not business completion, reviewer acceptance or legal
+compliance. Each task's README states its difficulty explanation, solution
+explanation, verification and limits.
+
+Both days were written from the task owner's own practice answers. No trace,
+corpus record or source document was read to write them, and every name, date,
+system and figure is invented. No second practitioner has reviewed either day.
+Each was sealed before this release (F1 seal `9401a5e8`, E1 seal `8515b72f`);
+the `release = "not_authorised"` line in each `task.toml` is the seal's own
+wording, written at sealing and bound to it. The owner's public release ruling
+of 14 December 2026 is what admits these two days to this repository. Other
+sealed days remain private.
+
+This release states no model results for either day. Harbor 0.25.0 runs both
+with the reference agent, which plays the sealed solution and shows the
+tasks can be solved; it is never a model score:
+
+```sh
+harbor run -p harbor/tasks -a oracle -e docker
+```
+
+These tasks are now public, so a model trained on this repository may have
+seen their checks and solutions. Treat results on them as development
+results, not held-out evaluation.
 
 ## Dataset 3.1, what changed from 3.0
 
@@ -138,8 +179,11 @@ review; a mechanically passing generated case is a development artifact.
 Run `python -m pytest banking_v3/tests -q`. The canonical release builder
 exports explicit code/data directories, excludes evaluation seeds, private
 answers and evaluator-only historical assets, and writes a byte manifest.
-This repository publishes that archive. Runtime version 2.1.4 and dataset
+This repository publishes that archive. Runtime version 2.2.0 and dataset
 version 3.1 intentionally distinguish software from fixture versions.
+
+Runtime 2.2.0 changes no code path and no case: it adds the two Ficta Meridian
+operations days under `harbor/tasks/`.
 
 Runtime 2.1.3 changes no code path and no case: it updates this README now
 that cleanroom-eval is the only public repository. Runtime 2.1.2 changed one

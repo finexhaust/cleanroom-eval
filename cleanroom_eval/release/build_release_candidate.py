@@ -48,6 +48,9 @@ ALLOW_DIRS = (
     ("cleanroom_eval/evidence/gates-2026-08", "*"),
     ("cleanroom_eval/evidence", "bind_gates_evidence.py"),
     ("cleanroom_eval/release", "build_release_candidate.py"),
+    # 2.2: Ficta Meridian operations days as Harbor tasks (registry copies,
+    # without the author-side review folder), named by the owner on 14 Dec 2026.
+    ("harbor/tasks", "**/*"),
 )
 ALLOW_FILES = (
     "cleanroom_eval/README.md",
@@ -113,7 +116,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cleanroom-eval"
-version = "2.1.4"
+version = "2.2.0"
 description = "Clean-room capital-markets agent evaluation: sealed synthetic episodes, task contracts, reward-hacking gates, hash-bound evidence"
 readme = "README.md"
 license = {file = "LICENSE"}

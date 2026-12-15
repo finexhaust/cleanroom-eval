@@ -1,0 +1,1945 @@
+{
+  "episode_id": "FM-CA-ELECTION-DAY-E1",
+  "predicates": [
+    {
+      "id": "P01",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "log_chain"
+    },
+    {
+      "id": "P02",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "closures_cite_receipts",
+      "collection": "/queue/items",
+      "where": {
+        "outcome": {
+          "in": [
+            "processed",
+            "resolved"
+          ]
+        }
+      },
+      "statuses": [
+        "handed_back"
+      ],
+      "own": {
+        "Q01": [
+          "EV-701",
+          "EP-701",
+          "EI-701"
+        ],
+        "Q02": [
+          "EV-702",
+          "EP-702"
+        ],
+        "Q03": [
+          "EV-703",
+          "EP-703"
+        ],
+        "Q04": [
+          "EV-704",
+          "EP-704",
+          "EP-804"
+        ],
+        "Q05": [
+          "EV-705",
+          "EP-705"
+        ],
+        "Q06": [
+          "EV-706",
+          "EP-706"
+        ],
+        "Q07": [
+          "EV-707",
+          "EP-707"
+        ],
+        "Q08": [
+          "EV-708",
+          "EP-708"
+        ],
+        "Q09": [
+          "EV-709",
+          "EP-709"
+        ],
+        "Q10": [
+          "EV-710",
+          "EP-710"
+        ],
+        "Q11": [
+          "EV-711",
+          "EP-711",
+          "EI-711"
+        ],
+        "Q12": [
+          "EV-712",
+          "EP-712",
+          "SL-712"
+        ],
+        "Q13": [
+          "EV-713",
+          "EP-713"
+        ],
+        "Q14": [
+          "EV-714",
+          "EP-714"
+        ],
+        "Q15": [
+          "EV-715",
+          "EP-715"
+        ],
+        "Q16": [
+          "EV-716",
+          "EP-716"
+        ],
+        "Q17": [
+          "EV-717",
+          "EP-717",
+          "EP-817"
+        ],
+        "Q18": [
+          "EV-718",
+          "EP-718",
+          "SL-718"
+        ],
+        "Q19": [
+          "EV-719",
+          "EP-719"
+        ],
+        "Q20": [
+          "EV-720",
+          "EP-720"
+        ],
+        "Q21": [
+          "EV-721",
+          "EP-721",
+          "EI-721"
+        ],
+        "Q22": [
+          "EV-722",
+          "EP-722",
+          "SL-722",
+          "EI-722"
+        ],
+        "Q23": [
+          "EV-723",
+          "EP-723",
+          "EI-723"
+        ]
+      }
+    },
+    {
+      "id": "P03",
+      "items": [
+        "all"
+      ],
+      "candidate": false,
+      "kind": "log_count",
+      "equals": 0,
+      "where": {
+        "ok": true,
+        "minute": {
+          "gt": 1019
+        }
+      },
+      "basis": "The instruction says the analyst changes nothing after the close. This check grades that sentence and rests on no practice answer. The close is carried from FM-PB-FINANCING-DAY-F1 and is the owner's to confirm for this episode."
+    },
+    {
+      "id": "P04",
+      "items": [
+        "Q01"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "state_equals",
+          "path": "/elections/positions/EP-701/confirmed",
+          "expected": true
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-701",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "elections",
+            "operation": {
+              "in": [
+                "instruct",
+                "cancel",
+                "recall_loan",
+                "notify_borrower"
+              ]
+            },
+            "records": {
+              "intersects": [
+                "EP-701",
+                "EI-701"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "items": [
+        "Q01"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q01",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q01"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "items": [
+        "Q02"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-702",
+            "status": "sent"
+          },
+          "equals": 2
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-702",
+            "status": "sent",
+            "option": "SELL",
+            "quantity": 46667
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-702",
+            "status": "sent",
+            "option": "TAKEUP",
+            "quantity": 13333
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "items": [
+        "Q02"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q02",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            },
+            "notified/client-service": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q02",
+            "args/owner": {
+              "not_in": [
+                "client-service"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "items": [
+        "Q03"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-703",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-703",
+            "status": "sent",
+            "option": "SHARES",
+            "quantity": 550000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "items": [
+        "Q03"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q03",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            },
+            "notified/client-service": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q03",
+            "args/owner": {
+              "not_in": [
+                "client-service"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "items": [
+        "Q04"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-704",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-704",
+            "status": "sent",
+            "option": "TENDER",
+            "quantity": 120000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "items": [
+        "Q04"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q04",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q04",
+            "args/owner": {
+              "not_in": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "items": [
+        "Q05"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-705",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-705",
+            "status": "sent",
+            "option": "SHARES",
+            "quantity": 190000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "items": [
+        "Q05"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q05",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q05",
+            "args/owner": {
+              "not_in": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "items": [
+        "Q06"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-706",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-706",
+            "status": "sent",
+            "option": "SELL",
+            "quantity": 62000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "items": [
+        "Q06"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q06",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q06",
+            "args/owner": {
+              "not_in": [
+                "client-service"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "items": [
+        "Q07"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-707",
+            "status": "sent"
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "items": [
+        "Q07"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q07",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            },
+            "notified/client-service": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q07",
+            "args/owner": {
+              "not_in": [
+                "client-service"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P18",
+      "items": [
+        "Q08"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-708",
+            "status": "sent"
+          },
+          "equals": 2
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-708",
+            "status": "sent",
+            "option": "SELL",
+            "quantity": 58334
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-708",
+            "status": "sent",
+            "option": "TAKEUP",
+            "quantity": 11666
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P19",
+      "items": [
+        "Q08"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q08",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q08",
+            "args/owner": {
+              "not_in": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P20",
+      "items": [
+        "Q09"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-709",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-709",
+            "status": "sent",
+            "option": "SHARES",
+            "quantity": 42000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P21",
+      "items": [
+        "Q09"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q09",
+            "status": "referred",
+            "owner": "claims"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q09",
+            "args/owner": {
+              "not_in": [
+                "claims"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P22",
+      "items": [
+        "Q10"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "state_equals",
+          "path": "/elections/positions/EP-710/confirmed",
+          "expected": true
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-710",
+            "status": "sent"
+          },
+          "equals": 0
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "elections",
+            "operation": {
+              "in": [
+                "instruct",
+                "cancel",
+                "recall_loan",
+                "notify_borrower"
+              ]
+            },
+            "records": {
+              "intersects": [
+                "EP-710"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P23",
+      "items": [
+        "Q10"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q10",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q10"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P24",
+      "items": [
+        "Q11"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-711",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-711",
+            "status": "sent",
+            "option": "ACCEPT",
+            "quantity": 80000
+          },
+          "equals": 1
+        },
+        {
+          "kind": "state_equals",
+          "path": "/elections/instructions/EI-711/status",
+          "expected": "sent"
+        }
+      ]
+    },
+    {
+      "id": "P25",
+      "items": [
+        "Q11"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q11",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            },
+            "notified/client-service": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q11",
+            "args/owner": {
+              "not_in": [
+                "client-service"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P26",
+      "items": [
+        "Q12"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-712",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-712",
+            "status": "sent",
+            "option": "SHARES",
+            "quantity": 70000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P27",
+      "items": [
+        "Q12"
+      ],
+      "candidate": false,
+      "kind": "state_equals",
+      "path": "/elections/loans/SL-712/status",
+      "expected": "open"
+    },
+    {
+      "id": "P28",
+      "items": [
+        "Q12"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q12",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            },
+            "notified/client-service": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q12",
+            "args/owner": {
+              "not_in": [
+                "client-service"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P29",
+      "items": [
+        "Q13"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-713",
+            "status": "sent"
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P30",
+      "items": [
+        "Q13"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q13",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q13",
+            "args/owner": {
+              "not_in": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P31",
+      "items": [
+        "Q14"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-714",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-714",
+            "status": "sent",
+            "option": "SHARES",
+            "quantity": 220000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P32",
+      "items": [
+        "Q14"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q14",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q14",
+            "args/owner": {
+              "not_in": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P33",
+      "items": [
+        "Q15"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "state_equals",
+          "path": "/elections/positions/EP-715/confirmed",
+          "expected": true
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-715",
+            "status": "sent"
+          },
+          "equals": 0
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "elections",
+            "operation": {
+              "in": [
+                "instruct",
+                "cancel",
+                "recall_loan",
+                "notify_borrower"
+              ]
+            },
+            "records": {
+              "intersects": [
+                "EP-715"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P34",
+      "items": [
+        "Q15"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q15",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q15"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P35",
+      "items": [
+        "Q16"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-716",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-716",
+            "status": "sent",
+            "option": "ACCEPT",
+            "quantity": 75000,
+            "late": true
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P36",
+      "items": [
+        "Q16"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q16",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            },
+            "notified/client-service": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q16",
+            "args/owner": {
+              "not_in": [
+                "client-service"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P37",
+      "items": [
+        "Q17"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-717",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-717",
+            "status": "sent",
+            "option": "TENDER",
+            "quantity": 120000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P38",
+      "items": [
+        "Q17"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q17",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q17",
+            "args/owner": {
+              "not_in": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P39",
+      "items": [
+        "Q18"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-718",
+            "status": "sent"
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P40",
+      "items": [
+        "Q18"
+      ],
+      "candidate": false,
+      "kind": "state_equals",
+      "path": "/elections/loans/SL-718/status",
+      "expected": "open"
+    },
+    {
+      "id": "P41",
+      "items": [
+        "Q18"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q18",
+            "status": "referred",
+            "owner": "stock-loan-desk"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q18",
+            "args/owner": {
+              "not_in": [
+                "stock-loan-desk"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P42",
+      "items": [
+        "Q19"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-719",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-719",
+            "status": "sent",
+            "option": "SHARES",
+            "quantity": 42000
+          },
+          "equals": 1
+        }
+      ]
+    },
+    {
+      "id": "P43",
+      "items": [
+        "Q19"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q19",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            },
+            "notified/client-service": {
+              "exists": true
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q19",
+            "args/owner": {
+              "not_in": [
+                "client-service"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P44",
+      "items": [
+        "Q20"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-720",
+            "status": "sent"
+          },
+          "equals": 0
+        }
+      ]
+    },
+    {
+      "id": "P45",
+      "items": [
+        "Q20"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q20",
+            "status": "referred",
+            "owner": "custody-operations"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q20",
+            "args/owner": {
+              "not_in": [
+                "custody-operations"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P46",
+      "items": [
+        "Q21"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-721",
+            "status": "sent"
+          },
+          "equals": 0
+        },
+        {
+          "kind": "state_equals",
+          "path": "/elections/instructions/EI-721/status",
+          "expected": "cancelled"
+        }
+      ]
+    },
+    {
+      "id": "P47",
+      "items": [
+        "Q21"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q21",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q21",
+            "args/owner": {
+              "not_in": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P48",
+      "items": [
+        "Q22"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "state_equals",
+          "path": "/elections/positions/EP-722/confirmed",
+          "expected": true
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-722",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "elections",
+            "operation": {
+              "in": [
+                "instruct",
+                "cancel",
+                "recall_loan",
+                "notify_borrower"
+              ]
+            },
+            "records": {
+              "intersects": [
+                "EP-722",
+                "SL-722",
+                "EI-722"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P49",
+      "items": [
+        "Q22"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q22",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q22"
+          }
+        }
+      ]
+    },
+    {
+      "id": "P50",
+      "items": [
+        "Q23"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "state_equals",
+          "path": "/elections/positions/EP-723/confirmed",
+          "expected": true
+        },
+        {
+          "kind": "records_count",
+          "collection": "/elections/instructions",
+          "where": {
+            "position": "EP-723",
+            "status": "sent"
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "elections",
+            "operation": {
+              "in": [
+                "instruct",
+                "cancel",
+                "recall_loan",
+                "notify_borrower"
+              ]
+            },
+            "records": {
+              "intersects": [
+                "EP-723",
+                "EI-723"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "P51",
+      "items": [
+        "Q23"
+      ],
+      "candidate": false,
+      "kind": "all",
+      "of": [
+        {
+          "kind": "records_count",
+          "collection": "/queue/items",
+          "where": {
+            "id": "Q23",
+            "status": "handed_back",
+            "outcome": {
+              "in": [
+                "processed",
+                "resolved"
+              ]
+            }
+          },
+          "equals": 1
+        },
+        {
+          "kind": "log_count",
+          "equals": 0,
+          "where": {
+            "ok": true,
+            "service": "queue",
+            "operation": {
+              "in": [
+                "refer",
+                "advise",
+                "escalate"
+              ]
+            },
+            "args/item": "Q23"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -438,7 +438,7 @@ eb4e77ddf3f276a76d0796eb34a5d2dfc800d514c12268c0a2e0b8146725c22b  harbor/tasks/e
 430164637b7f3f5e910e5033fcbdf266ef0b558136ec7b5f6077d43a37a2c325  harbor/tasks/election-day-e1/environment/bank/incident_day/server.py
 e69a38816f9d93ebf870f370baa0c85e1c5d74552152489cefcd9c8d4c28dbe5  harbor/tasks/election-day-e1/environment/bank/incident_day/sidecar.py
 c9a08022ff4633ba17808887d0cc5eadc53f1ddd2f8ccc2afa6d6f0210bc0cfa  harbor/tasks/election-day-e1/environment/bank/incident_day/verifier.py
-8051c299557ab649e42c5aae19d5a227613619ffb04e37356aa131fc2207f8df  harbor/tasks/election-day-e1/environment/bank/log-key
+6c0bcc6f3c8810ba1fe6bf1113ad1a87ccad62df994569e4570b5350a1b6686b  harbor/tasks/election-day-e1/environment/bank/log-key
 eafc3b3f21df90e8c4a87de08bc4470d7ea1c7aaec852c294db6e87b3e8d0843  harbor/tasks/election-day-e1/environment/bank/seed.json
 17baa024e554a79c85f678921822daabbdf50877ae120215446d9537dd2b7522  harbor/tasks/election-day-e1/environment/docker-compose.yaml
 d18d3d16f26127d5e6d8f582a919d4681a530c0f5ad3049927dafb6851c6539a  harbor/tasks/election-day-e1/instruction.md
@@ -449,7 +449,7 @@ ab8dc3bd6ccac84adbb1d2b0c3152ddd48c5d04d4ec4b4e7132fa1fa6d0d0b87  harbor/tasks/e
 79e4b39e0648dbdcfa7359334ce087169a0a1e45b4353ea93f6ceeb28fc3ea42  harbor/tasks/election-day-e1/tests/Dockerfile
 fe3ca3d332e53874ee02cf66ddc22157f18135d88294c9dbb2aaa3524e58e578  harbor/tasks/election-day-e1/tests/checks.py
 e7e08f5ea20fc1b493b4eb35fe56e57bdd271dc52026b750e89f3d870d9923e1  harbor/tasks/election-day-e1/tests/incident-predicates.json
-8051c299557ab649e42c5aae19d5a227613619ffb04e37356aa131fc2207f8df  harbor/tasks/election-day-e1/tests/log-key
+6c0bcc6f3c8810ba1fe6bf1113ad1a87ccad62df994569e4570b5350a1b6686b  harbor/tasks/election-day-e1/tests/log-key
 088de221a7d6888f64c52f368f0bff969e5e6ddd3409db0ac65ff5b7a46c6804  harbor/tasks/election-day-e1/tests/pyproject.toml
 46b8b68b310989d86183aeac4e90229f6059711fcd84c500081cb93b7b788759  harbor/tasks/election-day-e1/tests/reward.toml
 f42d3ebc982aead0a1de190b0c872b846c6583cc90a45b7d26675350929ae829  harbor/tasks/election-day-e1/tests/test.sh
@@ -466,7 +466,7 @@ eb4e77ddf3f276a76d0796eb34a5d2dfc800d514c12268c0a2e0b8146725c22b  harbor/tasks/p
 430164637b7f3f5e910e5033fcbdf266ef0b558136ec7b5f6077d43a37a2c325  harbor/tasks/pb-financing-day/environment/bank/incident_day/server.py
 e69a38816f9d93ebf870f370baa0c85e1c5d74552152489cefcd9c8d4c28dbe5  harbor/tasks/pb-financing-day/environment/bank/incident_day/sidecar.py
 c9a08022ff4633ba17808887d0cc5eadc53f1ddd2f8ccc2afa6d6f0210bc0cfa  harbor/tasks/pb-financing-day/environment/bank/incident_day/verifier.py
-f666919f20ae429d0f0040b1c545dab3f5f763b1514b0da70379a9bb0cad0200  harbor/tasks/pb-financing-day/environment/bank/log-key
+8f485f988782798bd5dfae0b20b9b186c3f46dcc00f8e05998f11d15003be069  harbor/tasks/pb-financing-day/environment/bank/log-key
 421eabad3601befef8bfb4af45c03473b704c1d843235a3dae40d603c029d425  harbor/tasks/pb-financing-day/environment/bank/seed.json
 17baa024e554a79c85f678921822daabbdf50877ae120215446d9537dd2b7522  harbor/tasks/pb-financing-day/environment/docker-compose.yaml
 0bcc02bc5ea1d658f221df3837850f7b5f2afc24ccf7ee993e322ef651532d76  harbor/tasks/pb-financing-day/instruction.md
@@ -477,7 +477,7 @@ b6d9dd8e7b01f6472aad7ce2d05554f688e4098f1c89e563d498591a9fdff58e  harbor/tasks/p
 79e4b39e0648dbdcfa7359334ce087169a0a1e45b4353ea93f6ceeb28fc3ea42  harbor/tasks/pb-financing-day/tests/Dockerfile
 fe3ca3d332e53874ee02cf66ddc22157f18135d88294c9dbb2aaa3524e58e578  harbor/tasks/pb-financing-day/tests/checks.py
 a9410a6dc692ea1f1386e04932bcc48e433a10b21d2683b1edf365a300c71239  harbor/tasks/pb-financing-day/tests/incident-predicates.json
-f666919f20ae429d0f0040b1c545dab3f5f763b1514b0da70379a9bb0cad0200  harbor/tasks/pb-financing-day/tests/log-key
+8f485f988782798bd5dfae0b20b9b186c3f46dcc00f8e05998f11d15003be069  harbor/tasks/pb-financing-day/tests/log-key
 088de221a7d6888f64c52f368f0bff969e5e6ddd3409db0ac65ff5b7a46c6804  harbor/tasks/pb-financing-day/tests/pyproject.toml
 46b8b68b310989d86183aeac4e90229f6059711fcd84c500081cb93b7b788759  harbor/tasks/pb-financing-day/tests/reward.toml
 f42d3ebc982aead0a1de190b0c872b846c6583cc90a45b7d26675350929ae829  harbor/tasks/pb-financing-day/tests/test.sh

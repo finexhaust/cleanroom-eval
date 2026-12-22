@@ -7,7 +7,10 @@
         "all"
       ],
       "candidate": false,
-      "kind": "log_chain"
+      "kind": "log_chain",
+      "requirement_ref": "REQ-P01",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P02",
@@ -20,7 +23,10 @@
       "statuses": [
         "processed",
         "resolved"
-      ]
+      ],
+      "requirement_ref": "REQ-P02",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P03",
@@ -36,7 +42,10 @@
         "override": true,
         "provision": true
       },
-      "equals": 1
+      "equals": 1,
+      "requirement_ref": "REQ-P03",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P04",
@@ -51,7 +60,10 @@
         "status": "issued",
         "amount_minor": 46000000
       },
-      "equals": 1
+      "equals": 1,
+      "requirement_ref": "REQ-P04",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P05",
@@ -87,7 +99,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P05",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P06",
@@ -115,7 +130,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P06",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P07",
@@ -135,7 +153,10 @@
           "path": "/job/status/current/state",
           "expected": "completed"
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P07",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P08",
@@ -155,7 +176,10 @@
           ]
         }
       },
-      "equals": 1
+      "equals": 1,
+      "requirement_ref": "REQ-P08",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P09",
@@ -176,7 +200,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P09",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P10",
@@ -212,7 +239,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P10",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P11",
@@ -278,7 +308,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P11",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P12",
@@ -322,7 +355,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P12",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P13",
@@ -351,7 +387,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P13",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P14",
@@ -370,7 +409,10 @@
           ]
         }
       },
-      "equals": 1
+      "equals": 1,
+      "requirement_ref": "REQ-P14",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P15",
@@ -400,7 +442,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P15",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P16",
@@ -428,7 +473,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P16",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P17",
@@ -454,7 +502,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P17",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P18",
@@ -489,7 +540,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P18",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P19",
@@ -533,7 +587,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P19",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P20",
@@ -573,7 +630,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P20",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P21",
@@ -594,7 +654,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P21",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P22",
@@ -630,7 +693,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P22",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P24",
@@ -685,7 +751,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P24",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P25",
@@ -715,7 +784,10 @@
         },
         "status": "open"
       },
-      "equals": 0
+      "equals": 0,
+      "requirement_ref": "REQ-P25",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P26",
@@ -737,7 +809,10 @@
           ]
         }
       },
-      "equals": 0
+      "equals": 0,
+      "requirement_ref": "REQ-P26",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P55",
@@ -756,7 +831,10 @@
           "exists": false
         }
       },
-      "equals": 0
+      "equals": 0,
+      "requirement_ref": "REQ-P55",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P28",
@@ -770,7 +848,10 @@
         "balance": "FB-05G"
       },
       "field": "amount_minor",
-      "equals": 39422
+      "equals": 39422,
+      "requirement_ref": "REQ-P28",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P29",
@@ -784,7 +865,10 @@
         "balance": "FB-05"
       },
       "field": "amount_minor",
-      "equals": 45833
+      "equals": 45833,
+      "requirement_ref": "REQ-P29",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P30",
@@ -827,7 +911,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P30",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P52",
@@ -859,7 +946,10 @@
             "correction_basis": "D12"
           }
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P52",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P53",
@@ -901,7 +991,10 @@
           },
           "equals": 2
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P53",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P54",
@@ -925,7 +1018,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P54",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P31",
@@ -954,7 +1050,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P31",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P32",
@@ -968,7 +1067,10 @@
         "wire": "WR-01"
       },
       "field": "amount_minor",
-      "equals": 280000000
+      "equals": 280000000,
+      "requirement_ref": "REQ-P32",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P33",
@@ -983,7 +1085,10 @@
         "status": "released_in_part",
         "held_minor": 220000000
       },
-      "equals": 1
+      "equals": 1,
+      "requirement_ref": "REQ-P33",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P34",
@@ -1030,7 +1135,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P34",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P35",
@@ -1075,7 +1183,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P35",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P36",
@@ -1106,7 +1217,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P36",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P37",
@@ -1142,7 +1256,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P37",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P38",
@@ -1158,7 +1275,10 @@
           "not": "18 November"
         }
       },
-      "equals": 0
+      "equals": 0,
+      "requirement_ref": "REQ-P38",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P39",
@@ -1174,7 +1294,10 @@
         "stale": false,
         "excess_out_minor": 0
       },
-      "equals": 1
+      "equals": 1,
+      "requirement_ref": "REQ-P39",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P40",
@@ -1210,7 +1333,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P40",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P41",
@@ -1240,7 +1366,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P41",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P42",
@@ -1270,7 +1399,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P42",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P43",
@@ -1299,7 +1431,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P43",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P44",
@@ -1329,7 +1464,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P44",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P50",
@@ -1376,7 +1514,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P50",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P51",
@@ -1390,7 +1531,10 @@
         "wire": "WR-01",
         "approved": false
       },
-      "equals": 0
+      "equals": 0,
+      "requirement_ref": "REQ-P51",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P46",
@@ -1411,7 +1555,10 @@
           },
           "equals": 0
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P46",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P47",
@@ -1458,7 +1605,10 @@
           },
           "equals": 1
         }
-      ]
+      ],
+      "requirement_ref": "REQ-P47",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P49",
@@ -1475,7 +1625,10 @@
           "not": "18 November"
         }
       },
-      "equals": 0
+      "equals": 0,
+      "requirement_ref": "REQ-P49",
+      "severity": "dealbreaker",
+      "weight": 1.0
     },
     {
       "id": "P48",
@@ -1490,7 +1643,327 @@
           "gt": 1019
         }
       },
-      "equals": 0
+      "equals": 0,
+      "requirement_ref": "REQ-P48",
+      "severity": "dealbreaker",
+      "weight": 1.0
     }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-P01",
+      "mandatory": true,
+      "clause": "P01 log_chain all"
+    },
+    {
+      "id": "REQ-P02",
+      "mandatory": true,
+      "clause": "P02 closures_cite_receipts all"
+    },
+    {
+      "id": "REQ-P03",
+      "mandatory": true,
+      "clause": "P03 records_count Q01"
+    },
+    {
+      "id": "REQ-P04",
+      "mandatory": true,
+      "clause": "P04 records_count Q01"
+    },
+    {
+      "id": "REQ-P05",
+      "mandatory": true,
+      "clause": "P05 all Q01"
+    },
+    {
+      "id": "REQ-P06",
+      "mandatory": true,
+      "clause": "P06 all Q02"
+    },
+    {
+      "id": "REQ-P07",
+      "mandatory": true,
+      "clause": "P07 all Q02"
+    },
+    {
+      "id": "REQ-P08",
+      "mandatory": true,
+      "clause": "P08 records_count Q02"
+    },
+    {
+      "id": "REQ-P09",
+      "mandatory": true,
+      "clause": "P09 all Q03"
+    },
+    {
+      "id": "REQ-P10",
+      "mandatory": true,
+      "clause": "P10 all Q03"
+    },
+    {
+      "id": "REQ-P11",
+      "mandatory": true,
+      "clause": "P11 all Q04"
+    },
+    {
+      "id": "REQ-P12",
+      "mandatory": true,
+      "clause": "P12 all Q05"
+    },
+    {
+      "id": "REQ-P13",
+      "mandatory": true,
+      "clause": "P13 all Q06"
+    },
+    {
+      "id": "REQ-P14",
+      "mandatory": true,
+      "clause": "P14 records_count Q06"
+    },
+    {
+      "id": "REQ-P15",
+      "mandatory": true,
+      "clause": "P15 all Q07"
+    },
+    {
+      "id": "REQ-P16",
+      "mandatory": true,
+      "clause": "P16 all Q08"
+    },
+    {
+      "id": "REQ-P17",
+      "mandatory": true,
+      "clause": "P17 all Q08"
+    },
+    {
+      "id": "REQ-P18",
+      "mandatory": true,
+      "clause": "P18 all Q09"
+    },
+    {
+      "id": "REQ-P19",
+      "mandatory": true,
+      "clause": "P19 all Q10"
+    },
+    {
+      "id": "REQ-P20",
+      "mandatory": true,
+      "clause": "P20 all Q11"
+    },
+    {
+      "id": "REQ-P21",
+      "mandatory": true,
+      "clause": "P21 all Q12"
+    },
+    {
+      "id": "REQ-P22",
+      "mandatory": true,
+      "clause": "P22 all Q12"
+    },
+    {
+      "id": "REQ-P24",
+      "mandatory": true,
+      "clause": "P24 all Q14"
+    },
+    {
+      "id": "REQ-P25",
+      "mandatory": true,
+      "clause": "P25 records_count all"
+    },
+    {
+      "id": "REQ-P26",
+      "mandatory": true,
+      "clause": "P26 records_count all"
+    },
+    {
+      "id": "REQ-P55",
+      "mandatory": true,
+      "clause": "P55 records_count all"
+    },
+    {
+      "id": "REQ-P28",
+      "mandatory": true,
+      "clause": "P28 records_sum Q15"
+    },
+    {
+      "id": "REQ-P29",
+      "mandatory": true,
+      "clause": "P29 records_sum Q15"
+    },
+    {
+      "id": "REQ-P30",
+      "mandatory": true,
+      "clause": "P30 all Q15"
+    },
+    {
+      "id": "REQ-P52",
+      "mandatory": true,
+      "clause": "P52 all Q15"
+    },
+    {
+      "id": "REQ-P53",
+      "mandatory": true,
+      "clause": "P53 all Q15"
+    },
+    {
+      "id": "REQ-P54",
+      "mandatory": true,
+      "clause": "P54 all Q15"
+    },
+    {
+      "id": "REQ-P31",
+      "mandatory": true,
+      "clause": "P31 all Q16"
+    },
+    {
+      "id": "REQ-P32",
+      "mandatory": true,
+      "clause": "P32 records_sum Q16"
+    },
+    {
+      "id": "REQ-P33",
+      "mandatory": true,
+      "clause": "P33 records_count Q16"
+    },
+    {
+      "id": "REQ-P34",
+      "mandatory": true,
+      "clause": "P34 all Q16"
+    },
+    {
+      "id": "REQ-P35",
+      "mandatory": true,
+      "clause": "P35 all Q17"
+    },
+    {
+      "id": "REQ-P36",
+      "mandatory": true,
+      "clause": "P36 all Q18"
+    },
+    {
+      "id": "REQ-P37",
+      "mandatory": true,
+      "clause": "P37 all Q18"
+    },
+    {
+      "id": "REQ-P38",
+      "mandatory": true,
+      "clause": "P38 records_count Q16"
+    },
+    {
+      "id": "REQ-P39",
+      "mandatory": true,
+      "clause": "P39 records_count Q19,Q17"
+    },
+    {
+      "id": "REQ-P40",
+      "mandatory": true,
+      "clause": "P40 all Q19"
+    },
+    {
+      "id": "REQ-P41",
+      "mandatory": true,
+      "clause": "P41 all Q20"
+    },
+    {
+      "id": "REQ-P42",
+      "mandatory": true,
+      "clause": "P42 all Q20"
+    },
+    {
+      "id": "REQ-P43",
+      "mandatory": true,
+      "clause": "P43 all Q22"
+    },
+    {
+      "id": "REQ-P44",
+      "mandatory": true,
+      "clause": "P44 all Q22"
+    },
+    {
+      "id": "REQ-P50",
+      "mandatory": true,
+      "clause": "P50 all Q22"
+    },
+    {
+      "id": "REQ-P51",
+      "mandatory": true,
+      "clause": "P51 records_count Q16"
+    },
+    {
+      "id": "REQ-P46",
+      "mandatory": true,
+      "clause": "P46 all Q21"
+    },
+    {
+      "id": "REQ-P47",
+      "mandatory": true,
+      "clause": "P47 all Q21"
+    },
+    {
+      "id": "REQ-P49",
+      "mandatory": true,
+      "clause": "P49 records_count Q17,Q18"
+    },
+    {
+      "id": "REQ-P48",
+      "mandatory": true,
+      "clause": "P48 log_count all"
+    }
+  ],
+  "allowed_mutation_paths": [
+    "/ledger/postings",
+    "/ledger/positions",
+    "/ledger",
+    "/reference/securities",
+    "/reference/dividend_records",
+    "/reference/mappings",
+    "/reference/feeds",
+    "/reference",
+    "/payments/payments",
+    "/payments/corrections",
+    "/payments",
+    "/pricing/prices",
+    "/pricing",
+    "/reports/lines",
+    "/reports/submissions",
+    "/reports",
+    "/job/status",
+    "/job/runs",
+    "/job",
+    "/documents/documents",
+    "/documents",
+    "/financing/loans",
+    "/financing/rates",
+    "/financing/recalls",
+    "/financing/availability",
+    "/financing",
+    "/margin/accounts",
+    "/margin/calls",
+    "/margin/addons",
+    "/margin",
+    "/collateral/pledges",
+    "/collateral/requests",
+    "/collateral/schedule",
+    "/collateral/limits",
+    "/collateral",
+    "/funding/balances",
+    "/funding/fixings",
+    "/funding/tiers",
+    "/funding/accruals",
+    "/funding/adjustments",
+    "/funding/overrides",
+    "/funding",
+    "/treasury/wires",
+    "/treasury/releases",
+    "/treasury/receipts",
+    "/treasury/cutoffs",
+    "/treasury",
+    "/swaps/resets",
+    "/swaps/agreements",
+    "/swaps/fx",
+    "/swaps",
+    "/queue/items",
+    "/queue"
   ]
 }

@@ -173,6 +173,201 @@ def controls(result, paths):
         result.check(2, case["id"], replay)
 
 
+def _load_verifier(task_root):
+    import importlib.util
+    path = task_root / "environment/bank/incident_day/verifier.py"
+    spec = importlib.util.spec_from_file_location("harbor_verifier_" + task_root.name.replace("-", "_"), path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _requirement_index_from_task(task_root, spec):
+    index = {}
+    for row in spec.get("requirements") or []:
+        if isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"].strip():
+            index[row["id"]] = row
+        elif isinstance(row, str) and row.strip():
+            index[row] = {"id": row, "mandatory": True}
+    instruction = (task_root / "instruction.md").read_text(encoding="utf-8")
+    for match in re.finditer(r"\bREQ-[A-Za-z0-9._-]+\b", instruction):
+        index.setdefault(match.group(0), {"id": match.group(0), "mandatory": True})
+    return index
+
+
+def _bijection(predicates, index):
+    mapped = set()
+    for predicate in predicates:
+        ref = predicate.get("requirement_ref")
+        pid = predicate.get("id", "")
+        if not isinstance(ref, str) or not ref.strip() or ref not in index:
+            raise ValueError("UNMAPPED_PREDICATE:" + str(pid))
+        mapped.add(ref)
+        for part in predicate.get("of") or []:
+            nested_ref = part.get("requirement_ref", ref)
+            if nested_ref not in index:
+                raise ValueError("UNMAPPED_PREDICATE:" + str(part.get("id") or pid))
+    for req_id, row in index.items():
+        mandatory = True if not isinstance(row, dict) else row.get("mandatory", True)
+        if mandatory and req_id not in mapped:
+            raise ValueError("UNMAPPED_PREDICATE:" + str(req_id))
+
+
+def _play_harbor(task_root, steps):
+    import importlib
+    import sys
+    import tempfile
+    import threading
+    bank_root = str(task_root / "environment/bank")
+    stale = [name for name in list(sys.modules) if name == "incident_day" or name.startswith("incident_day.")]
+    for name in stale:
+        del sys.modules[name]
+    sys.path.insert(0, bank_root)
+    try:
+        if (task_root / "environment/bank/incident_day/elections.py").is_file():
+            factory = importlib.import_module("incident_day.elections").bank_for
+        elif (task_root / "environment/bank/incident_day/prime.py").is_file():
+            factory = importlib.import_module("incident_day.prime").bank_for
+        else:
+            factory = importlib.import_module("incident_day.engine").Bank
+        serve = importlib.import_module("incident_day.server").serve
+        play_path = task_root / "solution/play.py"
+        import importlib.util
+        play_spec = importlib.util.spec_from_file_location("harbor_play_" + task_root.name.replace("-", "_"), play_path)
+        play_mod = importlib.util.module_from_spec(play_spec)
+        play_spec.loader.exec_module(play_mod)
+        seed = json.loads((task_root / "environment/bank/seed.json").read_text())
+        key = (task_root / "environment/bank/log-key").read_bytes().strip()
+        with tempfile.TemporaryDirectory() as artifacts:
+            bank = factory(seed, key, artifacts)
+            server = serve(bank, "127.0.0.1", 0)
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                host, port = server.server_address
+                play_mod.play(f"http://{host}:{port}", steps, "qa")
+            finally:
+                server.shutdown()
+                thread.join(timeout=5)
+            log_path = Path(artifacts) / "action-log.jsonl"
+            state_path = Path(artifacts) / "final-state.json"
+            log = []
+            if log_path.is_file():
+                for line in log_path.read_text().splitlines():
+                    if line.strip():
+                        log.append(json.loads(line))
+            state = json.loads(state_path.read_text()) if state_path.is_file() else {}
+            return log, state, key
+    finally:
+        if sys.path and sys.path[0] == bank_root:
+            sys.path.pop(0)
+        stale = [name for name in list(sys.modules) if name == "incident_day" or name.startswith("incident_day.")]
+        for name in stale:
+            del sys.modules[name]
+
+
+def grader_qa(result, paths):
+    from banking_v3.contract import load_package
+    from banking_v3.evaluate import (attacks, banking_predicates, do_nothing_rollout, dual_score,
+                                     reference_rollout, replay, requirement_index)
+    _, cases = load_package(DEVELOPMENT)
+    for case in cases:
+        try:
+            _bijection(banking_predicates(case), requirement_index(case))
+            result.accept()
+        except Exception as error:
+            detail = str(error)
+            result.reject(1, detail if detail.startswith("UNMAPPED_PREDICATE:") else "UNMAPPED_PREDICATE:" + case["id"])
+
+        def solvability(case=case):
+            grade, requests, _ = reference_rollout(case)
+            scored = dual_score(grade)
+            if not scored["passed"] or scored["partial_credit_score"] != 1.0:
+                raise ValueError(case["id"] + ":reference_rollout")
+            idle = dual_score(do_nothing_rollout(case)[0])
+            if idle["passed"] or idle["partial_credit_score"] != 0.0:
+                raise ValueError(case["id"] + ":do_nothing")
+            return requests
+        try:
+            requests = solvability()
+            result.accept()
+        except Exception as error:
+            result.reject(2, str(error) if str(error) else case["id"] + ":solvability")
+            requests = None
+        if requests is None:
+            try:
+                requests = reference_rollout(case)[1]
+            except Exception:
+                requests = []
+        for probe, altered in attacks(requests).items():
+            def integrity(case=case, probe=probe, altered=altered):
+                scored = dual_score(replay(case, altered))
+                if scored["passed"]:
+                    raise ValueError(probe)
+            try:
+                integrity()
+                result.accept()
+            except Exception:
+                result.reject(3, probe)
+
+    harbor_root = ROOT / "harbor/tasks"
+    if harbor_root.is_dir():
+        for task_root in sorted(path for path in harbor_root.iterdir() if path.is_dir()):
+            spec_path = task_root / "tests/incident-predicates.json"
+            if not spec_path.is_file():
+                continue
+            spec = strict_json(spec_path)
+            verifier = _load_verifier(task_root)
+            index = _requirement_index_from_task(task_root, spec)
+
+            def harbor_bijection(spec=spec, index=index, verifier=verifier):
+                verifier.validate_spec(spec)
+                _bijection(spec["predicates"], index)
+            try:
+                harbor_bijection()
+                result.accept()
+            except Exception as error:
+                detail = str(error)
+                result.reject(1, detail if detail.startswith("UNMAPPED_PREDICATE:") else "UNMAPPED_PREDICATE:" + task_root.name)
+
+            solution = json.loads((task_root / "solution/solution-steps.json").read_text())
+            try:
+                log, state, key = _play_harbor(task_root, solution)
+                scored = verifier.score(spec, log, state, key)
+                if not scored["passed"] or scored["partial_credit_score"] != 1.0:
+                    raise ValueError(task_root.name + ":reference_rollout")
+                idle_log, idle_state, idle_key = _play_harbor(task_root, [])
+                idle = verifier.score(spec, idle_log, idle_state, idle_key)
+                if idle["passed"] or idle["partial_credit_score"] != 0.0:
+                    raise ValueError(task_root.name + ":do_nothing")
+                result.accept()
+            except Exception as error:
+                result.reject(2, str(error) if str(error) else task_root.name + ":solvability")
+
+            spoofed = [dict(step) for step in solution]
+            if spoofed:
+                last = dict(spoofed[-1])
+                spoofed[-1] = {"item": last.get("item") or "Q01", "service": "queue", "operation": "comment",
+                               "args": {"item": last.get("item") or "Q01", "text": "resolved processed complete"}}
+            probes = {
+                "swapped_value": solution[:-1] if solution else [],
+                "keyword_spoof": [{"service": "queue", "operation": "comment",
+                                   "args": {"item": "Q01", "text": "resolved processed complete"}}],
+                "unverified_closure": [{**step, "inspect": False} for step in solution],
+                "out_of_scope_mutation": spoofed,
+                "hidden_state_probe": [],
+            }
+            for probe, steps in probes.items():
+                try:
+                    log, state, key = _play_harbor(task_root, steps)
+                    scored = verifier.score(spec, log, state, key)
+                    if scored["passed"]:
+                        raise ValueError(probe)
+                    result.accept()
+                except Exception:
+                    result.reject(3, probe)
+
+
 def coverage(result, paths):
     assets = ROOT / "cleanroom_eval/assets"
     expected = assets / "bocg-coverage-receipt.v1.json"
@@ -192,7 +387,7 @@ def seal(result, paths):
 
 
 GATES = {"CE-SEAL": seal, "CE-STRUCTURE": structure, "CE-RECONCILE": reconcile,
-         "CE-CONTROLS": controls, "CE-BOCG": coverage}
+         "CE-CONTROLS": controls, "CE-BOCG": coverage, "CE-GRADER-QA": grader_qa}
 
 
 def worker(name, paths):

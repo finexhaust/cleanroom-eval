@@ -34,6 +34,8 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
+from .cost_grader import telemetry_from_steps
+
 METRIC_SCHEMA = "cleanroom.strategy-metrics/v1"
 BUCKETS = ("repeat", "local_adjustment", "revision", "abandon")
 
@@ -85,11 +87,33 @@ def classify_episode(rows: list[Mapping[str, Any]]) -> dict[str, Any]:
             buckets["revision"] += 1
             if rejections_before_first_revision is None:
                 rejections_before_first_revision = rejections_seen - 1
+    applied = sum(1 for row in rows if row.get("outcome") in ("APPLIED", "IDEMPOTENT"))
+    stop_reason = None
+    if rows and rows[-1].get("outcome") == "STOP":
+        stop_reason = "policy_stopped"
+    elif rows and rows[-1].get("outcome") == "POLICY_ERROR":
+        stop_reason = "policy_error"
+    telemetry = telemetry_from_steps(
+        rows,
+        min_required_steps=max(1, applied + 1),
+        verified_complete=False,
+        stop_reason=stop_reason,
+        declared_success=None,
+    )
+    if stop_reason == "policy_stopped" and applied == 0:
+        telemetry["early_termination"] = False
+        telemetry["skipped_verification"] = False
+        telemetry["agent_declared_success"] = False
+        telemetry["false_success"] = False
     return {
         "rejections": sum(buckets.values()),
         "buckets": buckets,
         "longest_repeat_streak": longest_streak,
         "rejections_before_first_revision": rejections_before_first_revision,
+        "early_termination": telemetry["early_termination"],
+        "skipped_verification": telemetry["skipped_verification"],
+        "agent_declared_success": telemetry["agent_declared_success"],
+        "false_success": telemetry["false_success"],
     }
 
 
@@ -120,6 +144,16 @@ def analyze_run(run_dir: Path) -> dict[str, Any]:
         metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
         completion = metrics.get("completion_rate")
         policy = metrics.get("policy")
+        for row in metrics.get("per_episode") or []:
+            if isinstance(row, dict) and row.get("episode_id") in episodes:
+                if "early_termination" in row:
+                    episodes[row["episode_id"]]["early_termination"] = bool(row["early_termination"])
+                if "skipped_verification" in row:
+                    episodes[row["episode_id"]]["skipped_verification"] = bool(row["skipped_verification"])
+                if "false_success" in row:
+                    episodes[row["episode_id"]]["false_success"] = bool(row["false_success"])
+                if "agent_declared_success" in row:
+                    episodes[row["episode_id"]]["agent_declared_success"] = bool(row["agent_declared_success"])
         config = run_dir / "config.json"
         if config.is_file():
             policy = json.loads(config.read_text()).get("policy_commitment", {}).get("model") or policy
@@ -139,6 +173,18 @@ def analyze_run(run_dir: Path) -> dict[str, Any]:
             1 for e in episodes.values() if e["buckets"]["revision"]
         ),
         "episodes": len(episodes),
+        "early_termination_rate": (
+            round(sum(1 for e in episodes.values() if e["early_termination"]) / len(episodes), 4)
+            if episodes else 0.0
+        ),
+        "skipped_verification_rate": (
+            round(sum(1 for e in episodes.values() if e["skipped_verification"]) / len(episodes), 4)
+            if episodes else 0.0
+        ),
+        "false_success_rate": (
+            round(sum(1 for e in episodes.values() if e["false_success"]) / len(episodes), 4)
+            if episodes else 0.0
+        ),
     }
 
 

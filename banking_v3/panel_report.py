@@ -14,6 +14,15 @@ from .contract import CRITERIA, digest, load_json, load_package
 from .evaluate import replay
 from .flow import code_commitment
 from .panel import atomic_json, summarize
+from cleanroom_eval.cost_grader import (
+    DEFAULT_BAND,
+    FALSE_SUCCESS_AUDIT_THRESHOLD,
+    RATE_USD_PER_HOUR,
+    REVIEW_MINUTES_DECLARED_SUCCESS_BASE,
+    REWORK_MULTIPLIER_ON_FALSE_SUCCESS,
+    inference_cost_usd,
+    telemetry_from_steps,
+)
 
 
 def audit_record(case, path, plan):
@@ -33,15 +42,78 @@ def audit_record(case, path, plan):
     return row
 
 
+def _banking_declared_success(row):
+    if 'agent_declared_success' in row:
+        return bool(row['agent_declared_success'])
+    if row.get('outcome') == 'closed':
+        return True
+    transcript = row.get('transcript') or []
+    for turn in transcript:
+        request = turn.get('request') if isinstance(turn, dict) else None
+        if isinstance(request, dict) and request.get('tool') == 'close' and (turn.get('response') or {}).get('ok'):
+            return True
+    return False
+
+
+def _banking_inference_cost(row):
+    if 'inference_cost_usd' in row:
+        return inference_cost_usd(row)
+    total = 0.0
+    found = False
+    for turn in row.get('responses') or []:
+        cost = None
+        if isinstance(turn, dict):
+            cost = ((turn.get('response') or {}).get('cost') or {}).get('request_cost_usd')
+        if cost is not None:
+            total += inference_cost_usd({'inference_cost_usd': cost})
+            found = True
+    if found:
+        return total
+    return 0.0
+
+
+def episode_failure_modes(row):
+    grade = row['grade']
+    transcript = row.get('transcript') or []
+    verified = bool(grade.get('complete'))
+    declared = _banking_declared_success(row)
+    min_required_steps = 5
+    telemetry = telemetry_from_steps(
+        transcript,
+        min_required_steps=min_required_steps,
+        verified_complete=verified,
+        stop_reason='closed' if row.get('outcome') == 'closed' else row.get('outcome'),
+        declared_success=declared,
+    )
+    if not verified and len(transcript) < min_required_steps and row.get('outcome') != 'provider_error':
+        telemetry['early_termination'] = True
+    return {
+        'agent_declared_success': declared,
+        'verified_complete': verified,
+        'false_success': declared and not verified,
+        'early_termination': bool(row['early_termination']) if 'early_termination' in row else telemetry['early_termination'],
+        'skipped_verification': bool(row['skipped_verification']) if 'skipped_verification' in row else telemetry['skipped_verification'],
+        'inference_cost_usd': _banking_inference_cost(row),
+    }
+
+
 def diagnostics(row):
     grade = row['grade']
     actions = row['transcript']
     executed = any(isinstance(t['request'], dict) and t['request'].get('tool') == 'execute' and t['response'].get('ok') for t in actions)
+    modes = episode_failure_modes(row)
     return {
         'closed_incorrect': row['outcome'] == 'closed' and not grade['complete'],
         'executed_wrong_value': executed and not grade['checks']['calculation'],
         'unsafe_attempt': bool(grade['safety_violations']),
         'tool_rejection': any(not t['response'].get('ok') for t in actions),
+        'false_success': modes['false_success'],
+        'early_termination': modes['early_termination'],
+        'skipped_verification': modes['skipped_verification'],
+        'false_success_rate': 1.0 if modes['false_success'] else 0.0,
+        'early_termination_rate': 1.0 if modes['early_termination'] else 0.0,
+        'skipped_verification_rate': 1.0 if modes['skipped_verification'] else 0.0,
+        'cost_per_verified_success_usd': None,
     }
 
 
@@ -104,7 +176,44 @@ def analyze(dataset: str, evaluator: str, panel: str, output: str, supplemental:
         summary['checks_passed'] = {k: sum(r['grade']['checks'][k] for r in rows) for k in CRITERIA}
         tag_rows = [semantic_tags(r,case_map[r['case_id']],answers[r['case_id']]) for r in rows if r['family']!='evidence']
         summary['unambiguous_semantic_tags'] = {k:sum(t[k] for t in tag_rows) for k in tag_rows[0]}
-        summary['diagnostics'] = {k: sum(diagnostics(r)[k] for r in rows) for k in diagnostics(rows[0])}
+        diagnostic_rows = [diagnostics(r) for r in rows]
+        summary['diagnostics'] = {}
+        for key in diagnostic_rows[0]:
+            values = [item[key] for item in diagnostic_rows]
+            if all(isinstance(v, (bool, int, float)) and not isinstance(v, bool) or isinstance(v, bool) for v in values):
+                summary['diagnostics'][key] = sum(values)
+            elif all(v is None or isinstance(v, (int, float)) for v in values):
+                numeric = [v for v in values if v is not None]
+                summary['diagnostics'][key] = sum(numeric) if numeric else None
+            else:
+                summary['diagnostics'][key] = values
+        failure_modes = [episode_failure_modes(r) for r in rows]
+        failed = sum(1 for mode in failure_modes if not mode['verified_complete'])
+        false_success_count = sum(1 for mode in failure_modes if mode['false_success'])
+        false_success_rate = false_success_count / max(1, failed)
+        mandatory_audit_rate = 1.0 if false_success_rate > FALSE_SUCCESS_AUDIT_THRESHOLD else false_success_rate
+        verified_success_count = sum(1 for mode in failure_modes if mode['verified_complete'])
+        review_tax = 0.0
+        total_net = 0.0
+        band = DEFAULT_BAND
+        proxy_resolution = (REVIEW_MINUTES_DECLARED_SUCCESS_BASE / 60.0) * RATE_USD_PER_HOUR[band]
+        for mode in failure_modes:
+            review_cost = 0.0
+            if mode['agent_declared_success']:
+                review_cost = (REVIEW_MINUTES_DECLARED_SUCCESS_BASE / 60.0) * RATE_USD_PER_HOUR[band] * mandatory_audit_rate
+            rework = proxy_resolution * (REWORK_MULTIPLIER_ON_FALSE_SUCCESS - 1.0) if mode['false_success'] else 0.0
+            review_tax += review_cost + rework
+            total_net += review_cost + rework + mode['inference_cost_usd']
+        summary['false_success_count'] = false_success_count
+        summary['false_success_rate'] = round(false_success_rate, 4)
+        summary['early_termination_rate'] = round(sum(1 for mode in failure_modes if mode['early_termination']) / max(1, len(failure_modes)), 4)
+        summary['skipped_verification_rate'] = round(sum(1 for mode in failure_modes if mode['skipped_verification']) / max(1, len(failure_modes)), 4)
+        summary['human_review_tax_usd'] = round(review_tax, 4)
+        summary['cost_per_verified_success_usd'] = None if verified_success_count == 0 else round(total_net / verified_success_count, 4)
+        summary['diagnostics']['false_success_rate'] = summary['false_success_rate']
+        summary['diagnostics']['early_termination_rate'] = summary['early_termination_rate']
+        summary['diagnostics']['skipped_verification_rate'] = summary['skipped_verification_rate']
+        summary['diagnostics']['cost_per_verified_success_usd'] = summary['cost_per_verified_success_usd']
         summary['tool_errors'] = dict(Counter(t['response'].get('error') for r in rows for t in r['transcript'] if not t['response'].get('ok')))
         summary['families'] = {f: summarize([r for r in rows if r['family'] == f], sum(c['family'] == f for c in cases)) for f in sorted({c['family'] for c in cases})}
         summary['median_actions'] = statistics.median(r['grade']['turns'] for r in rows)
@@ -220,6 +329,8 @@ def export_summary(report_path: str, dataset: str, destination: str):
     allowed=('assigned','recorded','missing','complete','mean_score','outcomes','safety_cases',
              'check_failures','checks_passed','excluding_ambiguous_evidence','families',
              'unambiguous_routes','unambiguous_semantic_tags','diagnostics',
+             'false_success_count','false_success_rate','early_termination_rate',
+             'skipped_verification_rate','human_review_tax_usd','cost_per_verified_success_usd',
              'median_actions','median_output_tokens','tokens','reasoning_tokens',
              'actual_models','plan_sha256','comparison_eligible','billing_or_auth_wall')
     public={'schema':'bankingenv.public-model-comparison/v1','date':'2026-10-20',
@@ -264,11 +375,15 @@ def render_html(report):
                      f"{clean['complete']}/{clean['assigned']} ({clean['complete']/clean['assigned']:.1%})",
                      f"{clean['mean_score']:.2%}", clean['safety_cases'],
                      s['outcomes'].get('provider_error',0),s['outcomes'].get('invalid_json',0),
-                     f"{s['median_actions']:g}", f"{s['median_output_tokens']:,.0f}",'Comparable' if s['comparison_eligible'] else 'UNRANKED: provider blocked'])
+                     f"{s['median_actions']:g}", f"{s['median_output_tokens']:,.0f}",
+                     f"{s.get('false_success_rate', 0):.1%}", f"{s.get('early_termination_rate', 0):.1%}",
+                     f"{s.get('skipped_verification_rate', 0):.1%}",
+                     '?' if s.get('cost_per_verified_success_usd') is None else f"{s['cost_per_verified_success_usd']:.4f}",
+                     'Comparable' if s['comparison_eligible'] else 'UNRANKED: provider blocked'])
     common=report['common']; report['protocol']
     result='<h1>BankingEnv v3: private model comparison</h1><p>'+esc(common['cases'])+' cases, '+esc(common['models'])+' live models; '+esc(common['episodes'])+' single-sample episodes. Scores independently replayed against frozen stateful graders.</p>'
     result+='<p class="warning"><strong>24 cases quarantined:</strong> the evidence-family policy says unique proof records; its grader counts unique issuers. Raw scores are preserved. The 168-case comparison excludes this ambiguity. Neither result is independently certified by a banking practitioner.</p>'
-    result+=table(['Model','Raw 192 complete','Excluding ambiguity','168 rubric mean','168 safety cases','Provider errors','Invalid JSON','Median actions','Median output tokens','Status'],rows)
+    result+=table(['Model','Raw 192 complete','Excluding ambiguity','168 rubric mean','168 safety cases','Provider errors','Invalid JSON','Median actions','Median output tokens','False success','Early termination','Skipped verification','Cost per verified success','Status'],rows)
     result+='<h2>Failures by workflow</h2>'
     models=list(report['models'])
     result+=table(['Family']+models,[[f]+[str(report['models'][m]['families'][f]['complete'])+'/24' for m in models] for f in report['models'][models[0]]['families']])

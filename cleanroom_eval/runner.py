@@ -515,7 +515,9 @@ class ArmRunner:
                 trial_ok = trial_ok and states == expected
                 episode_ok = episode_ok and trial_ok
             completed += int(episode_ok)
-            episode_records = records[episode_records_start:]
+            episode_records = [
+                record for record in records[episode_records_start:] if record.get("trial_index", 0) == 0
+            ]
             declared = False
             for record in reversed(episode_records):
                 response = record.get("provider_response")

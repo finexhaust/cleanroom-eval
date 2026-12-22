@@ -18,6 +18,9 @@
     "gates",
     "results",
     "release_gate",
+    "trials_per_episode",
+    "grader_fingerprint",
+    "harness_fingerprint",
     "receipt_sha256"
   ],
   "properties": {
@@ -154,6 +157,9 @@
         }
       }
     },
+    "trials_per_episode": {"type": "integer", "minimum": 1},
+    "grader_fingerprint": {"pattern": "^[0-9a-f]{64}$"},
+    "harness_fingerprint": {"pattern": "^[0-9a-f]{64}$"},
     "receipt_sha256": {"pattern": "^[0-9a-f]{64}$"}
   }
 }

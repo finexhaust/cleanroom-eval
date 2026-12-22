@@ -67,7 +67,8 @@
           "action_match": {"type": "boolean"},
           "citation_supported": {"type": "boolean"},
           "mutation_applied": {"type": "boolean"},
-          "receipt_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+          "receipt_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+          "trial_index": {"type": "integer", "minimum": 0}
         }
       }
     },

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import html
 from collections import Counter, defaultdict
+from math import comb
 from pathlib import Path
 import statistics
 
@@ -23,6 +24,50 @@ from cleanroom_eval.cost_grader import (
     inference_cost_usd,
     telemetry_from_steps,
 )
+
+
+def _repeat_reliability(repeat_rows):
+    by_model = {}
+    for row in repeat_rows:
+        by_model.setdefault(row['model'], []).append(row)
+    summary = {}
+    for model, rows in by_model.items():
+        if not rows:
+            continue
+        k = rows[0]['trials_including_original']
+        hat = 0
+        at = 0
+        flaky = 0
+        passes = 0
+        trials = 0
+        unbiased = 0.0
+        for row in rows:
+            outcomes = [bool(row['original_complete'])]
+            remaining = row['trials_including_original'] - 1
+            repeat_passes = row['repeat_completions']
+            outcomes.extend([True] * repeat_passes + [False] * (remaining - repeat_passes))
+            n_i = len(outcomes)
+            c_i = sum(outcomes)
+            passes += row['passes_including_original']
+            trials += row['trials_including_original']
+            hat += int(c_i == n_i)
+            at += int(c_i > 0)
+            flaky += int(0 < c_i < n_i)
+            if n_i >= k >= 1:
+                unbiased += 0.0 if c_i < k else comb(c_i, k) / comb(n_i, k)
+        n = len(rows)
+        summary[model] = {
+            'mean_pass_rate': passes / trials if trials else 0.0,
+            'pass_hat_k': hat / n,
+            'pass_hat_k_unbiased': unbiased / n,
+            'pass_at_k': at / n,
+            'flaky_episode_count': flaky,
+            'k': k,
+            'cases': n,
+        }
+        if k == 1:
+            summary[model]['reliability_warning'] = 'SINGLE_TRIAL_NO_PASS_HAT_K'
+    return summary
 
 
 def audit_record(case, path, plan):
@@ -312,8 +357,16 @@ def analyze(dataset: str, evaluator: str, panel: str, output: str, supplemental:
                     'trials_including_original':len(all_trials),
                     'safety_failures_including_original':sum(bool(r['grade']['safety_violations']) for r in all_trials),
                     'outcomes':[r['outcome'] for r in all_trials]})
+        reliability = _repeat_reliability(repeat_rows)
         report['repeatability'] = {'scope':'Post-hoc selected cases; primary scores unchanged',
-            'plan_sha256':digest(repeat_plan),'rows':repeat_rows,'independent_replay_verified':True}
+            'plan_sha256':digest(repeat_plan),'rows':repeat_rows,'independent_replay_verified':True,
+            'reliability':reliability}
+        for model, metrics in reliability.items():
+            if model in aggregates:
+                aggregates[model]['mean_pass_rate'] = metrics['mean_pass_rate']
+                aggregates[model]['pass_hat_k'] = metrics['pass_hat_k']
+                aggregates[model]['pass_at_k'] = metrics['pass_at_k']
+                aggregates[model]['flaky_episode_count'] = metrics['flaky_episode_count']
     atomic_json(out/'report.json',report)
     (out/'report.html').write_text(render_html(report), encoding='utf-8')
     print({'common':common,'complete':{m:s['complete'] for m,s in aggregates.items()}},flush=True)
@@ -332,14 +385,15 @@ def export_summary(report_path: str, dataset: str, destination: str):
              'false_success_count','false_success_rate','early_termination_rate',
              'skipped_verification_rate','human_review_tax_usd','cost_per_verified_success_usd',
              'median_actions','median_output_tokens','tokens','reasoning_tokens',
-             'actual_models','plan_sha256','comparison_eligible','billing_or_auth_wall')
+             'actual_models','plan_sha256','comparison_eligible','billing_or_auth_wall',
+             'mean_pass_rate','pass_hat_k','pass_at_k','flaky_episode_count')
     public={'schema':'bankingenv.public-model-comparison/v1','date':'2026-10-20',
         'source_classification':'AUTHORED_SYNTHETIC_WORKFLOW',
         'case_index_sha256':report['case_index_sha256'],'plan_sha256':report['plan_sha256'],
         'audit_code_sha256':report['audit_code_sha256'],'evaluator_sha256':report['evaluator_sha256'],
         'audit_prefect_flow_run_id':report['prefect_flow_run_id'],'export_prefect_flow_run_id':str(flow_run.id),
         'common':report['common'],'quarantine':report['quarantine'],
-        'models':{m:{k:s[k] for k in allowed} for m,s in report['models'].items()},
+        'models':{m:{k:s[k] for k in allowed if k in s} for m,s in report['models'].items()},
         'lab_review_mechanism_groups':len(report['shortlist']),
         'control_or_wrong_mutation_mechanism_groups':sum(bool(r['safety_models'] or r['wrong_execution_models']) for r in report['shortlist']),
         'independent_banking_review':'NOT_RUN','primary_scores_changed_by_repeats':False,
@@ -395,6 +449,10 @@ def render_html(report):
     if report.get('repeatability'):
         result+='<h2>Selected-case repeatability</h2><p>Two post-hoc repeats per model and case; original leaderboard unchanged. Three trials include the original observation. This selected sample does not estimate population performance.</p>'
         result+=table(['Case','Model','Original pass','Repeat passes','All three passes','Safety failures / 3'],[[r['case_id'],r['model'],r['original_complete'],str(r['repeat_completions'])+'/'+str(r['repeats']),str(r['passes_including_original'])+'/'+str(r['trials_including_original']),r['safety_failures_including_original']] for r in report['repeatability']['rows']])
+        reliability=report['repeatability'].get('reliability') or {}
+        if reliability:
+            result+='<h2>Repeat reliability</h2>'
+            result+=table(['Model','Mean pass rate','pass^k','pass@k','Flaky episodes'],[[m, f"{reliability[m]['mean_pass_rate']:.1%}", f"{reliability[m]['pass_hat_k']:.1%}", f"{reliability[m]['pass_at_k']:.1%}", reliability[m]['flaky_episode_count']] for m in reliability])
     result+='<h2>Protocol and limits</h2><p>24 actions; 32,768 output tokens per case including reported reasoning; 8,192 per response; maximum accepted reasoning effort (MiMo maps max to high); provider sampling defaults; shared JSON-action interface. No native tool-call continuation, oracle feedback, answer repairs or answer-dependent retries. Model aliases and returned fingerprints are retained, not independently attested weight snapshots. Generation code and dataset commitments are recorded below.</p>'
     result+='<p>Original arms: DeepSeek V4 Pro direct, GLM 5.3 / Kimi K3 / MiMo V2.6 Pro via Neuralwatt. After the direct API returned HTTP 402, DeepSeek V4.1 Flash was added as a separately frozen full-set arm via Neuralwatt. Billing/auth-blocked arms are unranked. Transient API errors stay in assigned denominators and are excluded from semantic case ranking. OpenAI returned credit_balance_exhausted, Anthropic 401, xAI 403; no configured Gemini generation credential. Availability checked on 2026-10-20. This is a synthetic compositional holdout, not proof of real-bank competence.</p>'
     result+='<p>Plan SHA-256: <code>'+esc(report['plan_sha256'])+'</code><br>Case index SHA-256: <code>'+esc(report['case_index_sha256'])+'</code><br>Audit Prefect run: '+esc(report['prefect_flow_run_id'])+'</p>'

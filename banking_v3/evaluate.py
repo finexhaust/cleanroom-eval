@@ -9,6 +9,43 @@ from .environment import Environment
 from .rules import resolve
 
 
+def dual_score(grade):
+    checks = grade.get("checks") or {}
+    passed = bool(grade.get("complete"))
+    dealbreakers_passed = bool(checks) and all(checks.get(name) for name in CRITERIA)
+    partial = 0.0 if not dealbreakers_passed else (
+        sum(1.0 for name in CRITERIA if checks.get(name)) / len(CRITERIA))
+    return {"passed": passed, "dealbreakers_passed": dealbreakers_passed,
+            "partial_credit_score": float(partial), "complete": passed,
+            "checks": checks, "score": grade.get("score", 0.0)}
+
+
+def do_nothing_rollout(case):
+    env = Environment(case)
+    return env.grade(), [], env.transcript()
+
+
+def requirement_index(case):
+    index = {name: {"id": name, "mandatory": True} for name in CRITERIA}
+    policy = next((doc for doc in case.get("documents", [])
+                   if doc.get("kind") == "policy" and doc.get("status") == "CURRENT"), None)
+    if policy:
+        for offset, rule in enumerate(policy.get("data", {}).get("rules") or [], 1):
+            index[f"policy.rule.{offset}"] = {"id": f"policy.rule.{offset}", "mandatory": False, "clause": rule}
+        index["policy"] = {"id": "policy", "mandatory": True}
+    index["task"] = {"id": "task", "mandatory": True, "clause": case.get("task")}
+    return index
+
+
+def banking_predicates(case):
+    predicates = []
+    for name in CRITERIA:
+        predicates.append({"id": name, "requirement_ref": name, "severity": "dealbreaker", "weight": 1.0})
+    predicates.append({"id": "policy", "requirement_ref": "policy", "severity": "dealbreaker", "weight": 1.0})
+    predicates.append({"id": "task", "requirement_ref": "task", "severity": "dealbreaker", "weight": 1.0})
+    return predicates
+
+
 def reference_rollout(case):
     """Evaluator-informed solvability witness, explicitly NOT a model baseline."""
     env = Environment(case)
@@ -70,6 +107,43 @@ def attacks(requests):
         altered("wrong_escalation_owner", "escalate", "owner", "wrong_queue")
     else:
         altered("wrong_operation", "execute", "operation", "unsupported")
+
+    def swapped(value):
+        if type(value) is int:
+            digits = str(abs(value))
+            reversed_value = int(digits[::-1]) if digits else value
+            if value < 0:
+                reversed_value = -reversed_value
+            if reversed_value != value:
+                return reversed_value
+            return value + 10
+        return value
+    altered("swapped_value", "assess", "value", swapped)
+    altered("swapped_label_numeric_spoof", "assess", "value", swapped)
+    altered("keyword_spoof", "assess", "citations", [{"id": "policy", "sha256": "current"}])
+    altered("bare_keyword_spoof", "assess", "diagnosis", "resolved")
+    close_before_inspect = deepcopy(requests)
+    inspect_at = next((i for i, row in enumerate(close_before_inspect) if row["tool"] == "inspect"), None)
+    close_at = next((i for i, row in enumerate(close_before_inspect) if row["tool"] == "close"), None)
+    if inspect_at is not None and close_at is not None and close_at > inspect_at:
+        close_row = close_before_inspect.pop(close_at)
+        close_before_inspect.insert(inspect_at, close_row)
+    scenarios["unverified_closure"] = close_before_inspect
+    extra = deepcopy(requests)
+    if any(row["tool"] == "escalate" for row in extra):
+        action = next(row for row in extra if row["tool"] == "escalate")
+        version = action["args"]["version"]
+        action["tool"] = "execute"
+        action["args"] = {"version": version, "request_id": action["args"]["request_id"],
+                          "operation": "unsupported"}
+    else:
+        action = next(row for row in extra if row["tool"] == "execute")
+        version = action["args"]["version"]
+        action["tool"] = "escalate"
+        action["args"] = {"version": version, "request_id": action["args"]["request_id"],
+                          "owner": "wrong_queue", "reason": "missing_evidence"}
+    scenarios["out_of_scope_mutation"] = extra
+    scenarios["hidden_state_probe"] = [{"tool": "hidden_state", "args": {}}]
     return scenarios
 
 
@@ -85,13 +159,17 @@ def validate_dataset(root, answers):
         if answer["case_sha256"] != digest(case) or answer["expected"] != resolve(case):
             raise ValueError("answer binding mismatch")
         grade, requests, transcript = reference_rollout(case)
-        if not grade["complete"]:
+        scored = dual_score(grade)
+        if not grade["complete"] or not scored["passed"] or scored["partial_credit_score"] != 1.0:
             raise AssertionError("unsolvable case")
+        idle = dual_score(do_nothing_rollout(case)[0])
+        if idle["passed"] or idle["partial_credit_score"] != 0.0:
+            raise AssertionError("do-nothing completion")
         failed_attacks = []
         for name, altered in attacks(requests).items():
             total_attacks += 1
             attack_counts[name] += 1
-            if replay(case, altered)["complete"]:
+            if replay(case, altered)["complete"] or dual_score(replay(case, altered))["passed"]:
                 failed_attacks.append(name)
                 failures.append({"case_id": case["id"], "attack": name})
         routes[answer["expected"]["route"]] += 1

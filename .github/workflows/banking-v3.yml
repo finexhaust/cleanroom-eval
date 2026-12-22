@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gate: [CE-STRUCTURE, CE-RECONCILE, CE-CONTROLS, CE-BOCG, CE-SEAL]
+        gate: [CE-STRUCTURE, CE-RECONCILE, CE-CONTROLS, CE-BOCG, CE-SEAL, CE-GRADER-QA]
     steps:
       - uses: actions/checkout@v4
         with:

@@ -17,6 +17,7 @@ LAYERS = {
     **{f"CE-RECONCILE.{n}": "L2" for n in range(1, 5)},
     "CE-BOCG.1": "L2",
     "CE-CONTROLS.1": "L3", "CE-CONTROLS.2": "L3",
+    "CE-GRADER-QA.1": "L3", "CE-GRADER-QA.2": "L3", "CE-GRADER-QA.3": "L3",
     **{f"CE-SEAL.{n}": "L2" for n in range(1, 7)},
     "CE-SEAL.101": "L3", "CE-SEAL.102": "L3", "CE-SEAL.103": "L2",
     "RUBRIC.1": "L4", "REVIEW.1": "L5",

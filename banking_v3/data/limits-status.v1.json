@@ -5,25 +5,25 @@
       "limit": "independent_review",
       "value": "NOT_REVIEWED",
       "artifact": "banking_v3/data/regeneration-receipt.json",
-      "artifact_sha256": "d41034bf48de3a2496b614e9b12cec7823c7a8554c22c8698148bee904f7c60d"
+      "artifact_sha256": "23188bfb4c31dd477858509b9a4d357677eea6242cc95b95c0039fe79e009741"
     },
     {
       "limit": "model_difficulty",
       "value": "NOT_MEASURED",
       "artifact": "banking_v3/data/regeneration-receipt.json",
-      "artifact_sha256": "d41034bf48de3a2496b614e9b12cec7823c7a8554c22c8698148bee904f7c60d"
+      "artifact_sha256": "23188bfb4c31dd477858509b9a4d357677eea6242cc95b95c0039fe79e009741"
     },
     {
       "limit": "human_certification",
       "value": "NOT_ISSUED",
       "artifact": "banking_v3/data/regeneration-receipt.json",
-      "artifact_sha256": "d41034bf48de3a2496b614e9b12cec7823c7a8554c22c8698148bee904f7c60d"
+      "artifact_sha256": "23188bfb4c31dd477858509b9a4d357677eea6242cc95b95c0039fe79e009741"
     },
     {
       "limit": "validation_level",
       "value": "MECHANICAL_ONLY",
       "artifact": "banking_v3/data/regeneration-receipt.json",
-      "artifact_sha256": "d41034bf48de3a2496b614e9b12cec7823c7a8554c22c8698148bee904f7c60d"
+      "artifact_sha256": "23188bfb4c31dd477858509b9a4d357677eea6242cc95b95c0039fe79e009741"
     },
     {
       "limit": "results_aggregate_artifact",

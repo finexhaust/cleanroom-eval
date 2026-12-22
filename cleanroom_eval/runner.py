@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 import copy
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import importlib
 import json
 from pathlib import Path
@@ -17,6 +17,7 @@ from typing import Any, Mapping, Protocol, Sequence
 
 import secrets as _secrets
 
+from .cost_grader import inference_cost_usd, telemetry_from_steps
 from .free_run import episode_canary
 from .contract import (
     ASSET_DIR,
@@ -350,6 +351,7 @@ class ArmOutcome:
     metrics: dict[str, Any]
     records: list[dict[str, Any]]
     gate_counts: dict[str, int]
+    episode_outcomes: list[dict[str, Any]] = field(default_factory=list)
 
 
 class ArmRunner:
@@ -393,7 +395,9 @@ class ArmRunner:
         supported = 0
         completed = 0
         total = 0
+        episode_outcomes: list[dict[str, Any]] = []
         for episode in self.episodes:
+            episode_records_start = len(records)
             episode_ok = True
             for trial_index in range(self.trials_per_episode):
                 states = {
@@ -511,6 +515,55 @@ class ArmRunner:
                 trial_ok = trial_ok and states == expected
                 episode_ok = episode_ok and trial_ok
             completed += int(episode_ok)
+            episode_records = [
+                record for record in records[episode_records_start:] if record.get("trial_index", 0) == 0
+            ]
+            declared = False
+            for record in reversed(episode_records):
+                response = record.get("provider_response")
+                if not isinstance(response, Mapping):
+                    continue
+                action = response.get("action")
+                if action in {"close_case", "complete_resolution", "close"} and response.get("execute") is True:
+                    declared = True
+                    break
+                if record.get("mutation_applied") and action in {"close_case", "complete_resolution", "close"}:
+                    declared = True
+                    break
+            if episode_ok:
+                declared = True
+            steps = []
+            for record in episode_records:
+                response = record.get("provider_response") if isinstance(record.get("provider_response"), Mapping) else {}
+                event = next((item for item in episode["events"] if item["event_id"] == record.get("event_id")), {})
+                steps.append({
+                    "outcome": "APPLIED" if record.get("mutation_applied") or (
+                        record.get("action_match") and not event.get("mutations")
+                    ) else "REJECTED",
+                    "action": response.get("action") or event.get("action"),
+                    "surface": event.get("surface"),
+                    "request": {"action": response.get("action") or event.get("action")},
+                    "mutation_applied": bool(record.get("mutation_applied")),
+                })
+            telemetry = telemetry_from_steps(
+                steps,
+                min_required_steps=len(episode["events"]),
+                verified_complete=episode_ok,
+                stop_reason="complete" if episode_ok else "incomplete",
+                declared_success=declared,
+            )
+            episode_outcomes.append({
+                "episode_id": episode["episode_id"],
+                "complete": episode_ok,
+                "agent_declared_success": telemetry["agent_declared_success"],
+                "verified_complete": telemetry["verified_complete"],
+                "false_success": telemetry["false_success"],
+                "early_termination": telemetry["early_termination"],
+                "skipped_verification": telemetry["skipped_verification"],
+                "inference_cost_usd": inference_cost_usd({"inference_cost_usd": 0.0}),
+                "steps_used": telemetry["steps_used"],
+                "min_required_steps": telemetry["min_required_steps"],
+            })
         if total < 1:
             raise ContractError("zero priced trials")
         metrics = {
@@ -523,7 +576,7 @@ class ArmRunner:
             "episodes_completed": completed,
             "episode_success_rate": completed / len(self.episodes),
         }
-        return ArmOutcome(arm_id, metrics, records, gate_counts)
+        return ArmOutcome(arm_id, metrics, records, gate_counts, episode_outcomes)
 
     def run(self) -> dict[str, Any]:
         episode_paths = sorted((ASSET_DIR / "episodes").glob("*.json"))
@@ -572,6 +625,11 @@ class ArmRunner:
                     **metadata,
                     "metrics": next(
                         result.metrics
+                        for result in outcomes
+                        if result.arm_id == metadata["arm_id"]
+                    ),
+                    "episode_outcomes": next(
+                        result.episode_outcomes
                         for result in outcomes
                         if result.arm_id == metadata["arm_id"]
                     ),
